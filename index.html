@@ -81,7 +81,10 @@ select:focus,input:focus{outline:none}
 .dpick:active{background:var(--chip)}
 .dpick svg{width:16px;height:16px;opacity:.5}
 #calBg{position:fixed;inset:0;z-index:40;background:#0006;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
-#cal{position:fixed;left:0;right:0;bottom:0;z-index:41;margin:0 auto;width:min(480px,100%);background:light-dark(#fcfaf4,#1f2227);border-radius:24px 24px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0004;animation:up .22s ease-out}
+#cal{position:fixed;left:0;right:0;top:var(--ct,120px);bottom:0;z-index:41;margin:0 auto;width:min(480px,100%);overflow-y:auto;background:light-dark(#fcfaf4,#1f2227);border-radius:24px 24px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0004;animation:up .22s ease-out}
+.ctop{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.ctop .tb{min-height:40px;font-size:15px}
+.ctop #cToday{background:var(--ink);color:var(--desk)}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 #cal .grab{width:40px;height:5px;border-radius:3px;background:light-dark(#0002,#fff3);margin:2px auto 10px}
 .chead{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
@@ -318,10 +321,11 @@ body.pen body.pen.pencil </style>
 <div id="calBg" hidden></div>
 <div id="cal" hidden role="dialog" aria-modal="true" aria-labelledby="cTitle">
   <div class="grab"></div>
+  <div class="ctop"><button class="tb" id="cToday" data-t="today"></button><button class="tb" id="cClose" data-t="done"></button></div>
   <div class="chead"><button id="cPrev" data-ta="prevMonth">‹</button><button id="cTitle"></button><button id="cNext" data-ta="nextMonth">›</button></div>
   <div id="cDays"><div class="cweek" id="cWeek"></div><div class="cgrid" id="cGrid"></div></div>
   <div class="cmonths" id="cMonths" hidden></div>
-  <div class="cfoot"><span class="lg"><i></i><span data-t="calLegend"></span></span><button class="tb" id="cToday" data-t="today"></button></div>
+  <div class="cfoot"><span class="lg"><i></i><span data-t="calLegend"></span></span></div>
 </div>
 <div id="toast" role="status"></div>
 
@@ -647,20 +651,27 @@ function wire(){
   const rm=card.querySelector('.rm');
   if(rm)rm.addEventListener('click',async ev=>{ev.stopPropagation();const e=ent(y);delete e.photo;delete e.pos;await put(key(y),e);render()});
   const po=card.querySelector('.this .pola');
-  if(po){let d=null,rt=null;const inn=card.querySelector('.in'),rotB=po.querySelector('.rot');
+  if(po){const inn=card.querySelector('.in'),rotB=po.querySelector('.rot'),pts=new Map();let g=null,rt=null,hideT;
    const cur=()=>posOf(ent(y),y);
-   po.addEventListener('pointerdown',ev=>{if(ev.target.closest('.rm,.rot'))return;ev.preventDefault();po.setPointerCapture(ev.pointerId);
-    document.querySelectorAll('.pola.sel').forEach(x=>x!==po&&x.classList.remove('sel'));po.classList.add('sel');
-    const r=card.getBoundingClientRect(),p=cur();d={sx:ev.clientX,sy:ev.clientY,x:p.x,y:p.y,r:p.r,w:r.width};po.classList.add('drag')});
-   po.addEventListener('pointermove',ev=>{if(!d)return;const nx=Math.min(1-PW_,Math.max(0,d.x+(ev.clientX-d.sx)/d.w)),ny=Math.max(.13,d.y+(ev.clientY-d.sy)/d.w);
-    po.style.setProperty('--x',nx);po.style.setProperty('--y',ny);d.nx=nx;d.ny=ny;inn.style.setProperty('--mh',mhOf({pos:{x:nx,y:ny,r:d.r}}));applyFloats(card,{x:nx,y:ny,r:d.r})});
-   const up=()=>{if(!d)return;po.classList.remove('drag');if(d.nx!=null){ent(y).pos={x:+d.nx.toFixed(4),y:+d.ny.toFixed(4),r:d.r};save(y)}d=null};
+   const show=(q)=>{po.style.setProperty('--x',q.x);po.style.setProperty('--y',q.y);po.style.setProperty('--r',q.r+'deg');inn.style.setProperty('--mh',mhOf({pos:q}));applyFloats(card,q)};
+   const ang=()=>{const[a,b]=[...pts.values()];return Math.atan2(b.y-a.y,b.x-a.x)};
+   const norm=r=>{r=((r+540)%360)-180;return Math.abs(r)<3?0:Math.round(r*10)/10};
+   const select=on=>{clearTimeout(hideT);document.querySelectorAll('.pola.sel').forEach(x=>x!==po&&x.classList.remove('sel'));po.classList.toggle('sel',on);if(on)hideT=setTimeout(()=>po.classList.remove('sel'),4000)};
+   po.addEventListener('pointerdown',ev=>{if(ev.target.closest('.rm,.rot'))return;ev.preventDefault();try{po.setPointerCapture(ev.pointerId)}catch(e){}
+    pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+    if(pts.size===1){const p=cur();g={sx:ev.clientX,sy:ev.clientY,p0:{...p},q:{...p},w:card.getBoundingClientRect().width,moved:false,twist:false};po.classList.add('drag');po.classList.remove('sel')}
+    else if(pts.size===2&&g){g.twist=true;g.moved=true;g.a0=ang();g.r0=g.q.r}});
+   po.addEventListener('pointermove',ev=>{if(!g||!pts.has(ev.pointerId))return;pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+    if(g.twist&&pts.size===2){g.q.r=norm(g.r0+(ang()-g.a0)*180/Math.PI);show(g.q);return}
+    if(g.twist)return;const dx=ev.clientX-g.sx,dy=ev.clientY-g.sy;if(Math.hypot(dx,dy)>6)g.moved=true;if(!g.moved)return;
+    g.q.x=Math.min(1-PW_,Math.max(0,g.p0.x+dx/g.w));g.q.y=Math.max(.13,g.p0.y+dy/g.w);show(g.q)});
+   const up=ev=>{pts.delete(ev.pointerId);if(!g||pts.size)return;po.classList.remove('drag');
+    if(g.moved){ent(y).pos={x:+g.q.x.toFixed(4),y:+g.q.y.toFixed(4),r:g.q.r};save(y)}else select(!po.classList.contains('sel'));g=null};
    po.addEventListener('pointerup',up);po.addEventListener('pointercancel',up);
-   rotB.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();rotB.setPointerCapture(ev.pointerId);
-    const b=po.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;rt={cx,cy,a0:Math.atan2(ev.clientY-cy,ev.clientX-cx),r0:cur().r}});
-   rotB.addEventListener('pointermove',ev=>{if(!rt)return;let r=rt.r0+(Math.atan2(ev.clientY-rt.cy,ev.clientX-rt.cx)-rt.a0)*180/Math.PI;
-    r=((r+540)%360)-180;if(Math.abs(r)<3)r=0;rt.r=Math.round(r*10)/10;po.style.setProperty('--r',rt.r+'deg');const p=cur(),q={x:p.x,y:p.y,r:rt.r};applyFloats(card,q);inn.style.setProperty('--mh',mhOf({pos:q}))});
-   const rup=()=>{if(!rt)return;if(rt.r!=null){const p=cur();ent(y).pos={x:p.x,y:p.y,r:rt.r};save(y)}rt=null};
+   rotB.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();clearTimeout(hideT);rotB.setPointerCapture(ev.pointerId);
+    const b=po.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;rt={cx,cy,a0:Math.atan2(ev.clientY-cy,ev.clientX-cx),q:{...cur()}};rt.r0=rt.q.r});
+   rotB.addEventListener('pointermove',ev=>{if(!rt)return;rt.q.r=norm(rt.r0+(Math.atan2(ev.clientY-rt.cy,ev.clientX-rt.cx)-rt.a0)*180/Math.PI);show(rt.q)});
+   const rup=()=>{if(!rt)return;ent(y).pos={...rt.q};save(y);rt=null;select(true)};
    rotB.addEventListener('pointerup',rup);rotB.addEventListener('pointercancel',rup)}
   const wb=card.querySelector('button.wx'),wp=card.querySelector('.wxp');
   if(wb){wb.addEventListener('click',()=>wp.hidden=!wp.hidden);
@@ -734,7 +745,7 @@ let cv={y:tY,m:0,mode:'d'},cnt={};
 const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 async function openCal(){cnt={};const lo=S.start,hi=lastY();
  for(const k of await keys()){const y=+k.slice(0,4);if(y<lo||y>hi)continue;const e=await get(k);if(e&&((e.text&&e.text.trim())||e.photo)){const md=k.slice(5);cnt[md]=(cnt[md]||0)+1}}
- cv={y:tY,m:cur.getMonth(),mode:'d'};drawCal();$('#calBg').hidden=$('#cal').hidden=false}
+ cv={y:tY,m:cur.getMonth(),mode:'d'};drawCal();$('#cal').style.setProperty('--ct',Math.round($('.top').getBoundingClientRect().bottom-4)+'px');$('#calBg').hidden=$('#cal').hidden=false}
 function closeCal(){$('#calBg').hidden=$('#cal').hidden=true}
 function drawCal(){const{y,m,mode}=cv;$('#cal').classList.toggle('mo',mode==='m');
  $('#cTitle').innerHTML=(mode==='m'?String(y):(L==='ko'?`${y}년 ${m+1}월`:new Date(y,m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'})))+CHEV;
@@ -748,7 +759,7 @@ function drawCal(){const{y,m,mode}=cv;$('#cal').classList.toggle('mo',mode==='m'
  $('#cGrid').innerHTML=h}
 const stepM=k=>{if(cv.mode==='m'){cv.y+=k}else{cv.m+=k;if(cv.m<0){cv.m=11;cv.y--}if(cv.m>11){cv.m=0;cv.y++}}drawCal()};
 $('#dpick').addEventListener('click',openCal);
-$('#calBg').addEventListener('click',closeCal);
+$('#calBg').addEventListener('click',closeCal);$('#cClose').addEventListener('click',closeCal);
 $('#cPrev').addEventListener('click',()=>stepM(-1));$('#cNext').addEventListener('click',()=>stepM(1));
 $('#cTitle').addEventListener('click',()=>{cv.mode=cv.mode==='m'?'d':'m';drawCal()});
 $('#cMonths').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cv.m=+b.dataset.m;cv.mode='d';drawCal()});
