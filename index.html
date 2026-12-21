@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>5</title>
-<meta name="description" content="5년 일기장 · Five-year diary. 같은 날짜의 다섯 해를 한 페이지에.">
+<meta name="description" content="5년 일기장 · Five-year diary. 같은 날짜의 여러 해(1–5년)를 한 페이지에.">
 <meta name="theme-color" content="#23325c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -106,7 +106,7 @@ main{max-width:620px;margin:0 auto;padding:6px 14px 40px}
 .hint{font-size:13px;color:var(--mute);text-align:center;margin:8px 0 0}
 #nudge{display:block;width:100%;margin-top:10px;background:var(--red);color:#fff}
 .strip h2{font-size:15px;font-weight:400;margin:14px 0 6px;color:var(--mute)}
-.strip div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.strip div{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:8px}
 .strip figure{margin:0}
 .strip img,.strip i{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:3px solid #fff;border-radius:4px;background:light-dark(#0000000d,#ffffff0d);box-shadow:0 2px 6px #0002}
 .strip i{border-color:transparent;box-shadow:none}
@@ -206,6 +206,7 @@ footer a{color:inherit}
       <p data-t="remNote"></p>
       <h3 data-t="paperH"></h3>
       <label><span data-t="paperL"></span> <select id="paper"><option value="lined" data-t="pLined"></option><option value="grid" data-t="pGrid"></option><option value="plain" data-t="pPlain"></option><option value="kraft" data-t="pKraft"></option></select></label>
+      <label><span data-t="spanL"></span> <select id="span"><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option></select></label>
       <label><span data-t="startL"></span> <input type="number" id="start" inputmode="numeric" min="1900" max="2100" step="1"></label>
       <h3 data-t="backupH"></h3>
       <div class="btns"><button class="tb" id="bkup" data-t="backupSave"></button><label class="tb" style="display:inline-flex;align-items:center"><span data-t="restore"></span><input type="file" id="restore" accept=".json,application/json" hidden></label></div>
@@ -228,8 +229,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const T=new Date(),tY=T.getFullYear(),today=new Date(tY,T.getMonth(),T.getDate());
 let cur=new Date(today);
 
-let S={paper:'lined',start:tY,title:'',name:'',cover:'#23325c',coverStyle:'linen',pin:null,salt:null,lang:'auto',remOn:1,remT:'21:00'};
+let S={paper:'lined',start:tY,title:'',name:'',cover:'#23325c',coverStyle:'linen',pin:null,salt:null,lang:'auto',remOn:1,remT:'21:00',years:5};
 try{Object.assign(S,JSON.parse(localStorage.getItem('fy.s')||'{}'))}catch(e){}
+S.years=Math.min(5,Math.max(1,+S.years||5));
+const KN=['','한','두','세','네','다섯'],EN=['','one','two','three','four','five'];
+const lastY=()=>S.start+S.years-1,yrs=()=>Array.from({length:S.years},(_,i)=>S.start+i),yrRange=(a,b)=>a===b?String(a):`${a} – ${b}`;
 const saveS=()=>{try{localStorage.setItem('fy.s',JSON.stringify(S))}catch(e){}};
 
 /* ---- 언어 ---- */
@@ -238,18 +242,18 @@ const D={ko:{
  prevDay:'전날',nextDay:'다음 날',pickDate:'날짜 고르기',write:'글쓰기',pen:'만년필',pencil:'연필',marker:'마커',eraser:'지우개',undo:'되돌리기',today:'오늘',lock:'잠그기',close:'닫기',
  cBlack:'검정',cBlue:'파랑',cRed:'빨강',cGreen:'초록',cYellow:'노랑',cPink:'분홍',
  nudge:'오늘 일기를 아직 안 썼어요. 지금 써 볼까요?',remToast:'일기 쓸 시간이에요',samePhotos:'같은 날 사진',
- sub:(a,b)=>`${a}–${b} · 다섯 해의 같은 날`,date:(m,d)=>`${m}월 ${d}일`,wd:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'],
+ sub:(a,b,n)=>n===1?`${a} · 이 해의 하루`:`${a}–${b} · ${KN[n]} 해의 같은 날`,date:(m,d)=>`${m}월 ${d}일`,wd:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'],
  sun:'맑음',partly:'구름 조금',cloud:'흐림',rain:'비',snow:'눈',weather:'날씨',wxNote:'위치를 허용하면 오늘 날씨가 자동으로 들어가요. 직접 고를 수도 있어요.',
  photo:'사진',removePhoto:'사진 빼기',placeholder:'오늘은 어땠나요?',empty:'이 날은 비어 있어요.',diaryOf:y=>`${y}년 일기`,photoOf:y=>`${y}년 이 날의 사진`,
  noLeap:y=>`${y}년은 윤년이 아니라 2월 29일이 없어요.`,future:n=>n===1?'내년 이 날, 여기에 쓰게 돼요.':`${n}년 뒤 이 날, 여기에 쓰게 돼요.`,
- bookH:'한 권의 책으로',bookP:'다섯 해를 다 채우면 표지부터 마지막 날까지 PDF 책으로 만들어요. 그 전에도 지금까지 쓴 날만 모아 만들어 볼 수 있어요.',mkBook:'PDF 책 만들기',
+ bookH:'한 권의 책으로',bookP:'일기장을 다 채우면 표지부터 마지막 날까지 PDF 책으로 만들어요. 그 전에도 지금까지 쓴 날만 모아 만들어 볼 수 있어요.',mkBook:'PDF 책 만들기',
  preparing:'준비하는 중…',noEntries:'아직 책에 넣을 일기가 없어요.',adding:(i,n)=>`${i} / ${n}일 넣는 중…`,bookReady:p=>`표지 포함 ${p}쪽짜리 책이 준비됐어요.`,bookFail:'책을 만들지 못했어요. 다시 해 보세요.',
- cont:' (계속)',emptyBlock:'비어 있음',noDay:'이 해에는 없는 날',back:(a,b)=>`${a} – ${b} · 다섯 해의 기록`,
- settings:'설정',langH:'언어',langAuto:'자동',coverH:'표지',titleL:'제목',nameL:'이름',namePh:'비워 두어도 돼요',styleL:'스타일',clothL:'천 색',defaultTitle:'나의 5년 일기',
+ cont:' (계속)',emptyBlock:'비어 있음',noDay:'이 해에는 없는 날',back:(a,b,n)=>`${yrRange(a,b)} · ${KN[n]} 해의 기록`,
+ settings:'설정',langH:'언어',langAuto:'자동',coverH:'표지',titleL:'제목',nameL:'이름',namePh:'비워 두어도 돼요',styleL:'스타일',clothL:'천 색',defaultTitle:n=>`나의 ${n}년 일기`,
  linen:'린넨',embroidery:'자수 꽃',cork:'코르크',band:'밴드',navy:'남색',burgundy:'버건디',forest:'숲 초록',charcoal:'차콜',beige:'베이지',
  pinH:'비밀번호',pinMake:'비밀번호 만들기',pinChange:'비밀번호 바꾸기',pinOff:'비밀번호 끄기',pinNote:'앱을 열 때와 다른 앱에 갔다 올 때 비밀번호를 물어요. 비밀번호를 잊으면 열 수 없으니 꼭 기억해 두세요.',
  remH:'매일 알림',remL:'알림',on:'켜기',off:'끄기',timeL:'시간',remNote:'정한 시간이 지났는데 오늘 일기를 아직 안 썼으면 앱을 열었을 때 알려 드려요. 앱을 닫아 둔 동안에도 알림을 받으려면 아이폰 미리 알림에 매일 반복 알림을 만들어 두세요.',
- paperH:'종이',paperL:'종이',pLined:'줄노트',pGrid:'모눈',pPlain:'무지',pKraft:'크라프트',startL:'시작 연도',badYear:'1900년부터 2100년 사이의 연도를 넣어 주세요',startOpt:y=>`${y}년부터`,
+ paperH:'종이',paperL:'종이',pLined:'줄노트',pGrid:'모눈',pPlain:'무지',pKraft:'크라프트',startL:'시작 연도',spanL:'기간',spanOpt:n=>n===5?'5년 (기본)':`${n}년`,badYear:'1900년부터 2100년 사이의 연도를 넣어 주세요',startOpt:y=>`${y}년부터`,
  backupH:'백업',backupSave:'백업 파일 저장',restore:'백업에서 불러오기',backupNote:'글과 그림, 사진은 이 기기 안에만 저장돼요. 백업 파일을 iCloud Drive 같은 곳에 저장해 두면 폰을 바꿔도 이어 쓸 수 있어요.',
  backupReady:'백업 파일이 준비됐어요.',restoreDone:'백업에서 불러왔어요',restoreFail:'백업 파일을 읽지 못했어요',
  installH:'홈 화면에 설치',installNote:'아이폰·아이패드: Safari에서 공유 버튼을 누르고 “홈 화면에 추가”를 고르세요. 앱처럼 열리고 인터넷이 없어도 써져요.',
@@ -261,18 +265,18 @@ const D={ko:{
  prevDay:'Previous day',nextDay:'Next day',pickDate:'Pick a date',write:'Write',pen:'Pen',pencil:'Pencil',marker:'Marker',eraser:'Eraser',undo:'Undo',today:'Today',lock:'Lock',close:'Close',
  cBlack:'Black',cBlue:'Blue',cRed:'Red',cGreen:'Green',cYellow:'Yellow',cPink:'Pink',
  nudge:"You haven't written today yet. Write now?",remToast:'Time to write your diary',samePhotos:'Photos from this day',
- sub:(a,b)=>`${a}–${b} · the same day, five years`,date:(m,d)=>new Date(2000,m-1,d).toLocaleDateString('en-US',{month:'long',day:'numeric'}),wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+ sub:(a,b,n)=>n===1?`${a} · one year of days`:`${a}–${b} · the same day, ${EN[n]} years`,date:(m,d)=>new Date(2000,m-1,d).toLocaleDateString('en-US',{month:'long',day:'numeric'}),wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
  sun:'Sunny',partly:'Partly cloudy',cloud:'Cloudy',rain:'Rain',snow:'Snow',weather:'Weather',wxNote:"Allow location and today's weather fills in by itself. You can also pick it.",
  photo:'Photo',removePhoto:'Remove photo',placeholder:'How was today?',empty:'Nothing written this day.',diaryOf:y=>`Diary for ${y}`,photoOf:y=>`Photo from this day in ${y}`,
  noLeap:y=>`${y} isn't a leap year, so there's no February 29.`,future:n=>n===1?"You'll write here on this day next year.":`You'll write here on this day in ${n} years.`,
- bookH:'Make it a book',bookP:"When all five years are full, turn them into a PDF book from cover to last day. You can also make one anytime from the days you've written so far.",mkBook:'Make PDF book',
+ bookH:'Make it a book',bookP:"When your diary is full, turn them into a PDF book from cover to last day. You can also make one anytime from the days you've written so far.",mkBook:'Make PDF book',
  preparing:'Preparing…',noEntries:'No entries to put in the book yet.',adding:(i,n)=>`Adding day ${i} of ${n}…`,bookReady:p=>`Your ${p}-page book, cover included, is ready.`,bookFail:"Couldn't make the book. Please try again.",
- cont:' (cont.)',emptyBlock:'empty',noDay:'Not a day this year',back:(a,b)=>`${a} – ${b} · five years of days`,
- settings:'Settings',langH:'Language',langAuto:'Automatic',coverH:'Cover',titleL:'Title',nameL:'Name',namePh:'Optional',styleL:'Style',clothL:'Cloth',defaultTitle:'My Five-Year Diary',
+ cont:' (cont.)',emptyBlock:'empty',noDay:'Not a day this year',back:(a,b,n)=>`${yrRange(a,b)} · ${n===1?'one year':EN[n]+' years'} of days`,
+ settings:'Settings',langH:'Language',langAuto:'Automatic',coverH:'Cover',titleL:'Title',nameL:'Name',namePh:'Optional',styleL:'Style',clothL:'Cloth',defaultTitle:n=>n===1?'My One-Year Diary':`My ${EN[n][0].toUpperCase()+EN[n].slice(1)}-Year Diary`,
  linen:'Linen',embroidery:'Embroidered',cork:'Cork',band:'Band',navy:'Navy',burgundy:'Burgundy',forest:'Forest green',charcoal:'Charcoal',beige:'Beige',
  pinH:'Passcode',pinMake:'Set passcode',pinChange:'Change passcode',pinOff:'Turn off passcode',pinNote:"Asks for your passcode when you open the app or come back to it. If you forget it, you can't open your diary, so keep it safe.",
  remH:'Daily reminder',remL:'Reminder',on:'On',off:'Off',timeL:'Time',remNote:"If you haven't written by this time, the app reminds you when you open it. To be reminded while the app is closed, add a daily repeating reminder in your phone's Reminders app.",
- paperH:'Paper',paperL:'Paper',pLined:'Lined',pGrid:'Grid',pPlain:'Plain',pKraft:'Kraft',startL:'Start year',badYear:'Enter a year between 1900 and 2100',startOpt:y=>`From ${y}`,
+ paperH:'Paper',paperL:'Paper',pLined:'Lined',pGrid:'Grid',pPlain:'Plain',pKraft:'Kraft',startL:'Start year',spanL:'Length',spanOpt:n=>n===5?'5 years (default)':n===1?'1 year':`${n} years`,badYear:'Enter a year between 1900 and 2100',startOpt:y=>`From ${y}`,
  backupH:'Backup',backupSave:'Save backup',restore:'Restore backup',backupNote:'Your words, drawings and photos are stored only on this device. Keep a backup file in iCloud Drive or similar so you can continue on a new phone.',
  backupReady:'Your backup file is ready.',restoreDone:'Restored from backup',restoreFail:"Couldn't read that backup file",
  installH:'Add to Home Screen',installNote:'iPhone and iPad: in Safari, tap Share, then “Add to Home Screen”. It opens like an app and works offline.',
@@ -287,7 +291,8 @@ function applyI18n(){
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
- $('#cvTitle').placeholder=t('defaultTitle');
+ [...$('#span').options].forEach(o=>o.textContent=t('spanOpt',+o.value));
+ $('#cvTitle').placeholder=t('defaultTitle',S.years);
  $('#cvStyles').innerHTML=STYLES.map(k=>`<button class="tb" data-s="${k}">${t(k)}</button>`).join('');
  $('#cvCols').innerHTML=COVERS.map(([n,c])=>`<button class="sw" style="--c:${c}" data-c="${c}" aria-label="${t(n)}"></button>`).join('');
 }
@@ -322,7 +327,7 @@ const STYLES=['linen','embroidery','cork','band'];
 const crnd=n=>{const s=Math.sin(n*78.233+1.7)*43758.5453;return s-Math.floor(s)};
 const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11)/255};
 const shade=(h,a)=>{const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*(1+a))));return`rgb(${f(n>>16)},${f((n>>8)&255)},${f(n&255)})`};
-const ctitle=()=>S.title||t('defaultTitle');
+const ctitle=()=>S.title||t('defaultTitle',S.years);
 function foil(c,x0,y0,x1,y1,dark){const g=c.createLinearGradient(x0,y0,x1,y1);(dark?['#4a3212','#86662c','#553a16','#7a5a22']:['#b8893b','#f6e3a1','#c49a48','#f0d78c']).forEach((v,i)=>g.addColorStop(i/3,v));return g}
 function rr(c,x,y,w,h,r1,r2){c.beginPath();c.moveTo(x+r1,y);c.lineTo(x+w-r2,y);c.quadraticCurveTo(x+w,y,x+w,y+r2);c.lineTo(x+w,y+h-r2);c.quadraticCurveTo(x+w,y+h,x+w-r2,y+h);c.lineTo(x+r1,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r1);c.lineTo(x,y+r1);c.quadraticCurveTo(x,y,x+r1,y);c.closePath()}
 function rings(c,cx,cy,R,u,g){c.strokeStyle=g;c.lineWidth=u*1.8;for(let k=1;k<=5;k++){c.beginPath();c.ellipse(cx,cy,R*k/5,R*k/5*(.92+.02*k),k*.3,0,7);c.stroke()}c.fillStyle=g;c.beginPath();c.arc(cx,cy,u*2.4,0,7);c.fill()}
@@ -345,7 +350,7 @@ function drawFace(c,x,y,W,H,round){
   for(let p=0;p<W;p+=u*2.2){c.fillStyle=(p/(u*2.2))%2<1?'rgba(0,0,0,.05)':'rgba(255,255,255,.04)';c.fillRect(p,0,u,H)}}
  const hg=c.createLinearGradient(0,0,W*.1,0);hg.addColorStop(0,'rgba(0,0,0,.35)');hg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=hg;c.fillRect(0,0,W*.1,H);
  c.fillStyle='rgba(0,0,0,.28)';c.fillRect(W*.075,0,u*1.6,H);c.fillStyle='rgba(255,255,255,.12)';c.fillRect(W*.075+u*1.6,0,u,H);
- const title=ctitle(),years=`${S.start} – ${S.start+4}`,g=foil(c,0,0,W,H,dark);
+ const title=ctitle(),years=yrRange(S.start,lastY()),g=foil(c,0,0,W,H,dark);
  c.textAlign='center';c.textBaseline='alphabetic';const cx=W*.54;
  const tfont=s=>`700 ${s}px 'Gowun Batang',serif`;
  if(st==='linen'||st==='cork'){
@@ -388,7 +393,7 @@ function drawCoverArt(cv){
 }
 function paintCover(){
  drawCoverArt($('#cvC'));drawCoverArt($('#cvPrev'));
- $('#cvC').setAttribute('aria-label',`${ctitle()}, ${S.start}–${S.start+4}`);
+ $('#cvC').setAttribute('aria-label',`${ctitle()}, ${yrRange(S.start,lastY())}`);
  $('#cvPrev').setAttribute('aria-label',ctitle());
  $('#cvColRow').hidden=S.coverStyle==='cork';
  document.querySelectorAll('#cvStyles .tb').forEach(b=>b.classList.toggle('on',b.dataset.s===(S.coverStyle||'linen')));
@@ -486,9 +491,9 @@ async function render(){
  const my=++rt,m=cur.getMonth(),d=cur.getDate();
  MD=pad(m+1)+'-'+pad(d);
  $('#dl').textContent=t('date',m+1,d);
- $('#ds').textContent=t('sub',S.start,S.start+4);
+ $('#ds').textContent=t('sub',S.start,lastY(),S.years);
  $('#pick').value=`${tY}-${MD}`;
- const ys=[0,1,2,3,4].map(i=>S.start+i);
+ const ys=yrs();document.body.style.setProperty('--n',S.years);
  const es=await Promise.all(ys.map(y=>get(y+'-'+MD)));
  if(my!==rt)return;
  ents={};ys.forEach((y,i)=>ents[y]=es[i]||null);
@@ -631,7 +636,7 @@ $('#fbSave').addEventListener('click',async()=>{
 });
 const stamp=()=>todayKey();
 $('#bkup').addEventListener('click',async()=>{
- const out={app:'five-year-diary',v:1,settings:{paper:S.paper,start:S.start,title:S.title,name:S.name,cover:S.cover,coverStyle:S.coverStyle,lang:S.lang,remOn:S.remOn,remT:S.remT},entries:{}};
+ const out={app:'five-year-diary',v:1,settings:{paper:S.paper,start:S.start,years:S.years,title:S.title,name:S.name,cover:S.cover,coverStyle:S.coverStyle,lang:S.lang,remOn:S.remOn,remT:S.remT},entries:{}};
  for(const k of await keys())out.entries[k]=await get(k);
  offerFile(`5 backup ${stamp()}.json`,new Blob([JSON.stringify(out)],{type:'application/json'}),t('backupReady'));
 });
@@ -639,7 +644,7 @@ $('#restore').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());if(o.app!=='five-year-diary'||!o.entries)throw 0;
   for(const[k,v]of Object.entries(o.entries))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object')await put(k,v);
-  if(o.settings){for(const k of['paper','start','title','name','cover','coverStyle','lang','remOn','remT'])if(o.settings[k]!=null)S[k]=o.settings[k];saveS();applyAll()}
+  if(o.settings){for(const k of['paper','start','years','title','name','cover','coverStyle','lang','remOn','remT'])if(o.settings[k]!=null)S[k]=o.settings[k];saveS();applyAll()}
   render();toast(t('restoreDone'))}
  catch(err){toast(t('restoreFail'))}
  e.target.value='';
@@ -687,7 +692,7 @@ async function makeBook(){
  try{
   if(!window.jspdf)await loadScript('jspdf.umd.min.js');
   try{await Promise.all([document.fonts.load("40px 'Gowun Batang'"),document.fonts.load("700 40px 'Gowun Batang'")])}catch(e){}
-  const ys=[0,1,2,3,4].map(i=>S.start+i),G={};
+  const ys=yrs(),G={};
   for(const k of await keys()){const y=+k.slice(0,4),md=k.slice(5);if(!ys.includes(y))continue;const e=await get(k);if(hasContent(e))(G[md]||(G[md]={}))[y]=e}
   const mds=Object.keys(G).sort();
   if(!mds.length){msg.textContent=t('noEntries');return}
@@ -717,8 +722,8 @@ async function makeBook(){
    await new Promise(r=>setTimeout(r));
   }
   const bc=S.coverStyle==='cork'?'#c29767':S.cover;
-  c.fillStyle=bc;c.fillRect(0,0,PW,PH);c.fillStyle=lum(bc)>.62||S.coverStyle==='cork'?'#5a4a30':'#f3ead6b0';c.textAlign='center';c.font=`40px ${BF}`;c.fillText(t('back',S.start,S.start+4),PW/2,PH-200);c.textAlign='left';add();
-  const name=`${ctitle().replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'5'} ${S.start}-${S.start+4}.pdf`;
+  c.fillStyle=bc;c.fillRect(0,0,PW,PH);c.fillStyle=lum(bc)>.62||S.coverStyle==='cork'?'#5a4a30':'#f3ead6b0';c.textAlign='center';c.font=`40px ${BF}`;c.fillText(t('back',S.start,lastY(),S.years),PW/2,PH-200);c.textAlign='left';add();
+  const name=`${ctitle().replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'5'} ${S.years===1?S.start:S.start+'-'+lastY()}.pdf`;
   msg.textContent=t('bookReady',pages);
   offerFile(name,pdf.output('blob'),t('bookReady',pages));
  }catch(err){msg.textContent=t('bookFail')}
@@ -741,13 +746,15 @@ setInterval(checkRem,60000);
 /* ---- 설정 ---- */
 const st=$('#start');
 function applyAll(){
+ S.years=Math.min(5,Math.max(1,+S.years||5));
  resolveLang();applyI18n();
- st.value=S.start;$('#paper').value=S.paper;document.body.dataset.paper=S.paper;
+ st.value=S.start;$('#span').value=String(S.years);$('#paper').value=S.paper;document.body.dataset.paper=S.paper;
  $('#cvTitle').value=S.title;$('#cvName').value=S.name;$('#lang').value=S.lang;
  $('#remOn').value=String(+S.remOn);$('#remT').value=S.remT||'21:00';
  paintCover();
 }
 st.addEventListener('change',()=>{const y=parseInt(st.value,10);if(!(y>=1900&&y<=2100)){st.value=S.start;toast(t('badYear'));return}S.start=y;saveS();paintCover();render()});
+$('#span').addEventListener('change',e=>{S.years=+e.target.value;saveS();applyAll();render()});
 $('#paper').addEventListener('change',e=>{S.paper=e.target.value;document.body.dataset.paper=S.paper;saveS()});
 $('#lang').addEventListener('change',e=>{S.lang=e.target.value;saveS();applyAll();render()});
 
