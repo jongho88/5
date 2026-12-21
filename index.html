@@ -70,34 +70,47 @@ button:focus-visible,select:focus-visible,input:focus-visible,label:focus-within
 .date{position:relative;text-align:center}
 .date h1{margin:0;font:700 30px/1.1 'Gowun Batang',serif}
 .date small{display:block;font-size:13px;color:var(--mute)}
+.dpick{position:relative;display:block}
 #pick{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+#today{margin-top:2px;min-height:30px;padding:0 12px;border:0;border-radius:15px;background:var(--ink);color:var(--desk);font-size:13px;cursor:pointer}
+.tbar{display:flex;gap:2px;padding:2px 8px 6px;max-width:620px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tbar::-webkit-scrollbar{display:none}
+.tbar>:first-child{margin-left:auto}.tbar>:last-child{margin-right:auto}
+body.pen #lock{display:none}
+.tbi{flex:none;width:48px;height:50px;display:grid;place-items:center;align-content:center;gap:1px;border:0;border-radius:12px;background:none;cursor:pointer;color:var(--ink)}
+.tbi svg{width:22px;height:22px}
+.tbi small{font-size:11.5px;line-height:1.1;color:var(--mute);white-space:nowrap}
+.tbi.on{background:var(--ink);color:var(--desk)}.tbi.on small{color:var(--desk)}
+.tbi:disabled{opacity:.35}
+.tbi .dot{width:22px;height:22px;border-radius:50%;background:var(--pc,#1f45b5);box-shadow:0 0 0 2px var(--desk),0 0 0 3px #0003}
+body:not(.pen) .pen-only{display:none}
+#colors{padding:0 8px 6px}
 .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:6px 10px;max-width:620px;margin:0 auto}
 .sep{width:1px;height:26px;background:light-dark(#0002,#fff2);margin:0 4px}
 </style>
 <header class="top">
   <div class="nav">
     <button id="prev" data-ta="prevDay">‹</button>
-    <div class="date"><h1 id="dl"></h1><small id="ds"></small><input type="date" id="pick" data-ta="pickDate"></div>
+    <div class="date"><label class="dpick"><h1 id="dl"></h1><input type="date" id="pick" data-ta="pickDate"></label><small id="ds"></small><button id="today" hidden data-t="today"></button></div>
     <button id="next" data-ta="nextDay">›</button>
   </div>
-  <div class="row" id="tools">
-    <button class="tb on" data-tool="write" data-t="write"></button>
-    <button class="tb" data-tool="pen" data-t="pen"></button>
-    <button class="tb" data-tool="pencil" data-t="pencil"></button>
-    <button class="tb" data-tool="marker" data-t="marker"></button>
-    <button class="tb" data-tool="eraser" data-t="eraser"></button>
+  <div class="tbar" id="tools">
+    <button class="tbi on" data-tool="write" data-ta="write"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg><small data-t="write"></small></button>
+    <button class="tbi" data-tool="pen" data-ta="pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l5 7-5 10-5-10z"/><circle cx="12" cy="11" r="1.3"/><path d="M12 12.5V20"/></svg><small data-t="pen"></small></button>
+    <button class="tbi" data-tool="pencil" data-ta="pencil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><small data-t="pencil"></small></button>
+    <button class="tbi" data-tool="marker" data-ta="marker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15l8-8 3 3-8 8H8z"/><path d="M8 18l-3 3h6"/></svg><small data-t="marker"></small></button>
+    <button class="tbi" data-tool="eraser" data-ta="eraser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h12"/><path d="M4 15l8-8 6 6-6 6H8z"/></svg><small data-t="eraser"></small></button>
+    <button class="tbi pen-only" id="colorBtn" data-ta="color"><i class="dot"></i><small data-t="color"></small></button>
+    <button class="tbi pen-only" id="undo" disabled data-ta="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><small data-t="undo"></small></button>
+    <button class="tbi" id="lock" data-ta="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><small data-t="lock"></small></button>
   </div>
-  <div class="row" id="colors">
+  <div class="row" id="colors" hidden>
     <button class="sw" style="--c:#22252b" data-c="#22252b" data-ta="cBlack"></button>
     <button class="sw" style="--c:#1f45b5" data-c="#1f45b5" data-ta="cBlue"></button>
     <button class="sw" style="--c:#cf3426" data-c="#cf3426" data-ta="cRed"></button>
     <button class="sw" style="--c:#23875a" data-c="#23875a" data-ta="cGreen"></button>
     <button class="sw" style="--c:#ffd21f" data-c="#ffd21f" data-ta="cYellow"></button>
     <button class="sw" style="--c:#ff7ab0" data-c="#ff7ab0" data-ta="cPink"></button>
-    <span class="sep"></span>
-    <button class="tb" id="undo" disabled data-t="undo"></button>
-    <button class="tb" id="today" data-t="today"></button>
-    <button class="tb" id="lock" data-t="lock"></button>
   </div>
 </header>
 
@@ -245,7 +258,7 @@ const saveS=()=>{try{localStorage.setItem('fy.s',JSON.stringify(S))}catch(e){}};
 /* ---- 언어 ---- */
 const D={ko:{
  open:'펼치기',locked:'비밀번호로 잠겨 있어요',pinEnter:'비밀번호를 입력하세요',pinNow:'지금 비밀번호',pinNew:'새 비밀번호 4자리',pinAgain:'한 번 더 입력하세요',pinMismatch:'두 번 입력한 숫자가 달라요',pinMade:'비밀번호를 만들었어요',pinOffDone:'비밀번호를 껐어요',cancel:'취소',del:'지우기',
- prevDay:'전날',nextDay:'다음 날',pickDate:'날짜 고르기',write:'글쓰기',pen:'만년필',pencil:'연필',marker:'마커',eraser:'지우개',undo:'되돌리기',today:'오늘',lock:'잠그기',close:'닫기',
+ prevDay:'전날',nextDay:'다음 날',pickDate:'날짜 고르기',write:'글쓰기',pen:'만년필',pencil:'연필',marker:'마커',eraser:'지우개',undo:'되돌리기',color:'색',today:'오늘',lock:'잠그기',close:'닫기',
  cBlack:'검정',cBlue:'파랑',cRed:'빨강',cGreen:'초록',cYellow:'노랑',cPink:'분홍',
  nudge:'오늘 일기를 아직 안 썼어요. 지금 써 볼까요?',remToast:'일기 쓸 시간이에요',samePhotos:'같은 날 사진',
  sub:(a,b,n)=>n===1?`${a} · 이 해의 하루`:`${a}–${b} · ${KN[n]} 해의 같은 날`,date:(m,d)=>`${m}월 ${d}일`,wd:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'],
@@ -268,7 +281,7 @@ const D={ko:{
  privacy:'일기는 서버로 보내지 않고 이 기기 안에만 저장돼요.',coffeeAsk:'이 앱이 마음에 드셨나요?',coffee:'커피 한 잔 사 주기'
 },en:{
  open:'Open',locked:'Locked with a passcode',pinEnter:'Enter your passcode',pinNow:'Current passcode',pinNew:'New 4-digit passcode',pinAgain:'Enter it again',pinMismatch:"The two entries didn't match",pinMade:'Passcode set',pinOffDone:'Passcode turned off',cancel:'Cancel',del:'Delete',
- prevDay:'Previous day',nextDay:'Next day',pickDate:'Pick a date',write:'Write',pen:'Pen',pencil:'Pencil',marker:'Marker',eraser:'Eraser',undo:'Undo',today:'Today',lock:'Lock',close:'Close',
+ prevDay:'Previous day',nextDay:'Next day',pickDate:'Pick a date',write:'Write',pen:'Pen',pencil:'Pencil',marker:'Marker',eraser:'Eraser',undo:'Undo',color:'Color',today:'Today',lock:'Lock',close:'Close',
  cBlack:'Black',cBlue:'Blue',cRed:'Red',cGreen:'Green',cYellow:'Yellow',cPink:'Pink',
  nudge:"You haven't written today yet. Write now?",remToast:'Time to write your diary',samePhotos:'Photos from this day',
  sub:(a,b,n)=>n===1?`${a} · one year of days`:`${a}–${b} · the same day, ${EN[n]} years`,date:(m,d)=>new Date(2000,m-1,d).toLocaleDateString('en-US',{month:'long',day:'numeric'}),wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
@@ -503,7 +516,7 @@ async function render(){
  MD=pad(m+1)+'-'+pad(d);
  $('#dl').textContent=t('date',m+1,d);
  $('#ds').textContent=t('sub',S.start,lastY(),S.years);
- $('#pick').value=`${tY}-${MD}`;
+ $('#pick').value=`${tY}-${MD}`;$('#today').hidden=cur.getTime()===today.getTime();
  const ys=yrs();document.body.style.setProperty('--n',S.years);
  const es=await Promise.all(ys.map(y=>get(y+'-'+MD)));
  if(my!==rt)return;
@@ -627,11 +640,13 @@ $('#undo').addEventListener('click',()=>{const u=undo.pop();if(!u)return;const e
  if(u.op==='add'){const i=e.strokes.indexOf(u.s);if(i>=0)e.strokes.splice(i,1)}else e.strokes.splice(Math.min(u.i,e.strokes.length),0,u.s);
  save(u.y);const cv=document.querySelector(`.card[data-y="${u.y}"] canvas.ink`);if(cv&&cv._draw)cv._draw();updUndo()});
 function setTool(x){tool=x;document.body.classList.toggle('pen',x!=='write');
- document.querySelectorAll('#tools .tb').forEach(b=>b.classList.toggle('on',b.dataset.tool===x));
+ document.querySelectorAll('#tools [data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===x));
  const c=col[x];document.querySelectorAll('#colors .sw').forEach(b=>b.classList.toggle('on',!!c&&b.dataset.c===c));
+ $('#colorBtn').hidden=!c;if(c)$('#colorBtn').style.setProperty('--pc',c);if(!c||x==='write')$('#colors').hidden=true;
  if(x!=='write'&&document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
-document.querySelectorAll('#tools .tb').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
-document.querySelectorAll('#colors .sw').forEach(b=>b.addEventListener('click',()=>{const x=col[tool]?tool:'pen';col[x]=b.dataset.c;setTool(x)}));
+document.querySelectorAll('#tools [data-tool]').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
+$('#colorBtn').addEventListener('click',()=>$('#colors').hidden=!$('#colors').hidden);
+document.querySelectorAll('#colors .sw').forEach(b=>b.addEventListener('click',()=>{const x=col[tool]?tool:'pen';col[x]=b.dataset.c;setTool(x);$('#colors').hidden=true}));
 
 /* ---- 날짜 이동 ---- */
 const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);render()};
