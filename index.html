@@ -154,7 +154,9 @@ main{max-width:620px;margin:0 auto;padding:6px 14px 40px}
 [data-paper=grid] .in{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:1em 1em}
 .hd{display:flex;align-items:center;gap:2.4cqw;height:11.5cqw;border-bottom:1px solid #00000022;padding-bottom:1.5cqw;margin-bottom:3cqw}
 .yr{font-size:7cqw;font-weight:700;line-height:1}
-.wd{font-size:3.6cqw;color:#6b6559}
+.md{font-size:4.6cqw;font-weight:700;line-height:1;margin-left:-.6cqw}
+.wd{font-size:3.6cqw;color:#6b6559;white-space:nowrap}
+.wx,.cam{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .this .yr{color:var(--blue)}
 .this::after{content:"";position:absolute;top:0;left:1.8cqw;width:3cqw;height:11cqw;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);z-index:3}
 .wx,.cam{display:flex;align-items:center;gap:1.2cqw;font:inherit;font-size:3.5cqw;color:#4a4d55;background:none;border:0;height:10cqw;padding:0 0 0 1.5cqw;cursor:pointer;white-space:nowrap}
@@ -605,7 +607,7 @@ function cardHTML(y,m,d){
  const st=status(y,m,d),e=ents[y];
  const wd=st==='none'?'':t('wd')[new Date(y,m,d).getDay()];
  const cam=st==='edit'&&!(e&&e.photo)?`<label class="cam">${CAM}${t('photo')}<input type="file" accept="image/*"></label>`:'';
- const hd=`<div class="hd"><span class="yr">${y}</span><span class="wd">${wd}</span>${cam}${wxBtn(e,st)}</div>`;
+ const hd=`<div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span>${cam}${wxBtn(e,st)}</div>`;
  let b='';
  if(st==='none')b=`<p class="note">${t('noLeap',y)}</p>`;
  else if(st==='future')b=`<p class="note">${t('future',y-tY)}</p>`;
@@ -828,7 +830,8 @@ async function drawBlock(c,x,y0,cw,yr,e,md){
  const hb=y0+cw*.045+cw*.1;
  c.font=`700 ${cw*.07}px ${BF}`;c.fillText(String(yr),x+pl,hb-cw*.012);
  const yw=c.measureText(String(yr)).width;
- c.font=`${cw*.036}px ${BF}`;c.fillStyle='#6b6559';c.fillText(wd,x+pl+yw+cw*.024,hb-cw*.014);
+ c.font=`700 ${cw*.046}px ${BF}`;const mdt=`${mm}/${dd}`;c.fillText(mdt,x+pl+yw+cw*.018,hb-cw*.012);const mw=c.measureText(mdt).width;
+ c.font=`${cw*.036}px ${BF}`;c.fillStyle='#6b6559';c.fillText(wd,x+pl+yw+cw*.018+mw+cw*.024,hb-cw*.014);
  if(e.weather&&WX[e.weather]){c.font=`${cw*.035}px ${BF}`;c.fillStyle='#4a4d55';c.textAlign='right';c.fillText(wxText(e),x+cw-cw*.055,hb-cw*.014);c.textAlign='left'}
  c.fillStyle='#00000022';c.fillRect(x+pl,y0+cw*.045+cw*.115-1,tw,1);
  let ty=y0+cw*.045+cw*.115+cw*.03;
