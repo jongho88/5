@@ -217,6 +217,7 @@ body.pen body.pen.pencil </style>
 .scard p{margin:0;font-size:14px;line-height:1.55;color:var(--mute)}
 .scard label{display:grid;grid-template-columns:6.5em minmax(0,1fr);align-items:center;gap:8px}
 .scard select,.scard input[type=text],.scard input[type=time],.scard input[type=number]{min-height:44px;font-size:16px;border-radius:10px;border:1px solid light-dark(#0002,#fff3);background:light-dark(#fff,#2a2d33);padding:0 10px;width:100%}
+.steps{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:14px;color:var(--mute);line-height:1.5}
 .tb.pri{background:var(--ink);color:var(--desk);justify-self:start;font-size:16px}
 .bar{height:8px;border-radius:4px;background:light-dark(#0001,#fff2);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#e0a800}
@@ -266,6 +267,14 @@ body.pen body.pen.pencil </style>
       <p data-t="bookNote"></p>
     </section>
     <section class="scard">
+      <h3 data-t="printH"></h3>
+      <p data-t="printP"></p>
+      <ol class="steps"><li data-t="printS1"></li><li data-t="printS2"></li><li data-t="printS3"></li><li data-t="printS4"></li></ol>
+      <button class="tb pri" id="mkPrint" data-t="mkPrint"></button>
+      <a class="tb" href="https://www.lulu.com/create" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-self:start;text-decoration:none;color:inherit" data-t="luluBtn"></a>
+      <p data-t="printNote"></p>
+    </section>
+    <section class="scard">
       <h3 data-t="coverH"></h3>
       <canvas id="cvPrev" width="600" height="880" role="img"></canvas>
       <label><span data-t="titleL"></span> <input type="text" id="cvTitle" maxlength="24"></label>
@@ -285,12 +294,17 @@ body.pen body.pen.pencil </style>
       <p data-t="remNote"></p>
     </section>
     <section class="scard">
+      <h3 data-t="quickH"></h3>
+      <label><span data-t="quickL"></span> <select id="quick"><option value="1" data-t="on"></option><option value="0" data-t="off"></option></select></label>
+      <p data-t="quickNote"></p>
+    </section>
+    <section class="scard">
       <h3 data-t="langH"></h3>
       <label><span data-t="langH"></span> <select id="lang"><option value="auto" data-t="langAuto"></option><option value="ko">한국어</option><option value="en">English</option></select></label>
     </section>
     <section class="scard">
       <h3 data-t="backupH"></h3>
-      <div class="btns"><button class="tb" id="bkup" data-t="backupSave"></button><label class="tb" style="display:inline-flex;align-items:center"><span data-t="restore"></span><input type="file" id="restore" accept=".json,application/json" hidden></label></div>
+      <div class="btns"><button class="tb" id="bkup" data-t="backupSave"></button><button class="tb" id="txtOut" data-t="txtOut"></button><label class="tb" style="display:inline-flex;align-items:center"><span data-t="restore"></span><input type="file" id="restore" accept=".json,application/json" hidden></label></div>
       <p data-t="backupNote"></p>
     </section>
     <section class="scard">
@@ -347,7 +361,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const T=new Date(),tY=T.getFullYear(),today=new Date(tY,T.getMonth(),T.getDate());
 let cur=new Date(today);
 
-let S={paper:'lined',start:tY,title:'',name:'',cover:'#23325c',coverStyle:'linen',pin:null,salt:null,lang:'auto',remOn:1,remT:'21:00',years:5,bookSize:'a5'};
+let S={paper:'lined',start:tY,title:'',name:'',cover:'#23325c',coverStyle:'linen',pin:null,salt:null,lang:'auto',remOn:1,remT:'21:00',years:5,bookSize:'a5',quick:1};
 try{Object.assign(S,JSON.parse(localStorage.getItem('fy.s')||'{}'))}catch(e){}
 S.years=Math.min(5,Math.max(1,+S.years||5));
 const KN=['','한','두','세','네','다섯'],EN=['','one','two','three','four','five'];
@@ -356,7 +370,13 @@ const saveS=()=>{try{localStorage.setItem('fy.s',JSON.stringify(S))}catch(e){}};
 
 /* ---- 언어 ---- */
 const D={ko:{
- settingsS:'설정',supS:'후원',supH:'후원하기',done:'완료',diaryH:'일기장',bookNote:'만든 PDF를 아이폰의 “파일”이나 iCloud Drive에 저장해 두었다가 인쇄 업체에 올리면 책으로 받아볼 수 있어요.',
+ settingsS:'설정',printH:'종이책으로 받기',printP:'인쇄 업체 Lulu에서 하드커버 책으로 주문할 수 있게, 인쇄용 속지 PDF와 앞표지 이미지를 만들어요.',
+ printS1:'아래 “인쇄용 파일 만들기”를 눌러 속지 PDF와 앞표지 이미지를 차례로 저장해요.',printS2:'Lulu에 들어가 인쇄 책(Print Book)을 고르고, 책 크기와 하드커버(Casewrap)를 골라요.',printS3:'속지 PDF를 올리고, 표지 만들기에서 앞표지 이미지를 올려요.',printS4:'미리보기를 확인하고 주문해요. 결제와 배송은 Lulu에서 해요.',
+ mkPrint:'인쇄용 파일 만들기',luluBtn:'Lulu에서 책 만들기 ↗',printNote:'Lulu 계정이 필요해요. 일기는 직접 올리실 때만 Lulu로 보내지고, 이 앱은 아무것도 보내지 않아요. 인쇄용 속지는 흰 바탕에 여백을 넓게 잡았고, 24쪽보다 적으면 빈 쪽을 채워요.',
+ printReady:p=>`인쇄용 속지 ${p}쪽과 앞표지가 준비됐어요.`,printF1:p=>`1/2 인쇄용 속지 PDF (${p}쪽)`,printF2:'2/2 앞표지 이미지',
+ txtOut:'글 내보내기 (텍스트)',txtReady:n=>`${n}개의 일기를 텍스트 파일로 준비했어요.`,photoMark:'[사진]',
+ quickH:'바로 쓰기',quickL:'열면 바로',quickNote:'표지를 펼치면 오늘 칸에 바로 글을 쓸 수 있게 키보드가 올라와요.',
+ supS:'후원',supH:'후원하기',done:'완료',diaryH:'일기장',bookNote:'만든 PDF를 아이폰의 “파일”이나 iCloud Drive에 저장해 두었다가 인쇄 업체에 올리면 책으로 받아볼 수 있어요.',
  supIntro:'5는 하루하루를 같은 날짜의 지난 해와 나란히 기록할 수 있도록 만든 무료 일기장 앱입니다.',supUseH:'후원은 이렇게 쓰입니다',
  sup1h:'안정적인 운영과 유지보수',sup1p:'오류 수정과 새 버전 관리, 아이폰·아이패드에서의 시험에 사용됩니다.',
  sup2h:'더 좋은 일기장으로',sup2p:'표지와 종이, 펜을 더하고 일기를 책으로 인쇄하기 더 쉽게 만드는 데 사용됩니다.',
@@ -387,7 +407,13 @@ const D={ko:{
  pencilToast:'Apple Pencil로 그려요. 손가락은 스크롤용이에요.',photoFail:'사진을 불러오지 못했어요',saveBtn:'저장하기',saved:'저장했어요',saveFail:'저장하지 못했어요',
  privacy:'일기는 서버로 보내지 않고 이 기기 안에만 저장돼요.',coffeeAsk:'이 앱이 마음에 드셨나요?',coffee:'커피 한 잔 사 주기'
 },en:{
- settingsS:'Settings',supS:'Support',supH:'Support 5',done:'Done',diaryH:'Diary',bookNote:'Save the PDF to Files or iCloud Drive, then upload it to a print service to get it back as a printed book.',
+ settingsS:'Settings',printH:'Get a printed book',printP:'Make a print-ready interior PDF and front cover image so you can order a hardcover from the print service Lulu.',
+ printS1:'Tap “Make print files” and save the interior PDF and the front cover image, one after the other.',printS2:'On Lulu, choose Print Book, your book size, and Hardcover (Casewrap).',printS3:'Upload the interior PDF, then upload the front cover image in the cover step.',printS4:'Check the preview and order. Payment and shipping happen on Lulu.',
+ mkPrint:'Make print files',luluBtn:'Make a book on Lulu ↗',printNote:'You need a Lulu account. Your diary only reaches Lulu if you upload it yourself; this app sends nothing. The print interior uses white pages and wider margins, and adds blank pages if there are fewer than 24.',
+ printReady:p=>`Print interior (${p} pages) and front cover are ready.`,printF1:p=>`1/2 Print interior PDF (${p} pages)`,printF2:'2/2 Front cover image',
+ txtOut:'Export text',txtReady:n=>`${n} entries ready as a text file.`,photoMark:'[photo]',
+ quickH:'Quick start',quickL:'On open',quickNote:'When you open the cover, the keyboard comes up in today’s entry so you can start writing right away.',
+ supS:'Support',supH:'Support 5',done:'Done',diaryH:'Diary',bookNote:'Save the PDF to Files or iCloud Drive, then upload it to a print service to get it back as a printed book.',
  supIntro:'5 is a free diary app for writing each day next to the same date in past years.',supUseH:'How your support helps',
  sup1h:'Reliable upkeep',sup1p:'Bug fixes, new versions, and testing on iPhone and iPad.',
  sup2h:'A better diary',sup2p:'More covers, papers and pens, and easier printing of your diary as a book.',
@@ -561,10 +587,12 @@ function askPin(title,check,cancel=true){
  });
 }
 const verify=async p=>(await hash(p))===S.pin;
+function focusToday(){if(cur.getTime()!==today.getTime())return;const ta=document.querySelector('.card.this .tx[contenteditable]');if(!ta)return;
+ ta.focus({preventScroll:true});const r=document.createRange();r.selectNodeContents(ta);r.collapse(false);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);ta.scrollIntoView({block:'center'})}
 function showCover(){paintCover();$('#cover').hidden=false;document.body.style.overflow='hidden'}
 $('#openBtn').addEventListener('click',async()=>{
  if(S.pin&&!await askPin(t('pinEnter'),verify,true))return;
- $('#cover').hidden=true;document.body.style.overflow='';autoWeather();
+ $('#cover').hidden=true;document.body.style.overflow='';autoWeather();if(+S.quick)focusToday();
 });
 $('#lock').addEventListener('click',showCover);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.pin)showCover()});
@@ -784,29 +812,35 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cal').hidden)closeCal()
 addEventListener('keydown',e=>{if(!$('#pm').hidden||!$('#cover').hidden||!$('#cal').hidden)return;if(/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
 
 /* ---- 파일 저장: 준비되면 저장 버튼 ---- */
-let pending=null;
+let pending=null,queue=[];
 function offerFile(name,blob,msg){pending={name,blob};$('#fbTxt').textContent=msg;$('#fileBar').hidden=false}
-$('#fbX').addEventListener('click',()=>{pending=null;$('#fileBar').hidden=true});
+function offerFiles(list){queue=list.slice(1);offerFile(list[0].name,list[0].blob,list[0].msg)}
+$('#fbX').addEventListener('click',()=>{pending=null;queue=[];$('#fileBar').hidden=true});
 $('#fbSave').addEventListener('click',async()=>{
  if(!pending)return;const{name,blob}=pending;
  try{
   const file=new File([blob],name,{type:blob.type||'application/octet-stream'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]})}
   else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-  pending=null;$('#fileBar').hidden=true;toast(t('saved'));
+  pending=null;$('#fileBar').hidden=true;toast(t('saved'));if(queue.length){const n=queue.shift();setTimeout(()=>offerFile(n.name,n.blob,n.msg),400)}
  }catch(e){if(e&&e.name==='AbortError')return;toast(t('saveFail'))}
 });
 const stamp=()=>todayKey();
 $('#bkup').addEventListener('click',async()=>{
- const out={app:'five-year-diary',v:1,settings:{paper:S.paper,start:S.start,years:S.years,bookSize:S.bookSize,title:S.title,name:S.name,cover:S.cover,coverStyle:S.coverStyle,lang:S.lang,remOn:S.remOn,remT:S.remT},entries:{}};
+ const out={app:'five-year-diary',v:1,settings:{paper:S.paper,start:S.start,years:S.years,quick:S.quick,bookSize:S.bookSize,title:S.title,name:S.name,cover:S.cover,coverStyle:S.coverStyle,lang:S.lang,remOn:S.remOn,remT:S.remT},entries:{}};
  for(const k of await keys())out.entries[k]=await get(k);
  offerFile(`5 backup ${stamp()}.json`,new Blob([JSON.stringify(out)],{type:'application/json'}),t('backupReady'));
 });
+$('#txtOut').addEventListener('click',async()=>{
+ const ks=(await keys()).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort();let out=`${ctitle()} (${yrRange(S.start,lastY())})\n\n`,n=0;
+ for(const k of ks){const e=await get(k);if(!e||!((e.text&&e.text.trim())||e.photo))continue;const[y,m,d]=k.split('-').map(Number);
+  out+=`${'='.repeat(24)}\n${y}-${pad(m)}-${pad(d)} ${t('wd')[new Date(y,m-1,d).getDay()]}${e.weather?' · '+wxText(e):''}${e.photo?' '+t('photoMark'):''}\n\n${(e.text||'').trim()}\n\n`;n++}
+ offerFile(`5 diary ${stamp()}.txt`,new Blob([out],{type:'text/plain;charset=utf-8'}),t('txtReady',n))});
 $('#restore').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());if(o.app!=='five-year-diary'||!o.entries)throw 0;
   for(const[k,v]of Object.entries(o.entries))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object')await put(k,v);
-  if(o.settings){for(const k of['paper','start','years','bookSize','title','name','cover','coverStyle','lang','remOn','remT'])if(o.settings[k]!=null)S[k]=o.settings[k];saveS();applyAll()}
+  if(o.settings){for(const k of['paper','start','years','quick','bookSize','title','name','cover','coverStyle','lang','remOn','remT'])if(o.settings[k]!=null)S[k]=o.settings[k];saveS();applyAll()}
   render();toast(t('restoreDone'))}
  catch(err){toast(t('restoreFail'))}
  e.target.value='';
@@ -863,8 +897,8 @@ const ph=e.photo?await loadImg(e.photo):null;
   c.restore()}
  return h;
 }
-async function makeBook(){
- const btn=$('#mkBook'),bar=$('#bkBar'),msg=$('#bkMsg');
+async function makeBook(print){
+ const btn=$(print?'#mkPrint':'#mkBook'),bar=$('#bkBar'),msg=$('#bkMsg');
  btn.disabled=true;bar.hidden=false;msg.hidden=false;msg.textContent=t('preparing');bar.firstElementChild.style.width='0';
  try{
   if(!window.jspdf)await loadScript('jspdf.umd.min.js');
@@ -876,38 +910,44 @@ async function makeBook(){
   const[bw,bh]=BOOK[S.bookSize]||BOOK.a5;PH=Math.round(PW*bh/bw);
   const pdf=new window.jspdf.jsPDF({unit:'mm',format:[bw,bh],orientation:'portrait',compress:true});
   const pxW=Math.round(bw/25.4*300),K=pxW/PW,cv=document.createElement('canvas');cv.width=pxW;cv.height=Math.round(PH*K);const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);
-  let pages=0;
+  const MM=print?150:M;let pages=0;
   const add=()=>{if(pages)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.86),'JPEG',0,0,bw,bh);pages++};
   const foot=()=>{c.fillStyle='#8a8478';c.font="30px 'Gowun Dodum',sans-serif";c.textAlign='center';c.fillText(String(pages),PW/2,PH-60);c.textAlign='left'};
-  c.clearRect(0,0,PW,PH);drawFace(c,0,0,PW,PH,false);add();
-  const cw=PW-2*M;
+  if(!print){c.clearRect(0,0,PW,PH);drawFace(c,0,0,PW,PH,false);add()}
+  const cw=PW-2*MM;
   for(let i=0;i<mds.length;i++){
    const md=mds[i],[mm,dd]=md.split('-').map(Number);
    let cont=false,yPos;
-   const startPage=()=>{c.fillStyle=PAPER();c.fillRect(0,0,PW,PH);
-    c.fillStyle='#2a2c31';c.font=`700 64px ${BF}`;c.fillText(t('date',mm,dd)+(cont?t('cont'):''),M,M+60);
-    c.fillStyle='#00000030';c.fillRect(M,M+90,cw,2);yPos=M+130};
+   const startPage=()=>{c.fillStyle=print?'#ffffff':PAPER();c.fillRect(0,0,PW,PH);
+    c.fillStyle='#2a2c31';c.font=`700 64px ${BF}`;c.fillText(t('date',mm,dd)+(cont?t('cont'):''),MM,MM+60);
+    c.fillStyle='#00000030';c.fillRect(MM,MM+90,cw,2);yPos=MM+130};
    startPage();
    for(const yr of ys){
-    const e=G[md][yr];if(!hasContent(e)&&new Date(yr,mm-1,dd)>today)continue;let w=cw,h=blockH(c,e,w);const avail=PH-M-60-yPos,full=PH-M-60-(M+130);
-    if(h>avail&&yPos>M+130){foot();add();cont=true;startPage()}
+    const e=G[md][yr];if(!hasContent(e)&&new Date(yr,mm-1,dd)>today)continue;let w=cw,h=blockH(c,e,w);const avail=PH-MM-60-yPos,full=PH-MM-60-(MM+130);
+    if(h>avail&&yPos>MM+130){foot();add();cont=true;startPage()}
     if(h>full){w=cw*full/h;h=blockH(c,e,w)}
-    await drawBlock(c,M+(cw-w)/2,yPos,w,yr,e,md);yPos+=h+36;
+    await drawBlock(c,MM+(cw-w)/2,yPos,w,yr,e,md);yPos+=h+36;
    }
    foot();add();
    bar.firstElementChild.style.width=Math.round((i+1)/mds.length*100)+'%';
    msg.textContent=t('adding',i+1,mds.length);
    await new Promise(r=>setTimeout(r));
   }
+  if(print){while(pages<24||pages%2){c.fillStyle='#fff';c.fillRect(0,0,PW,PH);add()}}
   const bc=S.coverStyle==='cork'?'#c29767':S.cover;
-  c.fillStyle=bc;c.fillRect(0,0,PW,PH);c.fillStyle=lum(bc)>.62||S.coverStyle==='cork'?'#5a4a30':'#f3ead6b0';c.textAlign='center';c.font=`40px ${BF}`;c.fillText(t('back',S.start,lastY(),S.years),PW/2,PH-200);c.textAlign='left';add();
+  if(!print){c.fillStyle=bc;c.fillRect(0,0,PW,PH);c.fillStyle=lum(bc)>.62||S.coverStyle==='cork'?'#5a4a30':'#f3ead6b0';c.textAlign='center';c.font=`40px ${BF}`;c.fillText(t('back',S.start,lastY(),S.years),PW/2,PH-200);c.textAlign='left';add()}
   const name=`${ctitle().replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'5'} ${S.years===1?S.start:S.start+'-'+lastY()}.pdf`;
   msg.textContent=t('bookReady',pages);
-  offerFile(name,pdf.output('blob'),t('bookReady',pages));
+  if(!print){offerFile(name,pdf.output('blob'),t('bookReady',pages));return}
+  const bl=3.175,cW=Math.round((bw+2*bl)/25.4*300),cH=Math.round((bh+2*bl)/25.4*300),cc=document.createElement('canvas');cc.width=cW;cc.height=cH;drawFace(cc.getContext('2d'),0,0,cW,cH,false);
+  const cover=await new Promise(r=>cc.toBlob(r,'image/jpeg',.92));
+  msg.textContent=t('printReady',pages);
+  offerFiles([{name:name.replace(/\.pdf$/,' interior.pdf'),blob:pdf.output('blob'),msg:t('printF1',pages)},{name:name.replace(/\.pdf$/,' cover.jpg'),blob:cover,msg:t('printF2')}]);
  }catch(err){msg.textContent=t('bookFail')}
  finally{btn.disabled=false;setTimeout(()=>bar.hidden=true,1500)}
 }
-$('#mkBook').addEventListener('click',makeBook);
+$('#mkBook').addEventListener('click',()=>makeBook(false));
+$('#mkPrint').addEventListener('click',()=>makeBook(true));
 
 /* ---- 설정·후원 화면 ---- */
 function openSheet(id){const el=$('#'+id);el.hidden=false;el.scrollTop=0;document.body.style.overflow='hidden';if(id==='setSheet')paintCover()}
@@ -947,12 +987,13 @@ const st=$('#start');
 function applyAll(){
  S.years=Math.min(5,Math.max(1,+S.years||5));
  resolveLang();applyI18n();
- st.value=S.start;$('#bookSize').value=BOOK[S.bookSize]?S.bookSize:'a5';$('#span').value=String(S.years);$('#paper').value=S.paper;document.body.dataset.paper=S.paper;
+ st.value=S.start;$('#quick').value=String(+S.quick);$('#bookSize').value=BOOK[S.bookSize]?S.bookSize:'a5';$('#span').value=String(S.years);$('#paper').value=S.paper;document.body.dataset.paper=S.paper;
  $('#cvTitle').value=S.title;$('#cvName').value=S.name;$('#lang').value=S.lang;
  $('#remOn').value=String(+S.remOn);$('#remT').value=S.remT||'21:00';
  paintCover();
 }
 st.addEventListener('change',()=>{const y=parseInt(st.value,10);if(!(y>=1900&&y<=2100)){st.value=S.start;toast(t('badYear'));return}S.start=y;saveS();paintCover();render()});
+$('#quick').addEventListener('change',e=>{S.quick=+e.target.value;saveS()});
 $('#bookSize').addEventListener('change',e=>{S.bookSize=e.target.value;saveS()});
 $('#span').addEventListener('change',e=>{S.years=+e.target.value;saveS();applyAll();render()});
 $('#paper').addEventListener('change',e=>{S.paper=e.target.value;document.body.dataset.paper=S.paper;saveS()});
