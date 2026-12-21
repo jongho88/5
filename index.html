@@ -184,11 +184,19 @@ span.wx{cursor:default}
 .pola img{display:block;width:100%;aspect-ratio:1;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .this .pola{cursor:grab;touch-action:none}
 .this .pola.drag{cursor:grabbing;box-shadow:0 1cqw 3cqw #0004,0 4cqw 8cqw -3cqw #0005}
-.pola .rm,.pola .rot{position:absolute;display:none;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;cursor:pointer;box-shadow:0 2px 6px #0004}
+.pola .rm,.pola .rot,.pola .pinb{position:absolute;display:none;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;cursor:pointer;box-shadow:0 2px 6px #0004}
 .pola .rm{right:-14px;top:-14px;background:#2a2c31;color:#fff;font-size:14px;line-height:1}
 .pola .rot{left:50%;top:-46px;margin-left:-17px;background:#fff;color:#1f45b5;touch-action:none}
 .pola .rot svg{width:20px;height:20px}
 .pola.sel{outline:2px dashed #1f45b5;outline-offset:4px}
+.pola .pinb{left:-14px;top:-14px;background:#fff;color:#c62828}
+.pola .pinb svg{width:18px;height:18px}
+.pola.pinned .pinb{background:#c62828;color:#fff}
+.pola.sel .pinb{display:grid}
+.pola.pinned .rot{display:none!important}
+.this .pola.pinned{cursor:default}
+.pola .pin{position:absolute;left:50%;top:-1.4cqw;width:4.6cqw;height:4.6cqw;margin-left:-2.3cqw;border-radius:50%;z-index:2;background:radial-gradient(circle at 34% 32%,#ffb4a8 0 12%,#e53935 40%,#8e1b1b 100%);box-shadow:.3cqw .8cqw 1cqw #0005;display:none}
+.pola.pinned .pin{display:block}
 .pola.sel .rm,.pola.sel .rot{display:grid}
 .pola .rm,.pola .rot svg{transform:rotate(calc(-1*var(--r,0deg)))}
 .in{min-height:var(--mh,0)}
@@ -362,7 +370,7 @@ const D={ko:{
  nudge:'오늘 일기를 아직 안 썼어요. 지금 써 볼까요?',remToast:'일기 쓸 시간이에요',samePhotos:'같은 날 사진',
  sub:(a,b,n)=>n===1?`${a} · 이 해의 하루`:`${a}–${b} · ${KN[n]} 해의 같은 날`,date:(m,d)=>`${m}월 ${d}일`,wd:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'],
  sun:'맑음',partly:'구름 조금',cloud:'흐림',rain:'비',snow:'눈',weather:'날씨',wxNote:'위치를 허용하면 오늘 날씨가 자동으로 들어가요. 직접 고를 수도 있어요.',
- photo:'사진',removePhoto:'사진 빼기',hlOff:'지우기',rotate:'사진 돌리기',placeholder:'오늘은 어땠나요?',empty:'이 날은 비어 있어요.',diaryOf:y=>`${y}년 일기`,photoOf:y=>`${y}년 이 날의 사진`,
+ photo:'사진',removePhoto:'사진 빼기',pinPhoto:'사진 고정',pinned:'사진을 고정했어요',unpinned:'고정을 풀었어요',hlOff:'지우기',rotate:'사진 돌리기',placeholder:'오늘은 어땠나요?',empty:'이 날은 비어 있어요.',diaryOf:y=>`${y}년 일기`,photoOf:y=>`${y}년 이 날의 사진`,
  noLeap:y=>`${y}년은 윤년이 아니라 2월 29일이 없어요.`,future:n=>n===1?'내년 이 날, 여기에 쓰게 돼요.':`${n}년 뒤 이 날, 여기에 쓰게 돼요.`,
  bookH:'한 권의 책으로',bookP:'일기장을 다 채우면 표지부터 마지막 날까지 PDF 책으로 만들어요. 그 전에도 지금까지 쓴 날만 모아 만들어 볼 수 있어요.',mkBook:'PDF 책 만들기',sizeL:'책 크기',szA5:'A5 · 148×210mm',szUS55:'5.5×8.5인치 · 미국 다이어리',szUS6:'6×9인치 · 미국 책',
  preparing:'준비하는 중…',noEntries:'아직 책에 넣을 일기가 없어요.',adding:(i,n)=>`${i} / ${n}일 넣는 중…`,bookReady:p=>`표지 포함 ${p}쪽짜리 책이 준비됐어요.`,bookFail:'책을 만들지 못했어요. 다시 해 보세요.',
@@ -393,7 +401,7 @@ const D={ko:{
  nudge:"You haven't written today yet. Write now?",remToast:'Time to write your diary',samePhotos:'Photos from this day',
  sub:(a,b,n)=>n===1?`${a} · one year of days`:`${a}–${b} · the same day, ${EN[n]} years`,date:(m,d)=>new Date(2000,m-1,d).toLocaleDateString('en-US',{month:'long',day:'numeric'}),wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
  sun:'Sunny',partly:'Partly cloudy',cloud:'Cloudy',rain:'Rain',snow:'Snow',weather:'Weather',wxNote:"Allow location and today's weather fills in by itself. You can also pick it.",
- photo:'Photo',removePhoto:'Remove photo',hlOff:'Clear',rotate:'Rotate photo',placeholder:'How was today?',empty:'Nothing written this day.',diaryOf:y=>`Diary for ${y}`,photoOf:y=>`Photo from this day in ${y}`,
+ photo:'Photo',removePhoto:'Remove photo',pinPhoto:'Pin photo',pinned:'Photo pinned',unpinned:'Photo unpinned',hlOff:'Clear',rotate:'Rotate photo',placeholder:'How was today?',empty:'Nothing written this day.',diaryOf:y=>`Diary for ${y}`,photoOf:y=>`Photo from this day in ${y}`,
  noLeap:y=>`${y} isn't a leap year, so there's no February 29.`,future:n=>n===1?"You'll write here on this day next year.":`You'll write here on this day in ${n} years.`,
  bookH:'Make it a book',bookP:"When your diary is full, turn them into a PDF book from cover to last day. You can also make one anytime from the days you've written so far.",mkBook:'Make PDF book',sizeL:'Book size',szA5:'A5 · 148×210 mm',szUS55:'5.5×8.5 in · US diary',szUS6:'6×9 in · US trade book',
  preparing:'Preparing…',noEntries:'No entries to put in the book yet.',adding:(i,n)=>`Adding day ${i} of ${n}…`,bookReady:p=>`Your ${p}-page book, cover included, is ready.`,bookFail:"Couldn't make the book. Please try again.",
@@ -600,9 +608,10 @@ function floatsHTML(e,y){if(!(e&&e.photo))return'';const g=fgeo(posOf(e,y)),sd=g
  return`<i class="fsp" style="float:${sd};width:0;height:${cq(g.sp)}"></i><i class="ffl" style="float:${sd};clear:${sd};width:${cq(g.w)};height:${cq(g.h)}"></i>`}
 function applyFloats(card,p){const a=card.querySelector('.fsp'),b=card.querySelector('.ffl');if(!a||!b)return;const g=fgeo(p),sd=g.left?'left':'right';
  a.style.float=b.style.float=b.style.clear=sd;a.style.height=cq(g.sp);b.style.width=cq(g.w);b.style.height=cq(g.h)}
+const PINI=sv('<path d="M9 3h6l-1 6 3 3H7l3-3z"/><path d="M12 15v6"/>');
 const ROT=sv('<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/>');
 function pola(e,y,edit){if(!(e&&e.photo))return'';const p=posOf(e,y);
- return`<div class="pola" style="--x:${p.x};--y:${p.y};--r:${p.r}deg"><img src="${esc(e.photo)}" alt="${t('photoOf',y)}">${edit?`<button class="rm" aria-label="${t('removePhoto')}">✕</button><button class="rot" aria-label="${t('rotate')}">${ROT}</button>`:''}</div>`}
+ return`<div class="pola${p.pin?' pinned':''}" style="--x:${p.x};--y:${p.y};--r:${p.r}deg"><img src="${esc(e.photo)}" alt="${t('photoOf',y)}"><span class="pin"></span>${edit?`<button class="rm" aria-label="${t('removePhoto')}">✕</button><button class="rot" aria-label="${t('rotate')}">${ROT}</button><button class="pinb" aria-label="${t('pinPhoto')}">${PINI}</button>`:''}</div>`}
 function cardHTML(y,m,d){
  const st=status(y,m,d),e=ents[y];
  const wd=st==='none'?'':t('wd')[new Date(y,m,d).getDay()];
@@ -654,28 +663,30 @@ function wire(){
   const rm=card.querySelector('.rm');
   if(rm)rm.addEventListener('click',async ev=>{ev.stopPropagation();const e=ent(y);delete e.photo;delete e.pos;await put(key(y),e);render()});
   const po=card.querySelector('.this .pola');
-  if(po){const inn=card.querySelector('.in'),rotB=po.querySelector('.rot'),pts=new Map();let g=null,rt=null,hideT;
+  if(po){const inn=card.querySelector('.in'),rotB=po.querySelector('.rot'),pinB=po.querySelector('.pinb'),pts=new Map();let g=null,rt=null,hideT;
+   const pinned=()=>!!posOf(ent(y),y).pin;
    const cur=()=>posOf(ent(y),y);
    const show=(q)=>{po.style.setProperty('--x',q.x);po.style.setProperty('--y',q.y);po.style.setProperty('--r',q.r+'deg');inn.style.setProperty('--mh',mhOf({pos:q}));applyFloats(card,q)};
    const ang=()=>{const[a,b]=[...pts.values()];return Math.atan2(b.y-a.y,b.x-a.x)};
    const norm=r=>{r=((r+540)%360)-180;return Math.abs(r)<3?0:Math.round(r*10)/10};
    const select=on=>{clearTimeout(hideT);document.querySelectorAll('.pola.sel').forEach(x=>x!==po&&x.classList.remove('sel'));po.classList.toggle('sel',on);if(on)hideT=setTimeout(()=>po.classList.remove('sel'),4000)};
-   po.addEventListener('pointerdown',ev=>{if(ev.target.closest('.rm,.rot'))return;ev.preventDefault();try{po.setPointerCapture(ev.pointerId)}catch(e){}
+   po.addEventListener('pointerdown',ev=>{if(ev.target.closest('.rm,.rot,.pinb'))return;ev.preventDefault();try{po.setPointerCapture(ev.pointerId)}catch(e){}
     pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
     if(pts.size===1){const p=cur();g={sx:ev.clientX,sy:ev.clientY,p0:{...p},q:{...p},w:card.getBoundingClientRect().width,moved:false,twist:false};po.classList.add('drag');po.classList.remove('sel')}
-    else if(pts.size===2&&g){g.twist=true;g.moved=true;g.a0=ang();g.r0=g.q.r}});
+    else if(pts.size===2&&g&&!pinned()){g.twist=true;g.moved=true;g.a0=ang();g.r0=g.q.r}});
    po.addEventListener('pointermove',ev=>{if(!g||!pts.has(ev.pointerId))return;pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
     if(g.twist&&pts.size===2){g.q.r=norm(g.r0+(ang()-g.a0)*180/Math.PI);show(g.q);return}
-    if(g.twist)return;const dx=ev.clientX-g.sx,dy=ev.clientY-g.sy;if(Math.hypot(dx,dy)>6)g.moved=true;if(!g.moved)return;
+    if(g.twist||pinned())return;const dx=ev.clientX-g.sx,dy=ev.clientY-g.sy;if(Math.hypot(dx,dy)>6)g.moved=true;if(!g.moved)return;
     g.q.x=Math.min(1-PW_,Math.max(0,g.p0.x+dx/g.w));g.q.y=Math.max(.13,g.p0.y+dy/g.w);show(g.q)});
    const up=ev=>{pts.delete(ev.pointerId);if(!g||pts.size)return;po.classList.remove('drag');
-    if(g.moved){ent(y).pos={x:+g.q.x.toFixed(4),y:+g.q.y.toFixed(4),r:g.q.r};save(y)}else select(!po.classList.contains('sel'));g=null};
+    if(g.moved){ent(y).pos={x:+g.q.x.toFixed(4),y:+g.q.y.toFixed(4),r:g.q.r,pin:false};save(y)}else select(!po.classList.contains('sel'));g=null};
    po.addEventListener('pointerup',up);po.addEventListener('pointercancel',up);
    rotB.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();clearTimeout(hideT);rotB.setPointerCapture(ev.pointerId);
     const b=po.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;rt={cx,cy,a0:Math.atan2(ev.clientY-cy,ev.clientX-cx),q:{...cur()}};rt.r0=rt.q.r});
    rotB.addEventListener('pointermove',ev=>{if(!rt)return;rt.q.r=norm(rt.r0+(Math.atan2(ev.clientY-rt.cy,ev.clientX-rt.cx)-rt.a0)*180/Math.PI);show(rt.q)});
    const rup=()=>{if(!rt)return;ent(y).pos={...rt.q};save(y);rt=null;select(true)};
-   rotB.addEventListener('pointerup',rup);rotB.addEventListener('pointercancel',rup)}
+   rotB.addEventListener('pointerup',rup);rotB.addEventListener('pointercancel',rup);
+   pinB.addEventListener('click',ev=>{ev.stopPropagation();const p=cur(),on=!p.pin;ent(y).pos={x:p.x,y:p.y,r:p.r,pin:on};po.classList.toggle('pinned',on);save(y);select(true);toast(t(on?'pinned':'unpinned'))})}
   const wb=card.querySelector('button.wx'),wp=card.querySelector('.wxp');
   if(wb){wb.addEventListener('click',()=>wp.hidden=!wp.hidden);
    wp.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const e=ent(y);e.weather=b.dataset.w;delete e.temp;save(y);wb.innerHTML=WX[e.weather]+esc(wxText(e));wp.hidden=true}))}
@@ -846,7 +857,10 @@ const ph=e.photo?await loadImg(e.photo):null;
  c.fillStyle='#2a2c31';lines.forEach((l,i)=>c.fillText(l,x+pl+lg(i)[0],ty+i*2*f+f*1.36));
  if(ph){const p=posOf(e,yr),w=PW_*cw,hh=PH_*cw,pd=.019*cw,iw=w-2*pd;c.save();c.translate(x+p.x*cw+w/2,y0+p.y*cw+hh/2);c.rotate(p.r*Math.PI/180);
   c.shadowColor='#0004';c.shadowBlur=cw*.025;c.shadowOffsetY=cw*.008;c.fillStyle='#fff';c.fillRect(-w/2,-hh/2,w,hh);c.shadowColor='transparent';
-  const sd=Math.min(ph.width,ph.height);c.drawImage(ph,(ph.width-sd)/2,(ph.height-sd)/2,sd,sd,-w/2+pd,-hh/2+pd,iw,iw);c.restore()}
+  const sd=Math.min(ph.width,ph.height);c.drawImage(ph,(ph.width-sd)/2,(ph.height-sd)/2,sd,sd,-w/2+pd,-hh/2+pd,iw,iw);
+  if(p.pin){const pr=cw*.023,py=-hh/2+cw*.009,gr=c.createRadialGradient(-pr*.32,py-pr*.36,pr*.1,0,py,pr);gr.addColorStop(0,'#ffb4a8');gr.addColorStop(.4,'#e53935');gr.addColorStop(1,'#8e1b1b');
+   c.shadowColor='#0005';c.shadowBlur=cw*.01;c.shadowOffsetX=cw*.003;c.shadowOffsetY=cw*.008;c.fillStyle=gr;c.beginPath();c.arc(0,py,pr,0,7);c.fill()}
+  c.restore()}
  return h;
 }
 async function makeBook(){
