@@ -10,6 +10,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="5">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:title" content="5 · 5년 일기장">
+<meta property="og:description" content="같은 날짜의 지난 해를 보며 쓰는 일기장">
+<meta property="og:url" content="https://jongho88.github.io/5/">
+<meta property="og:image" content="https://jongho88.github.io/5/share.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -83,7 +88,7 @@ body.pen #lock{display:none}
 .tbi.on{background:var(--ink);color:var(--desk)}.tbi.on small{color:var(--desk)}
 .tbi:disabled{opacity:.35}
 .tbi .dot{width:22px;height:22px;border-radius:50%;background:var(--pc,#1f45b5);box-shadow:0 0 0 2px var(--desk),0 0 0 3px #0003}
-body:not(.pen) .pen-only{display:none}
+body:not(.pen) .pen-only{display:none}body.pen .write-only{display:none}
 #colors{padding:0 8px 6px}
 .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:6px 10px;max-width:620px;margin:0 auto}
 .sep{width:1px;height:26px;background:light-dark(#0002,#fff2);margin:0 4px}
@@ -100,6 +105,8 @@ body:not(.pen) .pen-only{display:none}
     <button class="tbi" data-tool="pencil" data-ta="pencil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><small data-t="pencil"></small></button>
     <button class="tbi" data-tool="marker" data-ta="marker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15l8-8 3 3-8 8H8z"/><path d="M8 18l-3 3h6"/></svg><small data-t="marker"></small></button>
     <button class="tbi" data-tool="eraser" data-ta="eraser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h12"/><path d="M4 15l8-8 6 6-6 6H8z"/></svg><small data-t="eraser"></small></button>
+    <button class="tbi write-only" id="setBtn" data-ta="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><small data-t="settingsS"></small></button>
+    <button class="tbi write-only" id="supBtn" data-ta="supH"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M11 3v2M14 3v2"/></svg><small data-t="supS"></small></button>
     <button class="tbi pen-only" id="colorBtn" data-ta="color"><i class="dot"></i><small data-t="color"></small></button>
     <button class="tbi pen-only" id="undo" disabled data-ta="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><small data-t="undo"></small></button>
     <button class="tbi" id="lock" data-ta="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><small data-t="lock"></small></button>
@@ -118,16 +125,9 @@ body:not(.pen) .pen-only{display:none}
 main{max-width:620px;margin:0 auto;padding:6px 14px 40px}
 .hint{font-size:13px;color:var(--mute);text-align:center;margin:8px 0 0}
 #nudge{display:block;width:100%;margin-top:10px;background:var(--red);color:#fff}
-.strip h2{font-size:15px;font-weight:400;margin:14px 0 6px;color:var(--mute)}
-.strip div{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:8px}
-.strip figure{margin:0}
-.strip img,.strip i{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:3px solid #fff;border-radius:4px;background:light-dark(#0000000d,#ffffff0d);box-shadow:0 2px 6px #0002}
-.strip i{border-color:transparent;box-shadow:none}
-.strip figcaption{font-size:13px;text-align:center;color:var(--mute)}
 </style>
 <main>
   <button class="tb" id="nudge" hidden data-t="nudge"></button>
-  <section class="strip" id="strip" hidden><h2 data-t="samePhotos"></h2><div></div></section>
 
 <style>
 .card{position:relative;container-type:inline-size;background:#fcfaf4;color:#2a2c31;border-radius:3px 10px 10px 3px;margin:18px 0;overflow:hidden;box-shadow:inset 6px 0 8px -6px #0003,0 1px 0 #0001,0 10px 26px -14px #0006}
@@ -154,11 +154,11 @@ span.wx{cursor:default}
 .tx::placeholder{color:#a8a191}
 .tx.empty{color:#a8a191}
 [data-paper=lined] .tx{background-image:repeating-linear-gradient(transparent 0 calc(2em - 1px),var(--line) calc(2em - 1px) 2em)}
-.pola{position:absolute;z-index:1;left:calc(var(--x)*100cqw);top:calc(var(--y)*100cqw);width:40cqw;background:#fff;padding:2.4cqw 2.4cqw 8.8cqw;transform:rotate(var(--r,0deg));box-shadow:0 .4cqw 1.2cqw #0003,0 2cqw 4cqw -2cqw #0004}
+.pola{position:absolute;z-index:1;left:calc(var(--x)*100cqw);top:calc(var(--y)*100cqw);width:32cqw;background:#fff;padding:1.9cqw 1.9cqw 7cqw;transform:rotate(var(--r,0deg));box-shadow:0 .4cqw 1.2cqw #0003,0 2cqw 4cqw -2cqw #0004}
 .pola img{display:block;width:100%;aspect-ratio:1;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .this .pola{cursor:grab;touch-action:none}
 .this .pola.drag{cursor:grabbing;box-shadow:0 1cqw 3cqw #0004,0 4cqw 8cqw -3cqw #0005}
-.pola .rm{position:absolute;right:-2.5cqw;top:-2.5cqw;width:44px;height:44px;border:0;border-radius:50%;background:#000b;color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.pola .rm{position:absolute;right:-12px;top:-12px;width:32px;height:32px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:14px;line-height:1;cursor:pointer}
 .in{min-height:var(--mh,0)}
 .note{color:#8a8478;font-size:3.8cqw;margin:1cqw 0}
 .future,.none{opacity:.55}
@@ -169,26 +169,39 @@ body.pen.pencil canvas.ink{touch-action:pan-y}
   <div id="cards"></div>
 
 <style>
-.bookpanel{margin-top:28px;background:var(--ink);color:var(--desk);border-radius:14px;padding:20px;display:grid;gap:10px}
-.bookpanel h2{margin:0;font:700 22px/1.2 'Gowun Batang',serif}
-.bookpanel p{margin:0;font-size:15px;opacity:.85}
-.bookpanel .tb{background:var(--desk);color:var(--ink);justify-self:start;font-size:16px}
-.bar{height:8px;border-radius:4px;background:#ffffff30;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:#ffd21f}
-details{margin-top:18px;background:var(--chip);border-radius:12px;padding:0 16px}
-summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-size:16px}
-.set{display:grid;gap:14px;padding:4px 0 18px}
-.set h3{margin:8px 0 0;font-size:14px;font-weight:400;color:var(--mute)}
-.set label{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:center;gap:8px}
-.set select,.set input[type=text],.set input[type=time],.set input[type=number]{min-height:44px;font-size:16px;border-radius:10px;border:1px solid light-dark(#0002,#fff3);background:light-dark(#fff,#24272d);padding:0 10px;width:100%}
-.set p{margin:0;font-size:14px;color:var(--mute)}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
+.sheet{position:fixed;inset:0;z-index:30;background:var(--desk);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.shead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:620px;margin:0 auto;padding:10px 16px;background:color-mix(in srgb,var(--desk) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.shead h2{margin:0;font:700 24px/1.2 'Gowun Batang',serif}
+.shead .tb{background:var(--ink);color:var(--desk)}
+.sbody{max-width:620px;margin:0 auto;padding:4px 14px 40px;display:grid;gap:14px}
+.scard{background:light-dark(#fffdf8,#1f2227);border-radius:16px;padding:18px 16px;display:grid;gap:12px;box-shadow:0 1px 0 #0000000d}
+.scard h3{margin:0;font-size:17px}
+.scard p{margin:0;font-size:14px;line-height:1.55;color:var(--mute)}
+.scard label{display:grid;grid-template-columns:6.5em minmax(0,1fr);align-items:center;gap:8px}
+.scard select,.scard input[type=text],.scard input[type=time],.scard input[type=number]{min-height:44px;font-size:16px;border-radius:10px;border:1px solid light-dark(#0002,#fff3);background:light-dark(#fff,#2a2d33);padding:0 10px;width:100%}
+.tb.pri{background:var(--ink);color:var(--desk);justify-self:start;font-size:16px}
+.bar{height:8px;border-radius:4px;background:light-dark(#0001,#fff2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#e0a800}
+.sup{padding:22px 18px}
+.supicon{width:52px;height:52px;border-radius:14px;background:#fff8e1;border:1.5px solid #f6df8f;display:grid;place-items:center;color:#b45309}
+.supicon svg{width:26px;height:26px}
+.scard .supintro{font-size:16px;color:var(--ink)}
+.sup hr{border:0;border-top:1px solid light-dark(#e7e1d4,#ffffff1a);margin:0;width:100%}
+.supitem{display:flex;gap:12px}
+.supitem i{flex:none;width:24px;height:24px;margin-top:1px}.supitem i svg{width:24px;height:24px}.supitem i.g{color:#2f6b4f}.supitem i.o{color:#c2410c}
+.supitem b{display:block;font-size:15.5px;margin-bottom:3px}
+.bmc{display:flex;align-items:center;gap:10px;margin-top:4px;padding:14px 16px;border-radius:14px;background:#b45309;color:#fff;font-weight:700;font-size:16px;line-height:1.35;text-decoration:none}
+.bmc span{flex:1;text-align:center}.bmc svg{width:22px;height:22px;flex:none}
+.scard .supnote{font-size:13px}
+.supthanks{text-align:center;font-size:14px;color:var(--mute);margin:6px 0 0}
+.tb.kakao{background:#fee500;color:#191600;display:inline-flex;align-items:center;gap:8px}.kakao svg{width:20px;height:20px}
+#qrBox{display:grid;place-items:center;background:#fff;border-radius:12px;padding:14px;width:min(260px,100%);margin:4px auto 0}
+#qrBox img,#qrBox canvas{width:100%!important;height:auto!important}
+#cvPrev{width:150px;height:auto;aspect-ratio:600/880;justify-self:center;filter:drop-shadow(0 10px 12px #0004)}
+
 .cvs{display:flex;flex-wrap:wrap;gap:2px}
 #cvPrev{width:150px;height:auto;aspect-ratio:600/880;justify-self:center;filter:drop-shadow(0 10px 12px #0004)}
-footer{text-align:center;font-size:13px;color:var(--mute);padding:24px 0 0;display:grid;gap:14px;justify-items:center}
-.coffee{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:26px;background:#ffdd00;color:#111;font-size:17px;font-weight:700;text-decoration:none;box-shadow:0 6px 16px -6px #0006}
-.coffee:active{transform:scale(.98)}
-.coffee svg{width:26px;height:26px}
 #fileBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:560px;margin:0 auto;background:var(--ink);color:var(--desk);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px #0005}
 #fileBar span{flex:1;font-size:14px}
 #fileBar .tb{background:var(--desk);color:var(--ink)}
@@ -196,47 +209,86 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:24px 0 0;displ
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--desk);padding:10px 16px;border-radius:22px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center;z-index:70}
 #toast.show{opacity:1}
 </style>
-  <section class="bookpanel">
-    <h2 data-t="bookH"></h2>
-    <p data-t="bookP"></p>
-    <label style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span data-t="sizeL"></span><select id="bookSize" style="min-height:44px;font-size:16px;border-radius:10px;border:0;padding:0 10px;background:var(--desk);color:var(--ink)"><option value="a5" data-t="szA5"></option><option value="us55" data-t="szUS55"></option><option value="us6" data-t="szUS6"></option></select></label>
-    <button class="tb" id="mkBook" data-t="mkBook"></button>
-    <div class="bar" id="bkBar" hidden><i></i></div>
-    <p id="bkMsg" hidden></p>
-  </section>
-
-  <details>
-    <summary data-t="settings"></summary>
-    <div class="set">
-      <h3 data-t="langH"></h3>
-      <label><span data-t="langH"></span> <select id="lang"><option value="auto" data-t="langAuto"></option><option value="ko">한국어</option><option value="en">English</option></select></label>
+</main>
+<div class="sheet" id="setSheet" hidden role="dialog" aria-modal="true" aria-labelledby="setT">
+  <div class="shead"><h2 id="setT" data-t="settings"></h2><button class="tb" data-close data-t="done"></button></div>
+  <div class="sbody">
+    <section class="scard">
+      <h3 data-t="diaryH"></h3>
+      <label><span data-t="spanL"></span> <select id="span"><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option></select></label>
+      <label><span data-t="startL"></span> <input type="number" id="start" inputmode="numeric" min="1900" max="2100" step="1"></label>
+      <label><span data-t="paperL"></span> <select id="paper"><option value="lined" data-t="pLined"></option><option value="grid" data-t="pGrid"></option><option value="plain" data-t="pPlain"></option><option value="kraft" data-t="pKraft"></option></select></label>
+    </section>
+    <section class="scard">
+      <h3 data-t="bookH"></h3>
+      <p data-t="bookP"></p>
+      <label><span data-t="sizeL"></span> <select id="bookSize"><option value="a5" data-t="szA5"></option><option value="us55" data-t="szUS55"></option><option value="us6" data-t="szUS6"></option></select></label>
+      <button class="tb pri" id="mkBook" data-t="mkBook"></button>
+      <div class="bar" id="bkBar" hidden><i></i></div>
+      <p id="bkMsg" hidden></p>
+      <p data-t="bookNote"></p>
+    </section>
+    <section class="scard">
       <h3 data-t="coverH"></h3>
+      <canvas id="cvPrev" width="600" height="880" role="img"></canvas>
       <label><span data-t="titleL"></span> <input type="text" id="cvTitle" maxlength="24"></label>
       <label><span data-t="nameL"></span> <input type="text" id="cvName" maxlength="20" data-tp="namePh"></label>
       <label><span data-t="styleL"></span> <span class="btns" id="cvStyles"></span></label>
       <label id="cvColRow"><span data-t="clothL"></span> <span class="cvs" id="cvCols"></span></label>
-      <canvas id="cvPrev" width="600" height="880" role="img"></canvas>
+    </section>
+    <section class="scard">
       <h3 data-t="pinH"></h3>
       <div class="btns"><button class="tb" id="pinSet"></button><button class="tb" id="pinOff" hidden data-t="pinOff"></button></div>
       <p data-t="pinNote"></p>
+    </section>
+    <section class="scard">
       <h3 data-t="remH"></h3>
       <label><span data-t="remL"></span> <select id="remOn"><option value="1" data-t="on"></option><option value="0" data-t="off"></option></select></label>
       <label><span data-t="timeL"></span> <input type="time" id="remT" value="21:00"></label>
       <p data-t="remNote"></p>
-      <h3 data-t="paperH"></h3>
-      <label><span data-t="paperL"></span> <select id="paper"><option value="lined" data-t="pLined"></option><option value="grid" data-t="pGrid"></option><option value="plain" data-t="pPlain"></option><option value="kraft" data-t="pKraft"></option></select></label>
-      <label><span data-t="spanL"></span> <select id="span"><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option></select></label>
-      <label><span data-t="startL"></span> <input type="number" id="start" inputmode="numeric" min="1900" max="2100" step="1"></label>
+    </section>
+    <section class="scard">
+      <h3 data-t="langH"></h3>
+      <label><span data-t="langH"></span> <select id="lang"><option value="auto" data-t="langAuto"></option><option value="ko">한국어</option><option value="en">English</option></select></label>
+    </section>
+    <section class="scard">
       <h3 data-t="backupH"></h3>
       <div class="btns"><button class="tb" id="bkup" data-t="backupSave"></button><label class="tb" style="display:inline-flex;align-items:center"><span data-t="restore"></span><input type="file" id="restore" accept=".json,application/json" hidden></label></div>
       <p data-t="backupNote"></p>
+    </section>
+    <section class="scard">
       <h3 data-t="installH"></h3>
       <p data-t="installNote"></p>
       <p data-t="penNote"></p>
-    </div>
-  </details>
-  <footer><p style="margin:0;font-size:15px;color:var(--ink)" data-t="coffeeAsk"></p><a class="coffee" href="https://buymeacoffee.com/jongho88" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg><span data-t="coffee"></span></a><span data-t="privacy"></span></footer>
-</main>
+      <p data-t="privacy"></p>
+    </section>
+  </div>
+</div>
+
+<div class="sheet" id="supSheet" hidden role="dialog" aria-modal="true" aria-labelledby="supT">
+  <div class="shead"><h2 id="supT" data-t="supH"></h2><button class="tb" data-close data-t="done"></button></div>
+  <div class="sbody">
+    <section class="scard sup">
+      <div class="supicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M11 3v2M14 3v2"/></svg></div>
+      <p class="supintro" data-t="supIntro"></p>
+      <hr>
+      <h3 data-t="supUseH"></h3>
+      <div class="supitem"><i class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01" stroke-width="2.4"/></svg></i><div><b data-t="sup1h"></b><p data-t="sup1p"></p></div></div>
+      <div class="supitem"><i class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6L10 4zM18 3v4M16 5h4M17 16v3M15.5 17.5h3"/></svg></i><div><b data-t="sup2h"></b><p data-t="sup2p"></p></div></div>
+      <div class="supitem"><i class="o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><div><b data-t="sup3h"></b><p data-t="sup3p"></p></div></div>
+      <a class="bmc" href="https://buymeacoffee.com/jongho88" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M11 3v2M14 3v2"/></svg><span data-t="supBtn"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <p class="supnote" data-t="supNote"></p>
+    </section>
+    <section class="scard">
+      <h3 data-t="shareH"></h3>
+      <p data-t="shareSub"></p>
+      <div class="btns"><button class="tb kakao" id="kakaoBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-1.1 4 4.6-3c.5.1 1 .1 1.6.1 5.2 0 9.4-3.3 9.4-7.3S17.2 3.5 12 3.5z" fill="currentColor"/></svg><span data-t="kakao"></span></button><button class="tb" id="qrBtn" data-t="qrBtn"></button><button class="tb" id="copyBtn" data-t="copyLink"></button></div>
+      <div id="qrWrap" hidden><div id="qrBox"></div><p class="supnote" id="qrUrl" style="text-align:center;word-break:break-all"></p></div>
+    </section>
+    <p class="supthanks" data-t="supThanks"></p>
+  </div>
+</div>
+
 <div id="fileBar" hidden><span id="fbTxt"></span><button class="tb" id="fbSave" data-t="saveBtn"></button><button class="tb x" id="fbX" data-ta="close">✕</button></div>
 <div id="toast" role="status"></div>
 
@@ -257,7 +309,15 @@ const saveS=()=>{try{localStorage.setItem('fy.s',JSON.stringify(S))}catch(e){}};
 
 /* ---- 언어 ---- */
 const D={ko:{
- open:'펼치기',locked:'비밀번호로 잠겨 있어요',pinEnter:'비밀번호를 입력하세요',pinNow:'지금 비밀번호',pinNew:'새 비밀번호 4자리',pinAgain:'한 번 더 입력하세요',pinMismatch:'두 번 입력한 숫자가 달라요',pinMade:'비밀번호를 만들었어요',pinOffDone:'비밀번호를 껐어요',cancel:'취소',del:'지우기',
+ settingsS:'설정',supS:'후원',supH:'후원하기',done:'완료',diaryH:'일기장',bookNote:'만든 PDF를 아이폰의 “파일”이나 iCloud Drive에 저장해 두었다가 인쇄 업체에 올리면 책으로 받아볼 수 있어요.',
+ supIntro:'5는 하루하루를 같은 날짜의 지난 해와 나란히 기록할 수 있도록 만든 무료 일기장 앱입니다.',supUseH:'후원은 이렇게 쓰입니다',
+ sup1h:'안정적인 운영과 유지보수',sup1p:'오류 수정과 새 버전 관리, 아이폰·아이패드에서의 시험에 사용됩니다.',
+ sup2h:'더 좋은 일기장으로',sup2p:'표지와 종이, 펜을 더하고 일기를 책으로 인쇄하기 더 쉽게 만드는 데 사용됩니다.',
+ sup3h:'자유로운 응원 방식',sup3p:'모든 기능은 후원 여부와 관계없이 무료로 이용할 수 있으며, 마음이 쓰일 때 커피 한 잔으로 응원해 주시면 큰 힘이 됩니다.',
+ supBtn:'Buy me a coffee로 커피 한 잔 응원하기',supNote:'외부 사이트(buymeacoffee.com)로 새 창에서 이동합니다.',shareH:'주변에 알려 주세요',shareSub:'소개해 주시는 것도 큰 응원이 됩니다.',
+ kakao:'카카오톡 보내기',qrBtn:'QR 코드 보기',copyLink:'링크 복사',copied:'링크를 복사했어요',supThanks:'5를 사용해 주셔서 진심으로 감사합니다.',
+ kakaoDesc:'같은 날짜의 지난 해를 보며 쓰는 일기장',kakaoBtnT:'일기장 열기',shareText:'같은 날짜의 지난 해를 보며 쓰는 일기장 앱 “5”',qrFail:'QR 코드를 만들지 못했어요',
+  open:'펼치기',locked:'비밀번호로 잠겨 있어요',pinEnter:'비밀번호를 입력하세요',pinNow:'지금 비밀번호',pinNew:'새 비밀번호 4자리',pinAgain:'한 번 더 입력하세요',pinMismatch:'두 번 입력한 숫자가 달라요',pinMade:'비밀번호를 만들었어요',pinOffDone:'비밀번호를 껐어요',cancel:'취소',del:'지우기',
  prevDay:'전날',nextDay:'다음 날',pickDate:'날짜 고르기',write:'글쓰기',pen:'만년필',pencil:'연필',marker:'마커',eraser:'지우개',undo:'되돌리기',color:'색',today:'오늘',lock:'잠그기',close:'닫기',
  cBlack:'검정',cBlue:'파랑',cRed:'빨강',cGreen:'초록',cYellow:'노랑',cPink:'분홍',
  nudge:'오늘 일기를 아직 안 썼어요. 지금 써 볼까요?',remToast:'일기 쓸 시간이에요',samePhotos:'같은 날 사진',
@@ -280,7 +340,15 @@ const D={ko:{
  pencilToast:'Apple Pencil로 그려요. 손가락은 스크롤용이에요.',photoFail:'사진을 불러오지 못했어요',saveBtn:'저장하기',saved:'저장했어요',saveFail:'저장하지 못했어요',
  privacy:'일기는 서버로 보내지 않고 이 기기 안에만 저장돼요.',coffeeAsk:'이 앱이 마음에 드셨나요?',coffee:'커피 한 잔 사 주기'
 },en:{
- open:'Open',locked:'Locked with a passcode',pinEnter:'Enter your passcode',pinNow:'Current passcode',pinNew:'New 4-digit passcode',pinAgain:'Enter it again',pinMismatch:"The two entries didn't match",pinMade:'Passcode set',pinOffDone:'Passcode turned off',cancel:'Cancel',del:'Delete',
+ settingsS:'Settings',supS:'Support',supH:'Support 5',done:'Done',diaryH:'Diary',bookNote:'Save the PDF to Files or iCloud Drive, then upload it to a print service to get it back as a printed book.',
+ supIntro:'5 is a free diary app for writing each day next to the same date in past years.',supUseH:'How your support helps',
+ sup1h:'Reliable upkeep',sup1p:'Bug fixes, new versions, and testing on iPhone and iPad.',
+ sup2h:'A better diary',sup2p:'More covers, papers and pens, and easier printing of your diary as a book.',
+ sup3h:'Support only if you want to',sup3p:'Every feature stays free whether or not you donate. If 5 helps you, a coffee means a lot.',
+ supBtn:'Buy me a coffee',supNote:'Opens buymeacoffee.com in a new window.',shareH:'Tell a friend',shareSub:'Sharing 5 is a big help too.',
+ kakao:'Share on KakaoTalk',qrBtn:'Show QR code',copyLink:'Copy link',copied:'Link copied',supThanks:'Thank you for using 5.',
+ kakaoDesc:'A diary where you write next to the same day in past years',kakaoBtnT:'Open the diary',shareText:'“5”, a diary for writing next to the same day in past years',qrFail:"Couldn't make the QR code",
+  open:'Open',locked:'Locked with a passcode',pinEnter:'Enter your passcode',pinNow:'Current passcode',pinNew:'New 4-digit passcode',pinAgain:'Enter it again',pinMismatch:"The two entries didn't match",pinMade:'Passcode set',pinOffDone:'Passcode turned off',cancel:'Cancel',del:'Delete',
  prevDay:'Previous day',nextDay:'Next day',pickDate:'Pick a date',write:'Write',pen:'Pen',pencil:'Pencil',marker:'Marker',eraser:'Eraser',undo:'Undo',color:'Color',today:'Today',lock:'Lock',close:'Close',
  cBlack:'Black',cBlue:'Blue',cRed:'Red',cGreen:'Green',cYellow:'Yellow',cPink:'Pink',
  nudge:"You haven't written today yet. Write now?",remToast:'Time to write your diary',samePhotos:'Photos from this day',
@@ -482,8 +550,8 @@ function wxBtn(e,st){
  if(st==='edit')return`<button class="wx" aria-label="${t('weather')}">${w?w+esc(wxText(e)):sv('<circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/>')+t('weather')}</button>`;
  return w?`<span class="wx">${w}${esc(wxText(e))}</span>`:'';
 }
-const PW_=.40,PH_=.464;
-const posOf=(e,y)=>e.pos||{x:.53,y:.15,r:((y%3)-1)*2.5};
+const PW_=.32,PH_=.371;
+const posOf=(e,y)=>e.pos||{x:.6,y:.15,r:((y%3)-1)*2.5};
 const mhOf=e=>`${((posOf(e,0).y+PH_+.04)*100).toFixed(2)}cqw`;
 function pola(e,y,edit){if(!(e&&e.photo))return'';const p=posOf(e,y);
  return`<div class="pola" style="--x:${p.x};--y:${p.y};--r:${p.r}deg"><img src="${esc(e.photo)}" alt="${t('photoOf',y)}">${edit?`<button class="rm" aria-label="${t('removePhoto')}">✕</button>`:''}</div>`}
@@ -506,11 +574,6 @@ function cardHTML(y,m,d){
  const cv=(st==='past'||st==='edit')?'<canvas class="ink"></canvas>':'';
  return`<section class="card ${st}${st==='edit'?' this':''}" data-y="${y}"><div class="in"${e&&e.photo?` style="--mh:${mhOf(e)}"`:''}>${hd}${b}</div>${cv}</section>`;
 }
-function strip(ys){
- const has=ys.some(y=>ents[y]&&ents[y].photo);
- $('#strip').hidden=!has;if(!has)return;
- $('#strip div').innerHTML=ys.map(y=>`<figure>${ents[y]&&ents[y].photo?`<img src="${esc(ents[y].photo)}" alt="${t('photoOf',y)}">`:'<i></i>'}<figcaption>${y}</figcaption></figure>`).join('');
-}
 async function render(){
  const my=++rt,m=cur.getMonth(),d=cur.getDate();
  MD=pad(m+1)+'-'+pad(d);
@@ -524,7 +587,7 @@ async function render(){
  undo=[];updUndo();
  obs.forEach(o=>o.disconnect());obs=[];
  $('#cards').innerHTML=ys.map(y=>cardHTML(y,m,d)).join('');
- strip(ys);wire();
+ wire();
 }
 function save(y){const e=ents[y];if(e)put(key(y),e)}
 const timers={};
@@ -716,7 +779,7 @@ const ph=e.photo?await loadImg(e.photo):null;
  const lines=e.text?wrap(c,e.text,tw):[],th=Math.max(6*f,lines.length*2*f);
  if(S.paper==='lined'){c.fillStyle='rgba(50,80,150,.2)';for(let i=1;i*2*f<=th+1;i++)c.fillRect(x+pl,ty+i*2*f-1,tw,1)}
  c.fillStyle='#2a2c31';lines.forEach((l,i)=>c.fillText(l,x+pl,ty+i*2*f+f*1.36));
- if(ph){const p=posOf(e,yr),w=PW_*cw,hh=PH_*cw,pd=.024*cw,iw=w-2*pd;c.save();c.translate(x+p.x*cw+w/2,y0+p.y*cw+hh/2);c.rotate(p.r*Math.PI/180);
+ if(ph){const p=posOf(e,yr),w=PW_*cw,hh=PH_*cw,pd=.019*cw,iw=w-2*pd;c.save();c.translate(x+p.x*cw+w/2,y0+p.y*cw+hh/2);c.rotate(p.r*Math.PI/180);
   c.shadowColor='#0004';c.shadowBlur=cw*.025;c.shadowOffsetY=cw*.008;c.fillStyle='#fff';c.fillRect(-w/2,-hh/2,w,hh);c.shadowColor='transparent';
   const sd=Math.min(ph.width,ph.height);c.drawImage(ph,(ph.width-sd)/2,(ph.height-sd)/2,sd,sd,-w/2+pd,-hh/2+pd,iw,iw);c.restore()}
  if(e.strokes&&e.strokes.length){c.save();c.beginPath();c.rect(x,y0,cw,h);c.clip();c.translate(x,y0);e.strokes.forEach(s=>drawStroke(c,s,cw));c.restore()}
@@ -767,6 +830,27 @@ async function makeBook(){
  finally{btn.disabled=false;setTimeout(()=>bar.hidden=true,1500)}
 }
 $('#mkBook').addEventListener('click',makeBook);
+
+/* ---- 설정·후원 화면 ---- */
+function openSheet(id){const el=$('#'+id);el.hidden=false;el.scrollTop=0;document.body.style.overflow='hidden';if(id==='setSheet')paintCover()}
+function closeSheets(){document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);document.body.style.overflow=''}
+$('#setBtn').addEventListener('click',()=>openSheet('setSheet'));
+$('#supBtn').addEventListener('click',()=>openSheet('supSheet'));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeSheets));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pm').hidden)closeSheets()});
+const APP_URL=/^https:\/\/jongho88\.github\.io$/i.test(location.origin)?location.origin+location.pathname.replace(/index\.html$/,''):'https://jongho88.github.io/5/';
+const KAKAO_JS_KEY='f15dc7f92a79c3dae7855c1140eb819b';
+async function copyLink(){try{await navigator.clipboard.writeText(APP_URL);toast(t('copied'))}catch(e){toast(APP_URL)}}
+async function kakaoReady(){try{if(!window.Kakao)await loadScript('https://t1.kakaocdn.net/kakao_js_sdk/2.8.2/kakao.min.js');if(!Kakao.isInitialized())Kakao.init(KAKAO_JS_KEY);return true}catch(e){return false}}
+$('#kakaoBtn').addEventListener('click',async()=>{
+ if(/^https:\/\/jongho88\.github\.io$/i.test(location.origin)&&await kakaoReady()){try{const link={mobileWebUrl:APP_URL,webUrl:APP_URL};
+  Kakao.Share.sendDefault({objectType:'feed',content:{title:'5',description:t('kakaoDesc'),imageUrl:APP_URL+'share.png',imageWidth:1200,imageHeight:630,link},buttons:[{title:t('kakaoBtnT'),link}]});return}catch(e){}}
+ if(navigator.share){try{await navigator.share({title:'5',text:t('shareText'),url:APP_URL});return}catch(e){if(e.name==='AbortError')return}}
+ copyLink()});
+$('#copyBtn').addEventListener('click',copyLink);
+$('#qrBtn').addEventListener('click',async()=>{const w=$('#qrWrap'),box=$('#qrBox');w.hidden=!w.hidden;if(w.hidden||box.dataset.done)return;$('#qrUrl').textContent=APP_URL;box.textContent='…';
+ try{if(!window.QRCode)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js');box.textContent='';new QRCode(box,{text:APP_URL,width:440,height:440,colorDark:'#1d2330',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});box.dataset.done=1}
+ catch(e){box.textContent='';w.hidden=true;toast(t('qrFail'))}});
 
 /* ---- 매일 알림 ---- */
 $('#remOn').addEventListener('change',e=>{S.remOn=+e.target.value;saveS();checkRem()});
