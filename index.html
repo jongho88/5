@@ -164,7 +164,7 @@ summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-size
 .set{display:grid;gap:14px;padding:4px 0 18px}
 .set h3{margin:8px 0 0;font-size:14px;font-weight:400;color:var(--mute)}
 .set label{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:center;gap:8px}
-.set select,.set input[type=text],.set input[type=time]{min-height:44px;font-size:16px;border-radius:10px;border:1px solid light-dark(#0002,#fff3);background:light-dark(#fff,#24272d);padding:0 10px;width:100%}
+.set select,.set input[type=text],.set input[type=time],.set input[type=number]{min-height:44px;font-size:16px;border-radius:10px;border:1px solid light-dark(#0002,#fff3);background:light-dark(#fff,#24272d);padding:0 10px;width:100%}
 .set p{margin:0;font-size:14px;color:var(--mute)}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .cvs{display:flex;flex-wrap:wrap;gap:2px}
@@ -206,7 +206,7 @@ footer a{color:inherit}
       <p data-t="remNote"></p>
       <h3 data-t="paperH"></h3>
       <label><span data-t="paperL"></span> <select id="paper"><option value="lined" data-t="pLined"></option><option value="grid" data-t="pGrid"></option><option value="plain" data-t="pPlain"></option><option value="kraft" data-t="pKraft"></option></select></label>
-      <label><span data-t="startL"></span> <select id="start"></select></label>
+      <label><span data-t="startL"></span> <input type="number" id="start" inputmode="numeric" min="1900" max="2100" step="1"></label>
       <h3 data-t="backupH"></h3>
       <div class="btns"><button class="tb" id="bkup" data-t="backupSave"></button><label class="tb" style="display:inline-flex;align-items:center"><span data-t="restore"></span><input type="file" id="restore" accept=".json,application/json" hidden></label></div>
       <p data-t="backupNote"></p>
@@ -249,7 +249,7 @@ const D={ko:{
  linen:'린넨',embroidery:'자수 꽃',cork:'코르크',band:'밴드',navy:'남색',burgundy:'버건디',forest:'숲 초록',charcoal:'차콜',beige:'베이지',
  pinH:'비밀번호',pinMake:'비밀번호 만들기',pinChange:'비밀번호 바꾸기',pinOff:'비밀번호 끄기',pinNote:'앱을 열 때와 다른 앱에 갔다 올 때 비밀번호를 물어요. 비밀번호를 잊으면 열 수 없으니 꼭 기억해 두세요.',
  remH:'매일 알림',remL:'알림',on:'켜기',off:'끄기',timeL:'시간',remNote:'정한 시간이 지났는데 오늘 일기를 아직 안 썼으면 앱을 열었을 때 알려 드려요. 앱을 닫아 둔 동안에도 알림을 받으려면 아이폰 미리 알림에 매일 반복 알림을 만들어 두세요.',
- paperH:'종이',paperL:'종이',pLined:'줄노트',pGrid:'모눈',pPlain:'무지',pKraft:'크라프트',startL:'시작 연도',startOpt:y=>`${y}년부터`,
+ paperH:'종이',paperL:'종이',pLined:'줄노트',pGrid:'모눈',pPlain:'무지',pKraft:'크라프트',startL:'시작 연도',badYear:'1900년부터 2100년 사이의 연도를 넣어 주세요',startOpt:y=>`${y}년부터`,
  backupH:'백업',backupSave:'백업 파일 저장',restore:'백업에서 불러오기',backupNote:'글과 그림, 사진은 이 기기 안에만 저장돼요. 백업 파일을 iCloud Drive 같은 곳에 저장해 두면 폰을 바꿔도 이어 쓸 수 있어요.',
  backupReady:'백업 파일이 준비됐어요.',restoreDone:'백업에서 불러왔어요',restoreFail:'백업 파일을 읽지 못했어요',
  installH:'홈 화면에 설치',installNote:'아이폰·아이패드: Safari에서 공유 버튼을 누르고 “홈 화면에 추가”를 고르세요. 앱처럼 열리고 인터넷이 없어도 써져요.',
@@ -272,7 +272,7 @@ const D={ko:{
  linen:'Linen',embroidery:'Embroidered',cork:'Cork',band:'Band',navy:'Navy',burgundy:'Burgundy',forest:'Forest green',charcoal:'Charcoal',beige:'Beige',
  pinH:'Passcode',pinMake:'Set passcode',pinChange:'Change passcode',pinOff:'Turn off passcode',pinNote:"Asks for your passcode when you open the app or come back to it. If you forget it, you can't open your diary, so keep it safe.",
  remH:'Daily reminder',remL:'Reminder',on:'On',off:'Off',timeL:'Time',remNote:"If you haven't written by this time, the app reminds you when you open it. To be reminded while the app is closed, add a daily repeating reminder in your phone's Reminders app.",
- paperH:'Paper',paperL:'Paper',pLined:'Lined',pGrid:'Grid',pPlain:'Plain',pKraft:'Kraft',startL:'Start year',startOpt:y=>`From ${y}`,
+ paperH:'Paper',paperL:'Paper',pLined:'Lined',pGrid:'Grid',pPlain:'Plain',pKraft:'Kraft',startL:'Start year',badYear:'Enter a year between 1900 and 2100',startOpt:y=>`From ${y}`,
  backupH:'Backup',backupSave:'Save backup',restore:'Restore backup',backupNote:'Your words, drawings and photos are stored only on this device. Keep a backup file in iCloud Drive or similar so you can continue on a new phone.',
  backupReady:'Your backup file is ready.',restoreDone:'Restored from backup',restoreFail:"Couldn't read that backup file",
  installH:'Add to Home Screen',installNote:'iPhone and iPad: in Safari, tap Share, then “Add to Home Screen”. It opens like an app and works offline.',
@@ -288,7 +288,6 @@ function applyI18n(){
  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
  $('#cvTitle').placeholder=t('defaultTitle');
- [...$('#start').options].forEach(o=>o.textContent=t('startOpt',+o.value));
  $('#cvStyles').innerHTML=STYLES.map(k=>`<button class="tb" data-s="${k}">${t(k)}</button>`).join('');
  $('#cvCols').innerHTML=COVERS.map(([n,c])=>`<button class="sw" style="--c:${c}" data-c="${c}" aria-label="${t(n)}"></button>`).join('');
 }
@@ -740,7 +739,7 @@ $('#nudge').addEventListener('click',()=>{cur=new Date(today);setTool('write');r
 setInterval(checkRem,60000);
 
 /* ---- 설정 ---- */
-const st=$('#start');for(let y=tY-4;y<=tY+1;y++)st.insertAdjacentHTML('beforeend',`<option value="${y}"></option>`);
+const st=$('#start');
 function applyAll(){
  resolveLang();applyI18n();
  st.value=S.start;$('#paper').value=S.paper;document.body.dataset.paper=S.paper;
@@ -748,7 +747,7 @@ function applyAll(){
  $('#remOn').value=String(+S.remOn);$('#remT').value=S.remT||'21:00';
  paintCover();
 }
-st.addEventListener('change',()=>{S.start=+st.value;saveS();paintCover();render()});
+st.addEventListener('change',()=>{const y=parseInt(st.value,10);if(!(y>=1900&&y<=2100)){st.value=S.start;toast(t('badYear'));return}S.start=y;saveS();paintCover();render()});
 $('#paper').addEventListener('change',e=>{S.paper=e.target.value;document.body.dataset.paper=S.paper;saveS()});
 $('#lang').addEventListener('change',e=>{S.lang=e.target.value;saveS();applyAll();render()});
 
