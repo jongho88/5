@@ -186,6 +186,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:24px 0 0;displ
   <section class="bookpanel">
     <h2 data-t="bookH"></h2>
     <p data-t="bookP"></p>
+    <label style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span data-t="sizeL"></span><select id="bookSize" style="min-height:44px;font-size:16px;border-radius:10px;border:0;padding:0 10px;background:var(--desk);color:var(--ink)"><option value="a5" data-t="szA5"></option><option value="us55" data-t="szUS55"></option><option value="us6" data-t="szUS6"></option></select></label>
     <button class="tb" id="mkBook" data-t="mkBook"></button>
     <div class="bar" id="bkBar" hidden><i></i></div>
     <p id="bkMsg" hidden></p>
@@ -234,7 +235,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const T=new Date(),tY=T.getFullYear(),today=new Date(tY,T.getMonth(),T.getDate());
 let cur=new Date(today);
 
-let S={paper:'lined',start:tY,title:'',name:'',cover:'#23325c',coverStyle:'linen',pin:null,salt:null,lang:'auto',remOn:1,remT:'21:00',years:5};
+let S={paper:'lined',start:tY,title:'',name:'',cover:'#23325c',coverStyle:'linen',pin:null,salt:null,lang:'auto',remOn:1,remT:'21:00',years:5,bookSize:'a5'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('fy.s')||'{}'))}catch(e){}
 S.years=Math.min(5,Math.max(1,+S.years||5));
 const KN=['','한','두','세','네','다섯'],EN=['','one','two','three','four','five'];
@@ -251,7 +252,7 @@ const D={ko:{
  sun:'맑음',partly:'구름 조금',cloud:'흐림',rain:'비',snow:'눈',weather:'날씨',wxNote:'위치를 허용하면 오늘 날씨가 자동으로 들어가요. 직접 고를 수도 있어요.',
  photo:'사진',removePhoto:'사진 빼기',placeholder:'오늘은 어땠나요?',empty:'이 날은 비어 있어요.',diaryOf:y=>`${y}년 일기`,photoOf:y=>`${y}년 이 날의 사진`,
  noLeap:y=>`${y}년은 윤년이 아니라 2월 29일이 없어요.`,future:n=>n===1?'내년 이 날, 여기에 쓰게 돼요.':`${n}년 뒤 이 날, 여기에 쓰게 돼요.`,
- bookH:'한 권의 책으로',bookP:'일기장을 다 채우면 표지부터 마지막 날까지 PDF 책으로 만들어요. 그 전에도 지금까지 쓴 날만 모아 만들어 볼 수 있어요.',mkBook:'PDF 책 만들기',
+ bookH:'한 권의 책으로',bookP:'일기장을 다 채우면 표지부터 마지막 날까지 PDF 책으로 만들어요. 그 전에도 지금까지 쓴 날만 모아 만들어 볼 수 있어요.',mkBook:'PDF 책 만들기',sizeL:'책 크기',szA5:'A5 · 148×210mm',szUS55:'5.5×8.5인치 · 미국 다이어리',szUS6:'6×9인치 · 미국 책',
  preparing:'준비하는 중…',noEntries:'아직 책에 넣을 일기가 없어요.',adding:(i,n)=>`${i} / ${n}일 넣는 중…`,bookReady:p=>`표지 포함 ${p}쪽짜리 책이 준비됐어요.`,bookFail:'책을 만들지 못했어요. 다시 해 보세요.',
  cont:' (계속)',emptyBlock:'비어 있음',noDay:'이 해에는 없는 날',back:(a,b,n)=>`${yrRange(a,b)} · ${KN[n]} 해의 기록`,
  settings:'설정',langH:'언어',langAuto:'자동',coverH:'표지',titleL:'제목',nameL:'이름',namePh:'비워 두어도 돼요',styleL:'스타일',clothL:'천 색',defaultTitle:n=>`나의 ${n}년 일기`,
@@ -274,7 +275,7 @@ const D={ko:{
  sun:'Sunny',partly:'Partly cloudy',cloud:'Cloudy',rain:'Rain',snow:'Snow',weather:'Weather',wxNote:"Allow location and today's weather fills in by itself. You can also pick it.",
  photo:'Photo',removePhoto:'Remove photo',placeholder:'How was today?',empty:'Nothing written this day.',diaryOf:y=>`Diary for ${y}`,photoOf:y=>`Photo from this day in ${y}`,
  noLeap:y=>`${y} isn't a leap year, so there's no February 29.`,future:n=>n===1?"You'll write here on this day next year.":`You'll write here on this day in ${n} years.`,
- bookH:'Make it a book',bookP:"When your diary is full, turn them into a PDF book from cover to last day. You can also make one anytime from the days you've written so far.",mkBook:'Make PDF book',
+ bookH:'Make it a book',bookP:"When your diary is full, turn them into a PDF book from cover to last day. You can also make one anytime from the days you've written so far.",mkBook:'Make PDF book',sizeL:'Book size',szA5:'A5 · 148×210 mm',szUS55:'5.5×8.5 in · US diary',szUS6:'6×9 in · US trade book',
  preparing:'Preparing…',noEntries:'No entries to put in the book yet.',adding:(i,n)=>`Adding day ${i} of ${n}…`,bookReady:p=>`Your ${p}-page book, cover included, is ready.`,bookFail:"Couldn't make the book. Please try again.",
  cont:' (cont.)',emptyBlock:'empty',noDay:'Not a day this year',back:(a,b,n)=>`${yrRange(a,b)} · ${n===1?'one year':EN[n]+' years'} of days`,
  settings:'Settings',langH:'Language',langAuto:'Automatic',coverH:'Cover',titleL:'Title',nameL:'Name',namePh:'Optional',styleL:'Style',clothL:'Cloth',defaultTitle:n=>n===1?'My One-Year Diary':`My ${EN[n][0].toUpperCase()+EN[n].slice(1)}-Year Diary`,
@@ -655,7 +656,7 @@ $('#fbSave').addEventListener('click',async()=>{
 });
 const stamp=()=>todayKey();
 $('#bkup').addEventListener('click',async()=>{
- const out={app:'five-year-diary',v:1,settings:{paper:S.paper,start:S.start,years:S.years,title:S.title,name:S.name,cover:S.cover,coverStyle:S.coverStyle,lang:S.lang,remOn:S.remOn,remT:S.remT},entries:{}};
+ const out={app:'five-year-diary',v:1,settings:{paper:S.paper,start:S.start,years:S.years,bookSize:S.bookSize,title:S.title,name:S.name,cover:S.cover,coverStyle:S.coverStyle,lang:S.lang,remOn:S.remOn,remT:S.remT},entries:{}};
  for(const k of await keys())out.entries[k]=await get(k);
  offerFile(`5 backup ${stamp()}.json`,new Blob([JSON.stringify(out)],{type:'application/json'}),t('backupReady'));
 });
@@ -663,7 +664,7 @@ $('#restore').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());if(o.app!=='five-year-diary'||!o.entries)throw 0;
   for(const[k,v]of Object.entries(o.entries))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object')await put(k,v);
-  if(o.settings){for(const k of['paper','start','years','title','name','cover','coverStyle','lang','remOn','remT'])if(o.settings[k]!=null)S[k]=o.settings[k];saveS();applyAll()}
+  if(o.settings){for(const k of['paper','start','years','bookSize','title','name','cover','coverStyle','lang','remOn','remT'])if(o.settings[k]!=null)S[k]=o.settings[k];saveS();applyAll()}
   render();toast(t('restoreDone'))}
  catch(err){toast(t('restoreFail'))}
  e.target.value='';
@@ -674,7 +675,7 @@ function loadScript(src){return new Promise((ok,no)=>{const s=document.createEle
 function loadImg(src){return new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src})}
 function wrap(c,text,maxW){const out=[];for(const para of String(text).split('\n')){let line='';for(const ch of para){if(line&&c.measureText(line+ch).width>maxW){const sp=L==='en'?line.lastIndexOf(' '):-1;if(sp>0){out.push(line.slice(0,sp));line=line.slice(sp+1)+ch}else{out.push(line);line=ch===' '?'':ch}}else line+=ch}out.push(line)}return out}
 const hasContent=e=>e&&((e.text&&e.text.trim())||e.photo||(e.strokes&&e.strokes.length));
-const PW=1240,PH=1760,M=100,PAPER=()=>S.paper==='kraft'?'#d9c49f':'#fcfaf4',BF="'Gowun Batang',serif";
+const PW=1240,M=100,BOOK={a5:[148,210],us55:[139.7,215.9],us6:[152.4,228.6]};let PH=1760;const PAPER=()=>S.paper==='kraft'?'#d9c49f':'#fcfaf4',BF="'Gowun Batang',serif";
 function blockH(c,e,cw){
  if(!hasContent(e))return cw*.12;
  const f=cw*.042,tw=cw*.875;c.font=`${f}px ${BF}`;
@@ -716,10 +717,11 @@ async function makeBook(){
   for(const k of await keys()){const y=+k.slice(0,4),md=k.slice(5);if(!ys.includes(y))continue;const e=await get(k);if(hasContent(e))(G[md]||(G[md]={}))[y]=e}
   const mds=Object.keys(G).sort();
   if(!mds.length){msg.textContent=t('noEntries');return}
-  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a5',compress:true});
-  const K=1748/PW,cv=document.createElement('canvas');cv.width=1748;cv.height=2480;const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);
+  const[bw,bh]=BOOK[S.bookSize]||BOOK.a5;PH=Math.round(PW*bh/bw);
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:[bw,bh],orientation:'portrait',compress:true});
+  const pxW=Math.round(bw/25.4*300),K=pxW/PW,cv=document.createElement('canvas');cv.width=pxW;cv.height=Math.round(PH*K);const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);
   let pages=0;
-  const add=()=>{if(pages)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.86),'JPEG',0,0,148,210);pages++};
+  const add=()=>{if(pages)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.86),'JPEG',0,0,bw,bh);pages++};
   const foot=()=>{c.fillStyle='#8a8478';c.font="30px 'Gowun Dodum',sans-serif";c.textAlign='center';c.fillText(String(pages),PW/2,PH-60);c.textAlign='left'};
   c.clearRect(0,0,PW,PH);drawFace(c,0,0,PW,PH,false);add();
   const cw=PW-2*M;
@@ -768,12 +770,13 @@ const st=$('#start');
 function applyAll(){
  S.years=Math.min(5,Math.max(1,+S.years||5));
  resolveLang();applyI18n();
- st.value=S.start;$('#span').value=String(S.years);$('#paper').value=S.paper;document.body.dataset.paper=S.paper;
+ st.value=S.start;$('#bookSize').value=BOOK[S.bookSize]?S.bookSize:'a5';$('#span').value=String(S.years);$('#paper').value=S.paper;document.body.dataset.paper=S.paper;
  $('#cvTitle').value=S.title;$('#cvName').value=S.name;$('#lang').value=S.lang;
  $('#remOn').value=String(+S.remOn);$('#remT').value=S.remT||'21:00';
  paintCover();
 }
 st.addEventListener('change',()=>{const y=parseInt(st.value,10);if(!(y>=1900&&y<=2100)){st.value=S.start;toast(t('badYear'));return}S.start=y;saveS();paintCover();render()});
+$('#bookSize').addEventListener('change',e=>{S.bookSize=e.target.value;saveS()});
 $('#span').addEventListener('change',e=>{S.years=+e.target.value;saveS();applyAll();render()});
 $('#paper').addEventListener('change',e=>{S.paper=e.target.value;document.body.dataset.paper=S.paper;saveS()});
 $('#lang').addEventListener('change',e=>{S.lang=e.target.value;saveS();applyAll();render()});
