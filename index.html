@@ -75,10 +75,39 @@ select:focus,input:focus{outline:none}
 .nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;max-width:620px;margin:0 auto;padding:6px 8px 0}
 .nav>button{height:48px;border:0;background:none;font-size:30px;line-height:1;border-radius:50%;cursor:pointer}
 .date{position:relative;text-align:center}
-.date h1{margin:0;font:700 30px/1.1 'Gowun Batang',serif}
+.date .h1{margin:0;font:700 30px/1.1 'Gowun Batang',serif}
 .date small{display:block;font-size:13px;color:var(--mute)}
-.dpick{position:relative;display:block}
-#pick{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.dpick{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:2px 10px;border-radius:12px;cursor:pointer;color:inherit}
+.dpick:active{background:var(--chip)}
+.dpick svg{width:16px;height:16px;opacity:.5}
+#calBg{position:fixed;inset:0;z-index:40;background:#0006;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+#cal{position:fixed;left:0;right:0;bottom:0;z-index:41;margin:0 auto;width:min(480px,100%);background:light-dark(#fcfaf4,#1f2227);border-radius:24px 24px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0004;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+#cal .grab{width:40px;height:5px;border-radius:3px;background:light-dark(#0002,#fff3);margin:2px auto 10px}
+.chead{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
+.chead button{height:44px;border:0;background:none;cursor:pointer;color:inherit;border-radius:22px}
+.chead>button:first-child,.chead>button:last-child{font-size:26px}
+#cTitle{font:700 20px 'Gowun Batang',serif;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#cTitle svg{width:14px;height:14px;transition:transform .2s}
+#cal.mo #cTitle svg{transform:rotate(180deg)}
+.cweek,.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.cweek{font-size:12.5px;color:var(--mute);padding:8px 0 4px}
+.cweek span:first-child,.cgrid .su{color:#c8463b}.cweek span:last-child,.cgrid .sa{color:#3a66c4}
+.cgrid{gap:2px;touch-action:pan-y}
+.cgrid button{position:relative;aspect-ratio:1;max-height:52px;border:0;background:none;border-radius:50%;font-size:17px;cursor:pointer;color:inherit;display:grid;place-items:center;align-content:center;gap:2px;padding:0}
+.cgrid button:active{background:var(--chip)}
+.cgrid .dots{display:flex;gap:2px;height:5px}
+.cgrid .dots i{width:5px;height:5px;border-radius:50%;background:#c58b1a}
+.cgrid .td{box-shadow:inset 0 0 0 1.5px #c8463b}
+.cgrid .on{background:var(--ink)!important;color:var(--desk)!important}
+.cgrid .on .dots i{background:var(--desk)}
+.cmonths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0}
+.cmonths button{min-height:52px;border:0;border-radius:14px;background:var(--chip);font-size:16px;cursor:pointer;color:inherit}
+.cmonths .on{background:var(--ink);color:var(--desk)}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px}
+.cfoot .lg{font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.cfoot .lg i{width:6px;height:6px;border-radius:50%;background:#c58b1a}
+.cfoot .tb{background:var(--ink);color:var(--desk)}
 #today{margin-top:2px;min-height:30px;padding:0 12px;border:0;border-radius:15px;background:var(--ink);color:var(--desk);font-size:13px;cursor:pointer}
 .tbar{display:flex;gap:2px;padding:2px 8px 6px;max-width:620px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
 .tbar::-webkit-scrollbar{display:none}
@@ -95,7 +124,7 @@ select:focus,input:focus{outline:none}
 <header class="top">
   <div class="nav">
     <button id="prev" data-ta="prevDay">‹</button>
-    <div class="date"><label class="dpick"><h1 id="dl"></h1><input type="date" id="pick" data-ta="pickDate"></label><small id="ds"></small><button id="today" hidden data-t="today"></button></div>
+    <div class="date"><button class="dpick" id="dpick" data-ta="pickDate"><span class="h1" id="dl"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><small id="ds"></small><button id="today" hidden data-t="today"></button></div>
     <button id="next" data-ta="nextDay">›</button>
   </div>
   <div class="tbar" id="tools">
@@ -286,6 +315,14 @@ body.pen body.pen.pencil </style>
 
 <div id="fileBar" hidden><span id="fbTxt"></span><button class="tb" id="fbSave" data-t="saveBtn"></button><button class="tb x" id="fbX" data-ta="close">✕</button></div>
 <div id="hlBar" hidden role="toolbar"><button data-h="y" style="background:#ffdc28"></button><button data-h="g" style="background:#96e65a"></button><button data-h="p" style="background:#ff8cbe"></button><button data-h="b" style="background:#78c8ff"></button><button class="x" data-h="x"></button></div>
+<div id="calBg" hidden></div>
+<div id="cal" hidden role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="grab"></div>
+  <div class="chead"><button id="cPrev" data-ta="prevMonth">‹</button><button id="cTitle"></button><button id="cNext" data-ta="nextMonth">›</button></div>
+  <div id="cDays"><div class="cweek" id="cWeek"></div><div class="cgrid" id="cGrid"></div></div>
+  <div class="cmonths" id="cMonths" hidden></div>
+  <div class="cfoot"><span class="lg"><i></i><span data-t="calLegend"></span></span><button class="tb" id="cToday" data-t="today"></button></div>
+</div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -314,7 +351,7 @@ const D={ko:{
  kakao:'카카오톡 보내기',qrBtn:'QR 코드 보기',copyLink:'링크 복사',copied:'링크를 복사했어요',supThanks:'5를 사용해 주셔서 진심으로 감사합니다.',
  kakaoDesc:'같은 날짜의 지난 해를 보며 쓰는 일기장',kakaoBtnT:'일기장 열기',shareText:'같은 날짜의 지난 해를 보며 쓰는 일기장 앱 “5”',qrFail:'QR 코드를 만들지 못했어요',
   open:'펼치기',locked:'비밀번호로 잠겨 있어요',pinEnter:'비밀번호를 입력하세요',pinNow:'지금 비밀번호',pinNew:'새 비밀번호 4자리',pinAgain:'한 번 더 입력하세요',pinMismatch:'두 번 입력한 숫자가 달라요',pinMade:'비밀번호를 만들었어요',pinOffDone:'비밀번호를 껐어요',cancel:'취소',del:'지우기',
- prevDay:'전날',nextDay:'다음 날',pickDate:'날짜 고르기',write:'글쓰기',pen:'만년필',pencil:'연필',marker:'마커',eraser:'지우개',undo:'되돌리기',color:'색',today:'오늘',lock:'잠그기',close:'닫기',
+ prevDay:'전날',nextDay:'다음 날',pickDate:'날짜 고르기',prevMonth:'이전 달',nextMonth:'다음 달',calLegend:'점 하나 = 일기를 쓴 한 해',write:'글쓰기',pen:'만년필',pencil:'연필',marker:'마커',eraser:'지우개',undo:'되돌리기',color:'색',today:'오늘',lock:'잠그기',close:'닫기',
  cBlack:'검정',cBlue:'파랑',cRed:'빨강',cGreen:'초록',cYellow:'노랑',cPink:'분홍',
  nudge:'오늘 일기를 아직 안 썼어요. 지금 써 볼까요?',remToast:'일기 쓸 시간이에요',samePhotos:'같은 날 사진',
  sub:(a,b,n)=>n===1?`${a} · 이 해의 하루`:`${a}–${b} · ${KN[n]} 해의 같은 날`,date:(m,d)=>`${m}월 ${d}일`,wd:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'],
@@ -345,7 +382,7 @@ const D={ko:{
  kakao:'Share on KakaoTalk',qrBtn:'Show QR code',copyLink:'Copy link',copied:'Link copied',supThanks:'Thank you for using 5.',
  kakaoDesc:'A diary where you write next to the same day in past years',kakaoBtnT:'Open the diary',shareText:'“5”, a diary for writing next to the same day in past years',qrFail:"Couldn't make the QR code",
   open:'Open',locked:'Locked with a passcode',pinEnter:'Enter your passcode',pinNow:'Current passcode',pinNew:'New 4-digit passcode',pinAgain:'Enter it again',pinMismatch:"The two entries didn't match",pinMade:'Passcode set',pinOffDone:'Passcode turned off',cancel:'Cancel',del:'Delete',
- prevDay:'Previous day',nextDay:'Next day',pickDate:'Pick a date',write:'Write',pen:'Pen',pencil:'Pencil',marker:'Marker',eraser:'Eraser',undo:'Undo',color:'Color',today:'Today',lock:'Lock',close:'Close',
+ prevDay:'Previous day',nextDay:'Next day',pickDate:'Pick a date',prevMonth:'Previous month',nextMonth:'Next month',calLegend:'Each dot = a year with an entry',write:'Write',pen:'Pen',pencil:'Pencil',marker:'Marker',eraser:'Eraser',undo:'Undo',color:'Color',today:'Today',lock:'Lock',close:'Close',
  cBlack:'Black',cBlue:'Blue',cRed:'Red',cGreen:'Green',cYellow:'Yellow',cPink:'Pink',
  nudge:"You haven't written today yet. Write now?",remToast:'Time to write your diary',samePhotos:'Photos from this day',
  sub:(a,b,n)=>n===1?`${a} · one year of days`:`${a}–${b} · the same day, ${EN[n]} years`,date:(m,d)=>new Date(2000,m-1,d).toLocaleDateString('en-US',{month:'long',day:'numeric'}),wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
@@ -583,7 +620,7 @@ async function render(){
  MD=pad(m+1)+'-'+pad(d);
  $('#dl').textContent=t('date',m+1,d);
  $('#ds').textContent=t('sub',S.start,lastY(),S.years);
- $('#pick').value=`${tY}-${MD}`;$('#today').hidden=cur.getTime()===today.getTime();
+ $('#today').hidden=cur.getTime()===today.getTime();
  const ys=yrs();document.body.style.setProperty('--n',S.years);
  const es=await Promise.all(ys.map(y=>get(y+'-'+MD)));
  if(my!==rt)return;
@@ -692,8 +729,34 @@ const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);rend
 $('#prev').addEventListener('click',()=>go(-1));
 $('#next').addEventListener('click',()=>go(1));
 $('#today').addEventListener('click',()=>{cur=new Date(today);render()});
-$('#pick').addEventListener('change',e=>{const v=e.target.value.split('-');if(v.length===3){cur=new Date(tY,+v[1]-1,+v[2]);render()}});
-addEventListener('keydown',e=>{if(!$('#pm').hidden||!$('#cover').hidden)return;if(/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+/* ---- 달력 ---- */
+let cv={y:tY,m:0,mode:'d'},cnt={};
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+async function openCal(){cnt={};const lo=S.start,hi=lastY();
+ for(const k of await keys()){const y=+k.slice(0,4);if(y<lo||y>hi)continue;const e=await get(k);if(e&&((e.text&&e.text.trim())||e.photo)){const md=k.slice(5);cnt[md]=(cnt[md]||0)+1}}
+ cv={y:tY,m:cur.getMonth(),mode:'d'};drawCal();$('#calBg').hidden=$('#cal').hidden=false}
+function closeCal(){$('#calBg').hidden=$('#cal').hidden=true}
+function drawCal(){const{y,m,mode}=cv;$('#cal').classList.toggle('mo',mode==='m');
+ $('#cTitle').innerHTML=(mode==='m'?String(y):(L==='ko'?`${y}년 ${m+1}월`:new Date(y,m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'})))+CHEV;
+ $('#cDays').hidden=mode==='m';$('#cMonths').hidden=mode!=='m';
+ if(mode==='m'){$('#cMonths').innerHTML=Array.from({length:12},(_,i)=>`<button data-m="${i}" class="${i===cur.getMonth()?'on':''}">${L==='ko'?i+1+'월':new Date(2000,i,1).toLocaleDateString('en-US',{month:'short'})}</button>`).join('');return}
+ const wd=L==='ko'?['일','월','화','수','목','금','토']:['S','M','T','W','T','F','S'];$('#cWeek').innerHTML=wd.map(x=>`<span>${x}</span>`).join('');
+ const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let h='';for(let i=0;i<first;i++)h+='<span></span>';
+ for(let d=1;d<=n;d++){const md=pad(m+1)+'-'+pad(d),c=Math.min(5,cnt[md]||0),dw=(first+d-1)%7;
+  const cls=[dw===0?'su':dw===6?'sa':'',m===today.getMonth()&&d===today.getDate()&&y===tY?'td':'',m===cur.getMonth()&&d===cur.getDate()?'on':''].join(' ');
+  h+=`<button class="${cls}" data-d="${d}" aria-label="${t('date',m+1,d)}${c?' · '+c:''}"><span>${d}</span><span class="dots">${'<i></i>'.repeat(c)}</span></button>`}
+ $('#cGrid').innerHTML=h}
+const stepM=k=>{if(cv.mode==='m'){cv.y+=k}else{cv.m+=k;if(cv.m<0){cv.m=11;cv.y--}if(cv.m>11){cv.m=0;cv.y++}}drawCal()};
+$('#dpick').addEventListener('click',openCal);
+$('#calBg').addEventListener('click',closeCal);
+$('#cPrev').addEventListener('click',()=>stepM(-1));$('#cNext').addEventListener('click',()=>stepM(1));
+$('#cTitle').addEventListener('click',()=>{cv.mode=cv.mode==='m'?'d':'m';drawCal()});
+$('#cMonths').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cv.m=+b.dataset.m;cv.mode='d';drawCal()});
+$('#cGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=new Date(tY,cv.m,+b.dataset.d);closeCal();render()});
+$('#cToday').addEventListener('click',()=>{cur=new Date(today);closeCal();render()});
+{let sx=null;const g=$('#cGrid');g.addEventListener('pointerdown',e=>{sx=e.clientX});g.addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>50)stepM(e.clientX<sx?1:-1);sx=null})}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cal').hidden)closeCal()});
+addEventListener('keydown',e=>{if(!$('#pm').hidden||!$('#cover').hidden||!$('#cal').hidden)return;if(/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
 
 /* ---- 파일 저장: 준비되면 저장 버튼 ---- */
 let pending=null;
