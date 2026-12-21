@@ -182,7 +182,7 @@ span.wx{cursor:default}
 #hlBar button.er{background:#fff center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 20h12'/%3E%3Cpath d='M4 15l8-8 6 6-6 6H8z'/%3E%3C/svg%3E")}
 body.hlmode #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 #hlBar button.x{white-space:nowrap;flex:none;width:auto;padding:0 14px;border-radius:21px;background:var(--desk);color:var(--ink);font-size:15px;box-shadow:none}
-body.hlmode .tx{cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none}
+body.hlmode .tx{cursor:crosshair;touch-action:none;-webkit-touch-callout:none}
 ::highlight(hl-prev){background-color:rgba(255,222,40,.45)}
 ::highlight(hl-del){background-color:rgba(120,120,120,.3)}
 .tx.empty{color:#a8a191}
@@ -799,7 +799,9 @@ const hdEnd=ev=>{if(!hd)return;const{y,a,b,moved}=hd,el=hd.el;hd=null;const e=en
  if(!moved){const hit=e.hl.find(h=>a>=h.s&&a<=h.e&&h.e>h.s);if(hit)e.hl=e.hl.filter(h=>h!==hit);else if(HM.c!=='erase'){const[lo,hi]=snapW(tx,a,a);if(hi>lo){e.hl=subHL(e.hl,lo,hi);e.hl.push({s:lo,e:hi,c:HM.c})}}}
  else{const[lo,hi]=snapW(tx,a,b);if(hi>lo){e.hl=subHL(e.hl,lo,hi);if(HM.c!=='erase')e.hl.push({s:lo,e:hi,c:HM.c})}}
  e.hl.sort((m,n)=>m.s-n.s);save(y);paintHL()};
-$('#cards').addEventListener('pointerup',hdEnd,true);$('#cards').addEventListener('pointercancel',hdEnd,true);
+$('#cards').addEventListener('pointerup',hdEnd,true);
+$('#cards').addEventListener('touchstart',ev=>{if(HM&&ev.target.closest&&ev.target.closest('.tx'))ev.preventDefault()},{passive:false,capture:true});
+document.addEventListener('selectstart',ev=>{if(HM)ev.preventDefault()});$('#cards').addEventListener('pointercancel',hdEnd,true);
 document.addEventListener('pointerdown',ev=>{if(ev.target.closest('.pola.edit,.ptools'))return;document.querySelectorAll('.pola.edit').forEach(x=>x._leave&&x._leave())});
 /* ---- 날짜 이동 ---- */
 const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);render()};
