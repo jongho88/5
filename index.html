@@ -678,7 +678,7 @@ async function render(){
  if(my!==rt)return;
  ents={};ys.forEach((y,i)=>ents[y]=es[i]||null);
  obs.forEach(o=>o.disconnect());obs=[];
- const ord=ys.includes(tY)?[...ys.filter(y=>y>=tY),...ys.filter(y=>y<tY)]:ys;
+ const ord=ys.includes(tY)?[tY,...ys.filter(y=>y<tY).reverse(),...ys.filter(y=>y>tY)]:ys;
  $('#cards').innerHTML=ord.map(y=>cardHTML(y,m,d)).join('');
  wire();paintHL();if(HM)setEditable(false);
 }
