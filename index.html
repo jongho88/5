@@ -164,6 +164,8 @@ main{max-width:620px;margin:0 auto;padding:6px 14px 40px}
 .this::after{content:"";position:absolute;top:0;left:1.8cqw;width:3cqw;height:11cqw;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);z-index:3}
 .wx,.cam{display:flex;align-items:center;gap:1.2cqw;font:inherit;font-size:3.5cqw;color:#4a4d55;background:none;border:0;height:10cqw;padding:0 0 0 1.5cqw;cursor:pointer;white-space:nowrap}
 .wx{margin-left:auto}.cam{margin-left:auto}.cam+.wx{margin-left:1cqw}
+body.dict .card.this .tx::after{content:"";display:inline-block;width:2px;height:1.15em;margin-left:1px;vertical-align:-.2em;background:var(--red);border-radius:1px;animation:dcar 1s steps(1) infinite}
+@keyframes dcar{50%{opacity:0}}
 #micBtn.rec svg{background:var(--red);color:#fff;animation:micp 1.4s ease-in-out infinite}#micBtn.rec small{color:var(--red);font-weight:600}
 @keyframes micp{0%,100%{box-shadow:0 0 0 0 #c8463c88}50%{box-shadow:0 0 0 7px #c8463c00}}
 span.wx{cursor:default}
@@ -767,10 +769,11 @@ function vfix(seg,last){seg=seg.trim();if(!seg)return'';VCMD[L==='ko'?'ko':'en']
  return seg}
 function vjoin(a,b){if(!b)return a;if(b[0]==='\n')return a.replace(/ +$/,'')+b;if(!a||/\s$/.test(a))return a+b;if(/^[.,?!\n]/.test(b))return a+b;return a+' '+b}
 let MR=null;
-function micStop(){if(MR){const r=MR;MR=null;try{r.abort()}catch(e){}$('#micBtn').classList.remove('rec')}}
+const micUI=on=>{$('#micBtn').classList.toggle('rec',on);document.body.classList.toggle('dict',on)};
+function micStop(){if(MR){const r=MR;MR=null;try{r.abort()}catch(e){}micUI(false)}}
 function micFallback(ta){ta.focus();const r=document.createRange();r.selectNodeContents(ta);r.collapse(false);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast(t('micKbd'))}
 function micToggle(btn,ta,y){
- if(MR){const r=MR;MR=null;btn.classList.remove('rec');try{r.stop()}catch(e){}return}
+ if(MR){const r=MR;MR=null;micUI(false);try{r.stop()}catch(e){}return}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return micFallback(ta);
  if(HM)hlOff();
  const r=new SR();r.lang=L==='ko'?'ko-KR':'en-US';r.continuous=true;r.interimResults=true;
@@ -778,11 +781,11 @@ function micToggle(btn,ta,y){
  const show=txt=>{ta.textContent=txt;ta.dispatchEvent(new Event('input'));keepCaret(ta,true)};
  r.onresult=ev=>{let f='',it='';for(let i=0;i<ev.results.length;i++){const x=ev.results[i];if(x.isFinal)f=vjoin(f,vfix(x[0].transcript,base+f));else it+=x[0].transcript}
   fin=f;show(vjoin(base+fin,it.trim()))};
- r.onerror=ev=>{if(MR!==r)return;MR=null;btn.classList.remove('rec');
+ r.onerror=ev=>{if(MR!==r)return;MR=null;micUI(false);
   if(ev.error==='not-allowed'||ev.error==='service-not-allowed')micFallback(ta);else if(ev.error==='no-speech')toast(t('micNone'));else if(ev.error!=='aborted')toast(t('micErr'))};
- r.onend=()=>{if(MR===r){MR=null;btn.classList.remove('rec')}const v=(base+fin).replace(/\s+$/,'');if(fin&&ta.isConnected){show(v);clearTimeout(timers[y]);save(y)}};
+ r.onend=()=>{if(MR===r){MR=null;micUI(false)}const v=(base+fin).replace(/\s+$/,'');if(fin&&ta.isConnected){show(v);clearTimeout(timers[y]);save(y)}};
  try{r.start()}catch(e){return micFallback(ta)}
- MR=r;btn.classList.add('rec');toast(t('micOn'))}
+ MR=r;micUI(true);toast(t('micOn'))}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)micStop()});
 $('#micBtn').addEventListener('click',()=>{const btn=$('#micBtn');if(MR)return micToggle(btn);
  const card=document.querySelector('.card.this'),ta=card&&card.querySelector('.tx');if(!ta)return toast(t('micNoDay'));micToggle(btn,ta,+card.dataset.y)});
