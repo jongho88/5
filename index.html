@@ -200,7 +200,10 @@ body.hlmode .tx{cursor:crosshair;touch-action:none;-webkit-touch-callout:none}
 .tx.empty{color:#a8a191}
 [data-paper=lined] .tx{background-image:repeating-linear-gradient(transparent 0 calc(2em - 1px),var(--line) calc(2em - 1px) 2em)}
 .pola{position:absolute;z-index:1;left:calc(var(--x)*100cqw);top:calc(var(--y)*100cqw);width:calc(var(--w,.32)*100cqw);background:#fff;padding:calc(var(--w,.32)*5.94cqw) calc(var(--w,.32)*5.94cqw) calc(var(--w,.32)*21.9cqw);transform:rotate(var(--r,0deg));box-shadow:0 .4cqw 1.2cqw #0003,0 2cqw 4cqw -2cqw #0004;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .15s,box-shadow .15s}
-.pola img{display:block;width:100%;aspect-ratio:1;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.pola .pim{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#eee}
+.pola .pim img{position:absolute;display:block;max-width:none;width:var(--iw,100%);height:auto;left:var(--il,0);top:var(--it,0);pointer-events:none;-webkit-user-drag:none}
+.this .pola.edit.crop{box-shadow:0 2cqw 5cqw #0005,0 0 0 3px #e0a100;cursor:move}.this .pola.edit.crop .sz{display:none}.pola.crop .pim{outline:2px dashed #fff;outline-offset:-3px}
+.ptools button.on{background:var(--desk);color:var(--ink)}
 .this .pola{touch-action:pan-y}
 .this .pola.edit{touch-action:none;cursor:grab;transform:rotate(var(--r,0deg)) scale(1.03);box-shadow:0 2cqw 5cqw #0005,0 0 0 2px #1f45b5;z-index:3}
 .card.editing{overflow:visible;z-index:5}
@@ -403,6 +406,7 @@ const D={ko:{
  sub:(a,b,n)=>n===1?`${a} · 1년의 기록`:`${a}–${b} · ${n}년의 기록`,date:(m,d)=>`${m}월 ${d}일`,wd:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'],
  sun:'맑음',partly:'구름 조금',cloud:'흐림',rain:'비',snow:'눈',weather:'날씨',wxNote:'위치를 허용하면 오늘 날씨가 자동으로 들어가요. 직접 고를 수도 있어요.',
  unlock:'수정',unlockAsk:'지난 일기를 수정할까요?\n수정한 부분은 색이 바뀌고, 수정한 날이 남아요.',edited:(m,d)=>`${m}월 ${d}일 수정`,micLocked:'지난 일기예요. 먼저 연필 버튼을 눌러 수정을 켜 주세요.',
+ cropBtn:'사진 맞추기',cropHint:'틀 안에서 한 손가락으로 옮기고, 두 손가락으로 벌려 확대해요.',
  micBtn:'말로 쓰기',micS:'말하기',micNoDay:'올해 칸이 있는 날에 말로 쓸 수 있어요.',micOn:'말해 보세요. 다 했으면 마이크를 한 번 더 누르세요.',micKbd:'여기서는 바로 받아쓰기가 안 돼요. 키보드 아래쪽 마이크를 눌러 말해 주세요.',micNone:'소리가 들리지 않았어요. 다시 눌러 보세요.',micErr:'받아쓰기가 잠시 안 돼요. 키보드의 마이크를 써 주세요.',
  photo:'사진',removePhoto:'사진 빼기',hlTool:'형광펜',hlHint:'칠할 글자를 손가락으로 쓸어 보세요. 낱말을 톡 누르면 그 낱말만, 칠한 곳을 톡 누르면 지워져요.',resize:'크기와 각도',lyLeft:'왼쪽',lyRight:'오른쪽',lyBig:'크게',photoHint:'사진을 길게 누르면 옮기고, 돌리고, 크기를 바꿀 수 있어요.',pinPhoto:'사진 고정',pinned:'사진을 고정했어요',unpinned:'고정을 풀었어요',hlOff:'지우기',rotate:'사진 돌리기',placeholder:'오늘은 어땠나요?',empty:'이 날은 비어 있어요.',diaryOf:y=>`${y}년 일기`,photoOf:y=>`${y}년 이 날의 사진`,
  noLeap:y=>`${y}년은 윤년이 아니라 2월 29일이 없어요.`,future:n=>n===1?'내년 이 날, 여기에 쓰게 돼요.':`${n}년 뒤 이 날, 여기에 쓰게 돼요.`,
@@ -442,6 +446,7 @@ const D={ko:{
  sub:(a,b,n)=>n===1?`${a} · a one-year record`:`${a}–${b} · a ${EN[n]}-year record`,date:(m,d)=>new Date(2000,m-1,d).toLocaleDateString('en-US',{month:'long',day:'numeric'}),wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
  sun:'Sunny',partly:'Partly cloudy',cloud:'Cloudy',rain:'Rain',snow:'Snow',weather:'Weather',wxNote:"Allow location and today's weather fills in by itself. You can also pick it.",
  unlock:'Edit',unlockAsk:'Edit this past entry?\nChanged words will show in a different color, and the edit date will be noted.',edited:(m,d)=>`edited ${m}/${d}`,micLocked:'This is a past entry. Tap “Edit” first.',
+ cropBtn:'Adjust',cropHint:'Drag with one finger to move the photo inside the frame; pinch to zoom.',
  micBtn:'Speak to write',micS:'Speak',micNoDay:'You can dictate on days that have this year’s page.',micOn:'Go ahead and talk. Tap the mic again when you are done.',micKbd:'Voice typing isn’t available here. Tap the mic on your keyboard to dictate.',micNone:'I didn’t hear anything. Tap to try again.',micErr:'Voice typing isn’t working right now. Use the keyboard mic.',
  photo:'Photo',removePhoto:'Remove photo',hlTool:'Highlight',hlHint:'Swipe across words to highlight. Tap a word to highlight just that word; tap a highlight to remove it.',resize:'Size and angle',lyLeft:'Left',lyRight:'Right',lyBig:'Large',photoHint:'Press and hold a photo to move, rotate or resize it.',pinPhoto:'Pin photo',pinned:'Photo pinned',unpinned:'Photo unpinned',hlOff:'Clear',rotate:'Rotate photo',placeholder:'How was today?',empty:'Nothing written this day.',diaryOf:y=>`Diary for ${y}`,photoOf:y=>`Photo from this day in ${y}`,
  noLeap:y=>`${y} isn't a leap year, so there's no February 29.`,future:n=>n===1?"You'll write here on this day next year.":`You'll write here on this day in ${n} years.`,
@@ -655,8 +660,11 @@ function applyFloats(card,p){const a=card.querySelector('.fsp'),b=card.querySele
  a.style.float=b.style.float=b.style.clear=sd;a.style.height=cq(g.sp);b.style.width=cq(g.w);b.style.height=cq(g.h)}
 const SZI=sv('<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>');
 const ROT=sv('<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/>');
+function cropOf(e,c){const w=e.iw||1,h=e.ih||1;c=c||e.crop||{z:1,cx:.5,cy:.5};const z=Math.min(4,Math.max(1,c.z||1)),sd=Math.min(w,h),vs=sd/z;
+ const sx=Math.max(0,Math.min(w-vs,c.cx*w-vs/2)),sy=Math.max(0,Math.min(h-vs,c.cy*h-vs/2));return{w,h,vs,sx,sy,z,cx:(sx+vs/2)/w,cy:(sy+vs/2)/h}}
+const cropCSS=k=>`--iw:${(k.w/k.vs*100).toFixed(3)}%;--il:${(-k.sx/k.vs*100).toFixed(3)}%;--it:${(-k.sy/k.vs*100).toFixed(3)}%`;
 function pola(e,y,edit){if(!(e&&e.photo))return'';const p=posOf(e,y);
- return`<div class="pola" style="--x:${p.x};--y:${p.y};--r:${p.r}deg;--w:${pwOf(p)}"><img src="${esc(e.photo)}" alt="${t('photoOf',y)}">${edit?`<button class="sz" aria-label="${t('resize')}">${SZI}</button>`:''}</div>`}
+ return`<div class="pola" style="--x:${p.x};--y:${p.y};--r:${p.r}deg;--w:${pwOf(p)}"><div class="pim" style="${cropCSS(cropOf(e))}"><img src="${esc(e.photo)}" alt="${t('photoOf',y)}"></div>${edit?`<button class="sz" aria-label="${t('resize')}">${SZI}</button>`:''}</div>`}
 function cardHTML(y,m,d){
  const st=status(y,m,d),e=ents[y];
  const lk=st==='edit'&&new Date(y,m,d)<today&&e&&(e.text||'').trim()&&UNL!==y+'-'+MD;
@@ -707,9 +715,11 @@ function wire(){
    ta.addEventListener('paste',ev=>{if(ta.contentEditable==='plaintext-only')return;ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text/plain'))});
    ta.addEventListener('input',()=>{const v=ta.innerText.replace(/\n$/,'');if(!v.trim()&&ta.innerHTML!=='')ta.innerHTML='';const e=ent(y);shiftHL(e,e.text||'',v);e.text=v;if(e.org!=null){if(v===e.org){delete e.org;delete e.ed}else e.ed=todayKey()}saveSoon(y);paintHL();keepCaret(ta);setTimeout(checkRem,600)})}
   const f=card.querySelector('input[type=file]');
-  if(f)f.addEventListener('change',async()=>{const file=f.files[0];if(!file)return;try{const e=ent(y);e.photo=await shrink(file);delete e.pos;await put(key(y),ents[y]);await render();toast(t('photoHint'))}catch(e){toast(t('photoFail'))}});
+  if(f)f.addEventListener('change',async()=>{const file=f.files[0];if(!file)return;try{const e=ent(y),r=await shrink(file);e.photo=r.d;e.iw=r.w;e.ih=r.h;delete e.crop;delete e.pos;await put(key(y),ents[y]);await render();toast(t('photoHint'))}catch(e){toast(t('photoFail'))}});
   const po=card.querySelector('.this .pola');
-  if(po){const inn=card.querySelector('.in'),szB=po.querySelector('.sz'),pts=new Map();let g=null,lp=null,rz=null,tools=null;
+  if(po){const inn=card.querySelector('.in'),szB=po.querySelector('.sz'),pim=po.querySelector('.pim'),pts=new Map();let g=null,lp=null,rz=null,tools=null,cm=false,cg=null,ck=cropOf(ent(y));
+   const showCrop=c=>{ck=cropOf(ent(y),c);pim.setAttribute('style',cropCSS(ck))};
+   const commitCrop=()=>{const e=ent(y);e.crop={z:+ck.z.toFixed(3),cx:+ck.cx.toFixed(4),cy:+ck.cy.toFixed(4)};save(y)};
    const cur=()=>posOf(ent(y),y);let q={...cur(),s:pwOf(cur())};
    const clampQ=()=>{q.s=Math.min(.62,Math.max(.2,q.s));q.x=Math.min(1-q.s,Math.max(0,q.x));q.y=Math.max(.13,q.y)};
    const show=()=>{clampQ();po.style.setProperty('--x',q.x);po.style.setProperty('--y',q.y);po.style.setProperty('--r',q.r+'deg');po.style.setProperty('--w',q.s);inn.style.setProperty('--mh',mhOf({pos:q}));applyFloats(card,q);placeTools()};
@@ -719,15 +729,16 @@ function wire(){
    function placeTools(){if(!tools)return;const B=bbox(q),cw=card.clientWidth,tw=tools.offsetWidth,cx=Math.min(cw-tw/2-4,Math.max(tw/2+4,(B.l+B.r)/2*cw));tools.style.left=cx+'px';tools.style.top=`calc(${(B.t*100).toFixed(2)}cqw - 58px)`}
    function enter(){if(editing())return;document.querySelectorAll('.pola.edit').forEach(x=>x.dispatchEvent(new Event('leave')));q={...cur(),s:pwOf(cur())};
     po.classList.add('edit');card.classList.add('editing');try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
-    tools=document.createElement('div');tools.className='ptools';tools.innerHTML=`<button data-a="l">${sv('<rect x="3" y="5" width="8" height="14" rx="1"/><path d="M14 7h7M14 12h7M14 17h7"/>')}${t('lyLeft')}</button><button data-a="r">${sv('<rect x="13" y="5" width="8" height="14" rx="1"/><path d="M3 7h7M3 12h7M3 17h7"/>')}${t('lyRight')}</button><button data-a="c">${sv('<rect x="4" y="4" width="16" height="11" rx="1"/><path d="M4 19h16"/>')}${t('lyBig')}</button><button data-a="x">✕</button><button class="ok" data-a="ok">${t('done')}</button>`;
+    tools=document.createElement('div');tools.className='ptools';tools.innerHTML=`<button data-a="l">${sv('<rect x="3" y="5" width="8" height="14" rx="1"/><path d="M14 7h7M14 12h7M14 17h7"/>')}${t('lyLeft')}</button><button data-a="r">${sv('<rect x="13" y="5" width="8" height="14" rx="1"/><path d="M3 7h7M3 12h7M3 17h7"/>')}${t('lyRight')}</button><button data-a="c">${sv('<rect x="4" y="4" width="16" height="11" rx="1"/><path d="M4 19h16"/>')}${t('lyBig')}</button><button data-a="crop">${sv('<path d="M6 2v16h16"/><path d="M2 6h16v16"/>')}${t('cropBtn')}</button><button data-a="x">✕</button><button class="ok" data-a="ok">${t('done')}</button>`;
     card.appendChild(tools);placeTools();
     tools.addEventListener('pointerdown',ev=>ev.stopPropagation());
     tools.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;
      if(a==='ok'){leave();return}
-     if(a==='x'){leave(false);const e=ent(y);delete e.photo;delete e.pos;await put(key(y),e);render();return}
+     if(a==='crop'){cm=!cm;po.classList.toggle('crop',cm);b.classList.toggle('on',cm);if(cm)toast(t('cropHint'));return}
+     if(a==='x'){leave(false);const e=ent(y);delete e.photo;delete e.pos;delete e.crop;delete e.iw;delete e.ih;await put(key(y),e);render();return}
      if(a==='l'){q.s=.38;q.x=CL;q.r=-2}else if(a==='r'){q.s=.38;q.x=CR-.38;q.r=2}else if(a==='c'){q.s=.6;q.x=.2;q.r=0}
      po.style.transition='';show();commit()})}
-   function leave(save_=true){if(!editing())return;po.classList.remove('edit');card.classList.remove('editing');if(tools){tools.remove();tools=null}if(save_)commit()}
+   function leave(save_=true){if(!editing())return;if(cm){cm=false;po.classList.remove('crop');commitCrop()}po.classList.remove('edit');card.classList.remove('editing');if(tools){tools.remove();tools=null}if(save_)commit()}
    po.addEventListener('leave',()=>leave());
    po._leave=leave;
    po.addEventListener('contextmenu',ev=>ev.preventDefault());
@@ -735,15 +746,19 @@ function wire(){
    po.addEventListener('pointerdown',ev=>{if(ev.target.closest('.sz'))return;pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
     if(!editing()){if(pts.size===1){const sx=ev.clientX,sy=ev.clientY;lp={sx,sy,tm:setTimeout(()=>{lp=null;enter()},450)}}return}
     ev.preventDefault();try{po.setPointerCapture(ev.pointerId)}catch(e){}
+    if(cm){const fw=pim.offsetWidth||1;if(pts.size===1)cg={sx:ev.clientX,sy:ev.clientY,c0:{...ck},fw};else if(pts.size===2){const[a,b]=[...pts.values()];cg={pinch:true,d0:Math.hypot(b.x-a.x,b.y-a.y)||1,c0:{...ck},fw}}return}
     if(pts.size===1)g={sx:ev.clientX,sy:ev.clientY,p0:{...q},w:card.getBoundingClientRect().width};
     else if(pts.size===2){const[a,b]=[...pts.values()];g={pinch:true,d0:Math.hypot(b.x-a.x,b.y-a.y),a0:Math.atan2(b.y-a.y,b.x-a.x),p0:{...q}}}});
    po.addEventListener('pointermove',ev=>{if(!pts.has(ev.pointerId))return;pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
     if(lp){if(Math.hypot(ev.clientX-lp.sx,ev.clientY-lp.sy)>8){clearTimeout(lp.tm);lp=null}return}
+    if(cm&&cg){const c0=cg.c0;if(cg.pinch&&pts.size===2){const[a,b]=[...pts.values()];showCrop({z:c0.z*Math.hypot(b.x-a.x,b.y-a.y)/cg.d0,cx:c0.cx,cy:c0.cy})}
+     else if(!cg.pinch){const k=c0.vs/cg.fw;showCrop({z:c0.z,cx:c0.cx-(ev.clientX-cg.sx)*k/c0.w,cy:c0.cy-(ev.clientY-cg.sy)*k/c0.h})}return}
     if(!editing()||!g)return;
     if(g.pinch&&pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(b.x-a.x,b.y-a.y),an=Math.atan2(b.y-a.y,b.x-a.x),s0=g.p0.s,s1=Math.min(.62,Math.max(.2,s0*d/g.d0));
      q.s=s1;q.x=g.p0.x+(s0-s1)/2;q.y=g.p0.y+(s0-s1)*PR_/2;q.r=norm(g.p0.r+(an-g.a0)*180/Math.PI);show();return}
     if(g.pinch)return;q.x=g.p0.x+(ev.clientX-g.sx)/g.w;q.y=g.p0.y+(ev.clientY-g.sy)/g.w;show()});
-   const up=ev=>{pts.delete(ev.pointerId);if(lp){clearTimeout(lp.tm);lp=null}if(pts.size===0&&g){g=null;commit()}else if(pts.size===1&&g&&g.pinch){const[a]=[...pts.values()];g={sx:a.x,sy:a.y,p0:{...q},w:card.getBoundingClientRect().width}}};
+   const up=ev=>{pts.delete(ev.pointerId);if(lp){clearTimeout(lp.tm);lp=null}
+    if(cm){if(cg){if(pts.size===0){cg=null;commitCrop()}else if(pts.size===1&&cg.pinch){const[a]=[...pts.values()];cg={sx:a.x,sy:a.y,c0:{...ck},fw:pim.offsetWidth||1}}}return}if(pts.size===0&&g){g=null;commit()}else if(pts.size===1&&g&&g.pinch){const[a]=[...pts.values()];g={sx:a.x,sy:a.y,p0:{...q},w:card.getBoundingClientRect().width}}};
    po.addEventListener('pointerup',up);po.addEventListener('pointercancel',up);
    szB.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();szB.setPointerCapture(ev.pointerId);
     const b=po.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;rz={cx,cy,d0:Math.hypot(ev.clientX-cx,ev.clientY-cy),a0:Math.atan2(ev.clientY-cy,ev.clientX-cx),p0:{...q}}});
@@ -759,8 +774,8 @@ function wire(){
  });
 }
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
- im.onload=()=>{const side=Math.min(im.width,im.height),out=Math.min(800,side),c=document.createElement('canvas');c.width=c.height=out;
-  c.getContext('2d').drawImage(im,(im.width-side)/2,(im.height-side)/2,side,side,0,0,out,out);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};
+ im.onload=()=>{const sc=Math.min(1,1200/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc),c=document.createElement('canvas');c.width=w;c.height=h;
+  c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);ok({d:c.toDataURL('image/jpeg',.85),w,h})};
  im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
 
 /* ---- 커서가 키보드에 가리지 않게 ---- */
@@ -995,7 +1010,7 @@ const ph=e.photo?await loadImg(e.photo):null;
  drawLines(c,e,LI,lg,0,P.b,x+pl,i=>ty+i*2*f,f);
  if(ph){const p=posOf(e,yr),w=pwOf(p)*cw,hh=phOf(p)*cw,pd=w*.0594,iw=w-2*pd;c.save();c.translate(x+p.x*cw+w/2,y0+p.y*cw+hh/2);c.rotate(p.r*Math.PI/180);
   c.shadowColor='#0004';c.shadowBlur=cw*.025;c.shadowOffsetY=cw*.008;c.fillStyle='#fff';c.fillRect(-w/2,-hh/2,w,hh);c.shadowColor='transparent';
-  const sd=Math.min(ph.width,ph.height);c.drawImage(ph,(ph.width-sd)/2,(ph.height-sd)/2,sd,sd,-w/2+pd,-hh/2+pd,iw,iw);
+  const k=cropOf({...e,iw:ph.width,ih:ph.height});c.drawImage(ph,k.sx,k.sy,k.vs,k.vs,-w/2+pd,-hh/2+pd,iw,iw);
   c.restore()}
  return h;
 }
