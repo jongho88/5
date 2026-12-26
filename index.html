@@ -696,7 +696,7 @@ function wire(){
   if(ta){try{ta.contentEditable='plaintext-only'}catch(err){}if(ta.contentEditable!=='plaintext-only')ta.contentEditable='true';
    ta.textContent=(ents[y]&&ents[y].text)||'';
    ta.addEventListener('paste',ev=>{if(ta.contentEditable==='plaintext-only')return;ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text/plain'))});
-   ta.addEventListener('input',()=>{const v=ta.innerText.replace(/\n$/,'');if(!v.trim()&&ta.innerHTML!=='')ta.innerHTML='';const e=ent(y);shiftHL(e,e.text||'',v);e.text=v;saveSoon(y);paintHL();setTimeout(checkRem,600)})}
+   ta.addEventListener('input',()=>{const v=ta.innerText.replace(/\n$/,'');if(!v.trim()&&ta.innerHTML!=='')ta.innerHTML='';const e=ent(y);shiftHL(e,e.text||'',v);e.text=v;saveSoon(y);paintHL();keepCaret(ta);setTimeout(checkRem,600)})}
   const f=card.querySelector('input[type=file]');
   if(f)f.addEventListener('change',async()=>{const file=f.files[0];if(!file)return;try{const e=ent(y);e.photo=await shrink(file);delete e.pos;await put(key(y),ents[y]);await render();toast(t('photoHint'))}catch(e){toast(t('photoFail'))}});
   const po=card.querySelector('.this .pola');
@@ -752,7 +752,25 @@ function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(f
   c.getContext('2d').drawImage(im,(im.width-side)/2,(im.height-side)/2,side,side,0,0,out,out);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};
  im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
 
+/* ---- 커서가 키보드에 가리지 않게 ---- */
+function caretBottom(ta){const sl=getSelection();
+ if(sl.rangeCount&&ta.contains(sl.anchorNode)&&document.activeElement===ta){const r0=sl.getRangeAt(0),rs=r0.getClientRects();if(rs.length&&rs[rs.length-1].height)return rs[rs.length-1].bottom;
+  if(sl.anchorOffset>0||sl.anchorNode!==ta)return textEnd(ta)}
+ return textEnd(ta)}
+function keepCaret(ta,end){requestAnimationFrame(()=>{const vv=window.visualViewport,lim=(vv?vv.offsetTop+vv.height:innerHeight)-56;
+ const b=end?textEnd(ta):caretBottom(ta);if(b>lim)window.scrollBy({top:b-lim+12,behavior:'smooth'})})}
+function textEnd(ta){const r=document.createRange();r.selectNodeContents(ta);const rs=r.getClientRects();let b=rs.length?rs[rs.length-1].bottom:ta.getBoundingClientRect().top;
+ if(/\n$/.test(ta.textContent)){const lh=parseFloat(getComputedStyle(ta).lineHeight)||32;b+=lh}return b}
+
 /* ---- 말로 쓰기 (음성 인식) ---- */
+const VCMD={ko:[[/\s*(새\s?문단|새\s?단락)\s*/g,'\n\n'],[/\s*(새\s?줄|줄\s?바꿈|줄\s?바꾸기|다음\s?줄)\s*/g,'\n'],[/\s*마침표/g,'.'],[/\s*쉼표/g,','],[/\s*물음표/g,'?'],[/\s*느낌표/g,'!']],
+ en:[[/\s*new paragraph\s*/gi,'\n\n'],[/\s*(new line|next line)\s*/gi,'\n'],[/\s*(period|full stop)\b/gi,'.'],[/\s*comma\b/gi,','],[/\s*question mark\b/gi,'?'],[/\s*exclamation (mark|point)\b/gi,'!']]};
+function vfix(seg,last){seg=seg.trim();if(!seg)return'';VCMD[L==='ko'?'ko':'en'].forEach(([re,to])=>seg=seg.replace(re,to));seg=seg.replace(/([^\s.?!,…~])(\n)/g,'$1.$2').replace(/^\n+/,m=>m);
+ if(L!=='ko'&&seg&&(!last||/[.?!]\s*$/.test(last)||/\n$/.test(last)))seg=seg[0].toUpperCase()+seg.slice(1);
+ if(L!=='ko')seg=seg.replace(/\bi\b/g,'I');seg=seg.replace(/ +\n/g,'\n');const core=seg.replace(/\n+$/,''),tail=seg.slice(core.length);
+ if(core&&!/[.?!,…~]$/.test(core)){const q=L==='ko'?/(까|나요|어때)$/.test(core):/^(how|what|why|where|when|who|which|is|are|am|do|does|did|can|could|will|would|should|shall)\b/i.test(core);seg=core+(q?'?':'.')+tail}
+ return seg}
+function vjoin(a,b){if(!b)return a;if(b[0]==='\n')return a.replace(/ +$/,'')+b;if(!a||/\s$/.test(a))return a+b;if(/^[.,?!\n]/.test(b))return a+b;return a+' '+b}
 let MR=null;
 function micStop(){if(MR){const r=MR;MR=null;try{r.abort()}catch(e){}document.querySelectorAll('.mic.on').forEach(b=>b.classList.remove('on'))}}
 function micFallback(ta){ta.focus();const r=document.createRange();r.selectNodeContents(ta);r.collapse(false);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast(t('micKbd'))}
@@ -762,9 +780,9 @@ function micToggle(btn,ta,y){
  if(HM)hlOff();
  const r=new SR();r.lang=L==='ko'?'ko-KR':'en-US';r.continuous=true;r.interimResults=true;
  const base0=ta.innerText.replace(/\n$/,'');let base=base0&&!/\s$/.test(base0)?base0+' ':base0,fin='';
- const show=txt=>{ta.textContent=txt;ta.dispatchEvent(new Event('input'));ta.scrollIntoView({block:'nearest'})};
- r.onresult=ev=>{let f='',it='';for(let i=0;i<ev.results.length;i++){const x=ev.results[i];if(x.isFinal)f+=x[0].transcript;else it+=x[0].transcript}
-  fin=f;show(base+fin+it)};
+ const show=txt=>{ta.textContent=txt;ta.dispatchEvent(new Event('input'));keepCaret(ta,true)};
+ r.onresult=ev=>{let f='',it='';for(let i=0;i<ev.results.length;i++){const x=ev.results[i];if(x.isFinal)f=vjoin(f,vfix(x[0].transcript,base+f));else it+=x[0].transcript}
+  fin=f;show(vjoin(base+fin,it.trim()))};
  r.onerror=ev=>{if(MR!==r)return;MR=null;btn.classList.remove('on');
   if(ev.error==='not-allowed'||ev.error==='service-not-allowed')micFallback(ta);else if(ev.error==='no-speech')toast(t('micNone'));else if(ev.error!=='aborted')toast(t('micErr'))};
  r.onend=()=>{if(MR===r){MR=null;btn.classList.remove('on')}const v=(base+fin).replace(/\s+$/,'');if(fin&&ta.isConnected){show(v);clearTimeout(timers[y]);save(y)}};
