@@ -24,7 +24,7 @@
 :root{color-scheme:light dark;--desk:light-dark(#e6e0d4,#16181c);--ink:light-dark(#22252b,#ece8e1);--mute:light-dark(#6b6559,#a49d90);--chip:light-dark(#ffffffb0,#ffffff14);--blue:#1f45b5;--red:#cf3426;--line:rgba(50,80,150,.2)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{overscroll-behavior-y:none}
-body{overscroll-behavior-y:none;margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 'Gowun Dodum',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body{overscroll-behavior-y:none;margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 'Gowun Dodum',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button,select,input{font:inherit;color:inherit}
 button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 select:focus,input:focus{outline:none}
@@ -72,7 +72,7 @@ select:focus,input:focus{outline:none}
 </div>
 
 <style>
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--desk) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid light-dark(#0000001a,#ffffff14)}
+.top{position:fixed;top:0;left:0;right:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);z-index:10;will-change:transform;background:color-mix(in srgb,var(--desk) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid light-dark(#0000001a,#ffffff14)}
 .nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;max-width:620px;margin:0 auto;padding:6px 8px 0}
 .nav>button{height:48px;border:0;background:none;font-size:30px;line-height:1;border-radius:50%;cursor:pointer}
 .date{position:relative;text-align:center}
@@ -143,7 +143,7 @@ select:focus,input:focus{outline:none}
 </header>
 
 <style>
-main{max-width:620px;margin:0 auto;padding:6px 14px 40px}
+main{max-width:620px;margin:0 auto;padding:calc(var(--hh,150px) + 6px) 14px 40px}
 #cards.sl{animation:swl .25s ease-out}#cards.sr{animation:swr .25s ease-out}
 @keyframes swl{from{opacity:.3;transform:translateX(40px)}}@keyframes swr{from{opacity:.3;transform:translateX(-40px)}}
 .hint{font-size:13px;color:var(--mute);text-align:center;margin:8px 0 0}
@@ -897,9 +897,10 @@ document.addEventListener('pointerdown',ev=>{if(ev.target.closest('.pola.edit,.p
 /* ---- 날짜 이동 ---- */
 const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);render()};
 $('#prev').addEventListener('click',()=>go(-1));
-if(window.visualViewport){const top=document.querySelector('header.top'),vv=visualViewport;let raf=0;
- const pin=()=>{raf=0;const o=Math.max(0,vv.offsetTop);top.style.transform=o>1?`translateY(${o}px)`:''};
- const q=()=>{if(!raf)raf=requestAnimationFrame(pin)};vv.addEventListener('scroll',q);vv.addEventListener('resize',q);addEventListener('scroll',q,{passive:true})}
+{const top=document.querySelector('header.top'),setH=()=>document.documentElement.style.setProperty('--hh',top.offsetHeight+'px');setH();
+ if(window.ResizeObserver)new ResizeObserver(setH).observe(top);else addEventListener('resize',setH);
+ if(window.visualViewport){const vv=visualViewport,pin=()=>{const o=Math.max(0,vv.offsetTop);top.style.transform=o>1?`translateY(${o}px)`:''};
+  vv.addEventListener('scroll',pin);vv.addEventListener('resize',pin);addEventListener('scroll',pin,{passive:true})}}
 {let sw=null;const C=$('#cards');
  C.addEventListener('touchstart',ev=>{sw=null;if(ev.touches.length!==1||HM||document.querySelector('.pola.edit'))return;const tc=ev.touches[0];sw={x:tc.clientX,y:tc.clientY,t:Date.now()}},{passive:true});
  C.addEventListener('touchmove',ev=>{if(sw&&ev.touches.length!==1)sw=null},{passive:true});
