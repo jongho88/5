@@ -207,7 +207,7 @@ body.hlmode .tx{cursor:crosshair;touch-action:none;-webkit-touch-callout:none}
 .pola{position:absolute;z-index:1;left:calc(var(--x)*100cqw);top:calc(var(--y)*100cqw);width:calc(var(--w,.32)*100cqw);background:#fff;padding:calc(var(--w,.32)*5.94cqw) calc(var(--w,.32)*5.94cqw) calc(var(--w,.32)*21.9cqw);transform:rotate(var(--r,0deg));box-shadow:0 .4cqw 1.2cqw #0003,0 2cqw 4cqw -2cqw #0004;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .15s,box-shadow .15s}
 .pola .pim{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#eee}
 .pola .pim img{position:absolute;display:block;max-width:none;width:var(--iw,100%);height:auto;left:var(--il,0);top:var(--it,0);pointer-events:none;-webkit-user-drag:none}
-.this .pola.edit.crop{box-shadow:0 2cqw 5cqw #0005,0 0 0 3px #e0a100;cursor:move}.this .pola.edit.crop .sz{display:none}.this .pola.edit .pim{outline:1.5px dashed #ffffffcc;outline-offset:-3px}
+.this .pola.edit.crop{box-shadow:0 2cqw 5cqw #0005,0 0 0 3px #e0a100;cursor:move}.this .pola.edit.crop .sz{display:none}.pola.crop .pim{outline:2px dashed #fff;outline-offset:-3px}
 .ptools button.on{background:var(--desk);color:var(--ink)}
 .this .pola{touch-action:pan-y}
 .this .pola.edit{touch-action:none;cursor:grab;transform:rotate(var(--r,0deg)) scale(1.03);box-shadow:0 2cqw 5cqw #0005,0 0 0 2px #1f45b5;z-index:3}
@@ -411,7 +411,7 @@ const D={ko:{
  sub:(a,b,n)=>n===1?`${a} · 1년의 기록`:`${a}–${b} · ${n}년의 기록`,date:(m,d)=>`${m}월 ${d}일`,wd:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'],
  sun:'맑음',partly:'구름 조금',cloud:'흐림',rain:'비',snow:'눈',weather:'날씨',wxNote:'위치를 허용하면 오늘 날씨가 자동으로 들어가요. 직접 고를 수도 있어요.',
  unlock:'수정',unlockAsk:'지난 일기를 수정할까요?\n수정한 부분은 색이 바뀌고, 수정한 날이 남아요.',edited:(m,d)=>`${m}월 ${d}일 수정`,micLocked:'지난 일기예요. 먼저 연필 버튼을 눌러 수정을 켜 주세요.',
- cropBtn:'사진 맞추기',cropHint:'사진 안쪽: 끌어서 옮기고, 두 손가락으로 확대해요. 흰 테두리: 끌면 사진틀이 움직여요.',
+ cropBtn:'사진 맞추기',cropHint:'틀 안에서 한 손가락으로 옮기고, 두 손가락으로 벌려 확대해요.',
  micBtn:'말로 쓰기',micS:'말하기',micNoDay:'올해 칸이 있는 날에 말로 쓸 수 있어요.',micOn:'말해 보세요. 다 했으면 마이크를 한 번 더 누르세요.',micKbd:'여기서는 바로 받아쓰기가 안 돼요. 키보드 아래쪽 마이크를 눌러 말해 주세요.',micNone:'소리가 들리지 않았어요. 다시 눌러 보세요.',micErr:'받아쓰기가 잠시 안 돼요. 키보드의 마이크를 써 주세요.',
  photo:'사진',removePhoto:'사진 빼기',hlTool:'형광펜',hlHint:'칠할 글자를 손가락으로 쓸어 보세요. 낱말을 톡 누르면 그 낱말만, 칠한 곳을 톡 누르면 지워져요.',resize:'크기와 각도',lyLeft:'왼쪽',lyRight:'오른쪽',lyBig:'크게',photoHint:'사진을 길게 누르면 옮기고, 돌리고, 크기를 바꿀 수 있어요.',pinPhoto:'사진 고정',pinned:'사진을 고정했어요',unpinned:'고정을 풀었어요',hlOff:'지우기',rotate:'사진 돌리기',placeholder:'오늘은 어땠나요?',empty:'이 날은 비어 있어요.',diaryOf:y=>`${y}년 일기`,photoOf:y=>`${y}년 이 날의 사진`,
  noLeap:y=>`${y}년은 윤년이 아니라 2월 29일이 없어요.`,future:n=>n===1?'내년 이 날, 여기에 쓰게 돼요.':`${n}년 뒤 이 날, 여기에 쓰게 돼요.`,
@@ -451,7 +451,7 @@ const D={ko:{
  sub:(a,b,n)=>n===1?`${a} · a one-year record`:`${a}–${b} · a ${EN[n]}-year record`,date:(m,d)=>new Date(2000,m-1,d).toLocaleDateString('en-US',{month:'long',day:'numeric'}),wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
  sun:'Sunny',partly:'Partly cloudy',cloud:'Cloudy',rain:'Rain',snow:'Snow',weather:'Weather',wxNote:"Allow location and today's weather fills in by itself. You can also pick it.",
  unlock:'Edit',unlockAsk:'Edit this past entry?\nChanged words will show in a different color, and the edit date will be noted.',edited:(m,d)=>`edited ${m}/${d}`,micLocked:'This is a past entry. Tap “Edit” first.',
- cropBtn:'Adjust',cropHint:'Inside the photo: drag to move, pinch to zoom. White border: drag to move the frame.',
+ cropBtn:'Adjust',cropHint:'Drag with one finger to move the photo inside the frame; pinch to zoom.',
  micBtn:'Speak to write',micS:'Speak',micNoDay:'You can dictate on days that have this year’s page.',micOn:'Go ahead and talk. Tap the mic again when you are done.',micKbd:'Voice typing isn’t available here. Tap the mic on your keyboard to dictate.',micNone:'I didn’t hear anything. Tap to try again.',micErr:'Voice typing isn’t working right now. Use the keyboard mic.',
  photo:'Photo',removePhoto:'Remove photo',hlTool:'Highlight',hlHint:'Swipe across words to highlight. Tap a word to highlight just that word; tap a highlight to remove it.',resize:'Size and angle',lyLeft:'Left',lyRight:'Right',lyBig:'Large',photoHint:'Press and hold a photo to move, rotate or resize it.',pinPhoto:'Pin photo',pinned:'Photo pinned',unpinned:'Photo unpinned',hlOff:'Clear',rotate:'Rotate photo',placeholder:'How was today?',empty:'Nothing written this day.',diaryOf:y=>`Diary for ${y}`,photoOf:y=>`Photo from this day in ${y}`,
  noLeap:y=>`${y} isn't a leap year, so there's no February 29.`,future:n=>n===1?"You'll write here on this day next year.":`You'll write here on this day in ${n} years.`,
@@ -733,12 +733,13 @@ function wire(){
    const editing=()=>po.classList.contains('edit');
    function placeTools(){if(!tools)return;const B=bbox(q),cw=card.clientWidth,tw=tools.offsetWidth,cx=Math.min(cw-tw/2-4,Math.max(tw/2+4,(B.l+B.r)/2*cw));tools.style.left=cx+'px';tools.style.top=`calc(${(B.t*100).toFixed(2)}cqw - 58px)`}
    function enter(){if(editing())return;document.querySelectorAll('.pola.edit').forEach(x=>x.dispatchEvent(new Event('leave')));q={...cur(),s:pwOf(cur())};
-    po.classList.add('edit');card.classList.add('editing');toast(t('cropHint'));try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
-    tools=document.createElement('div');tools.className='ptools';tools.innerHTML=`<button data-a="l">${sv('<rect x="3" y="5" width="8" height="14" rx="1"/><path d="M14 7h7M14 12h7M14 17h7"/>')}${t('lyLeft')}</button><button data-a="r">${sv('<rect x="13" y="5" width="8" height="14" rx="1"/><path d="M3 7h7M3 12h7M3 17h7"/>')}${t('lyRight')}</button><button data-a="c">${sv('<rect x="4" y="4" width="16" height="11" rx="1"/><path d="M4 19h16"/>')}${t('lyBig')}</button><button data-a="x">✕</button><button class="ok" data-a="ok">${t('done')}</button>`;
+    po.classList.add('edit');card.classList.add('editing');try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
+    tools=document.createElement('div');tools.className='ptools';tools.innerHTML=`<button data-a="l">${sv('<rect x="3" y="5" width="8" height="14" rx="1"/><path d="M14 7h7M14 12h7M14 17h7"/>')}${t('lyLeft')}</button><button data-a="r">${sv('<rect x="13" y="5" width="8" height="14" rx="1"/><path d="M3 7h7M3 12h7M3 17h7"/>')}${t('lyRight')}</button><button data-a="c">${sv('<rect x="4" y="4" width="16" height="11" rx="1"/><path d="M4 19h16"/>')}${t('lyBig')}</button><button data-a="crop">${sv('<path d="M6 2v16h16"/><path d="M2 6h16v16"/>')}${t('cropBtn')}</button><button data-a="x">✕</button><button class="ok" data-a="ok">${t('done')}</button>`;
     card.appendChild(tools);placeTools();
     tools.addEventListener('pointerdown',ev=>ev.stopPropagation());
     tools.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;
      if(a==='ok'){leave();return}
+     if(a==='crop'){cm=!cm;po.classList.toggle('crop',cm);b.classList.toggle('on',cm);if(cm)toast(t('cropHint'));return}
      if(a==='x'){leave(false);const e=ent(y);delete e.photo;delete e.pos;delete e.crop;delete e.iw;delete e.ih;await put(key(y),e);render();return}
      if(a==='l'){q.s=.38;q.x=CL;q.r=-2}else if(a==='r'){q.s=.38;q.x=CR-.38;q.r=2}else if(a==='c'){q.s=.6;q.x=.2;q.r=0}
      po.style.transition='';show();commit()})}
@@ -750,7 +751,6 @@ function wire(){
    po.addEventListener('pointerdown',ev=>{if(ev.target.closest('.sz'))return;pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
     if(!editing()){if(pts.size===1){const sx=ev.clientX,sy=ev.clientY;lp={sx,sy,tm:setTimeout(()=>{lp=null;enter()},450)}}return}
     ev.preventDefault();try{po.setPointerCapture(ev.pointerId)}catch(e){}
-    if(pts.size===1){const r=pim.getBoundingClientRect();cm=ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom}
     if(cm){const fw=pim.offsetWidth||1;if(pts.size===1)cg={sx:ev.clientX,sy:ev.clientY,c0:{...ck},fw};else if(pts.size===2){const[a,b]=[...pts.values()];cg={pinch:true,d0:Math.hypot(b.x-a.x,b.y-a.y)||1,c0:{...ck},fw}}return}
     if(pts.size===1)g={sx:ev.clientX,sy:ev.clientY,p0:{...q},w:card.getBoundingClientRect().width};
     else if(pts.size===2){const[a,b]=[...pts.values()];g={pinch:true,d0:Math.hypot(b.x-a.x,b.y-a.y),a0:Math.atan2(b.y-a.y,b.x-a.x),p0:{...q}}}});
