@@ -900,8 +900,8 @@ const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);rend
 $('#prev').addEventListener('click',()=>go(-1));
 {const top=document.querySelector('header.top'),setH=()=>document.documentElement.style.setProperty('--hh',top.offsetHeight+'px');setH();
  if(window.ResizeObserver)new ResizeObserver(setH).observe(top);else addEventListener('resize',setH);
- if(window.visualViewport){const vv=visualViewport,pin=()=>{const o=Math.max(0,vv.offsetTop);top.style.transform=o>1?`translateY(${o}px)`:''};
-  vv.addEventListener('scroll',pin);vv.addEventListener('resize',pin);addEventListener('scroll',pin,{passive:true})}}
+ if(window.visualViewport){const vv=visualViewport,pin=()=>{const kb=innerHeight-vv.height>120,o=kb?Math.max(0,Math.round(vv.offsetTop)):0;top.style.transform=o>1?`translateY(${o}px)`:''};
+  vv.addEventListener('scroll',pin);vv.addEventListener('resize',pin)}}
 {let sw=null;const C=$('#cards');
  C.addEventListener('touchstart',ev=>{sw=null;if(ev.touches.length!==1||HM||document.querySelector('.pola.edit'))return;const tc=ev.touches[0];sw={x:tc.clientX,y:tc.clientY,t:Date.now()}},{passive:true});
  C.addEventListener('touchmove',ev=>{if(sw&&ev.touches.length!==1)sw=null},{passive:true});
