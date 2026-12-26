@@ -218,6 +218,12 @@ body.pen body.pen.pencil </style>
 .scard label{display:grid;grid-template-columns:6.5em minmax(0,1fr);align-items:center;gap:8px}
 .scard select,.scard input[type=text],.scard input[type=time],.scard input[type=number]{min-height:44px;font-size:16px;border-radius:10px;border:1px solid light-dark(#0002,#fff3);background:light-dark(#fff,#2a2d33);padding:0 10px;width:100%}
 .steps{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:14px;color:var(--mute);line-height:1.5}
+.aibar{display:flex;flex-wrap:wrap;gap:1.5cqw;margin-top:2cqw;clear:both}
+.aibar button{min-height:40px;padding:0 3cqw;border:1px solid #0002;border-radius:20px;background:#fff8;color:#4a4d55;font:inherit;font-size:3.4cqw;cursor:pointer}
+#aiBox{width:100%;min-height:120px;border-radius:12px;border:1px solid light-dark(#0002,#fff3);background:light-dark(#fff,#2a2d33);padding:10px;font:16px/1.6 'Gowun Batang',serif;color:inherit}
+.cmp{white-space:pre-wrap;font:16px/1.8 'Gowun Batang',serif;background:light-dark(#fff,#2a2d33);border-radius:12px;padding:12px}
+.cmp ins{text-decoration:none;background:rgba(255,222,40,.55);border-radius:3px}
+.cmp.old{color:var(--mute)}.cmp del{text-decoration:line-through;text-decoration-color:#c8463b}
 .tb.pri{background:var(--ink);color:var(--desk);justify-self:start;font-size:16px}
 .bar{height:8px;border-radius:4px;background:light-dark(#0001,#fff2);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#e0a800}
@@ -294,6 +300,13 @@ body.pen body.pen.pencil </style>
       <p data-t="remNote"></p>
     </section>
     <section class="scard">
+      <h3 data-t="aiH"></h3>
+      <p data-t="aiP"></p>
+      <label><span data-t="aiL"></span> <select id="aiOn"><option value="0" data-t="off"></option><option value="1" data-t="on"></option></select></label>
+      <ol class="steps"><li data-t="aiS1"></li><li data-t="aiS2"></li><li data-t="aiS3"></li><li data-t="aiS4"></li></ol>
+      <p data-t="aiNote"></p>
+    </section>
+    <section class="scard">
       <h3 data-t="quickH"></h3>
       <label><span data-t="quickL"></span> <select id="quick"><option value="1" data-t="on"></option><option value="0" data-t="off"></option></select></label>
       <p data-t="quickNote"></p>
@@ -340,6 +353,24 @@ body.pen body.pen.pencil </style>
   </div>
 </div>
 
+<div class="sheet" id="aiSheet" hidden role="dialog" aria-modal="true" aria-labelledby="aiT">
+  <div class="shead"><h2 id="aiT" data-t="aiSheetH"></h2><button class="tb" id="aiCancel" data-t="cancel"></button></div>
+  <div class="sbody">
+    <section class="scard" id="aiWait">
+      <p data-t="aiWaitP"></p>
+      <button class="tb pri" id="aiPaste" data-t="aiPaste"></button>
+      <p data-t="aiManual"></p>
+      <textarea id="aiBox" rows="6"></textarea>
+      <button class="tb" id="aiUseBox" data-t="aiUseBox"></button>
+    </section>
+    <section class="scard" id="aiCmp" hidden>
+      <h3 data-t="aiNew"></h3><div class="cmp" id="aiNewT"></div>
+      <h3 data-t="aiOld"></h3><div class="cmp old" id="aiOldT"></div>
+      <p id="aiHlWarn" hidden data-t="aiHlWarn"></p>
+      <div class="btns"><button class="tb pri" id="aiApply" data-t="aiApply"></button><button class="tb" id="aiKeep" data-t="aiKeep"></button></div>
+    </section>
+  </div>
+</div>
 <div id="fileBar" hidden><span id="fbTxt"></span><button class="tb" id="fbSave" data-t="saveBtn"></button><button class="tb x" id="fbX" data-ta="close">✕</button></div>
 <div id="hlBar" hidden role="toolbar"><button data-h="y" style="--c:#ffdc28"></button><button data-h="g" style="--c:#96e65a"></button><button data-h="p" style="--c:#ff8cbe"></button><button data-h="b" style="--c:#78c8ff"></button><button class="er" data-h="erase"></button><button class="x" data-h="ok"></button></div>
 <div id="calBg" hidden></div>
@@ -370,7 +401,13 @@ const saveS=()=>{try{localStorage.setItem('fy.s',JSON.stringify(S))}catch(e){}};
 
 /* ---- 언어 ---- */
 const D={ko:{
- settingsS:'설정',printH:'종이책으로 받기',printP:'인쇄 업체 Lulu에서 하드커버 책으로 주문할 수 있게, 인쇄용 속지 PDF와 앞표지 이미지를 만들어요.',
+ settingsS:'설정',aiH:'AI 교정·다듬기 (시험)',aiP:'아이폰에 있는 애플 인텔리전스를 단축어로 불러서, 오늘 일기의 오타를 고치거나 문장을 다듬어요. 일기는 이 앱 밖의 서버로 보내지 않고 아이폰의 AI만 써요.',aiL:'사용',
+ aiS1:'아이폰 “단축어” 앱에서 새 단축어를 만들고 이름을 “5 AI”로 정해요.',aiS2:'“모델 사용(Use Model)” 동작을 넣고 “기기 내(On-Device)”를 고른 뒤, 요청 칸에 “단축어 입력”을 넣어요.',aiS3:'“클립보드에 복사” 동작을 넣어 “응답”을 복사하게 해요.',aiS4:'오늘 칸 아래 ✨ 교정 또는 ✨ 다듬기를 누르면 단축어가 실행되고, 5로 돌아와 “결과 가져오기”를 누르면 돼요.',
+ aiNote:'아이폰 15 Pro 이상 등 애플 인텔리전스가 켜진 기기에서만 돼요. 다듬은 글이 마음에 안 들면 ↩ 되돌리기로 원래 글로 돌아갈 수 있어요.',
+ aiFix:'교정',aiPolish:'다듬기',aiUndo:'원래 글',aiSheetH:'AI 결과',aiWaitP:'단축어가 끝났으면 아래 버튼을 눌러 결과를 가져오세요. 아이폰이 “붙여넣기”를 물으면 허용해 주세요.',aiPaste:'결과 가져오기',aiManual:'버튼이 안 되면 아래 칸을 길게 눌러 붙여넣기 하세요.',aiUseBox:'이 글로 비교하기',
+ aiNew:'AI가 고친 글',aiOld:'원래 글',aiApply:'바꾸기',aiKeep:'그대로 두기',aiHlWarn:'바꾸면 오늘 칠한 형광펜은 지워져요.',aiEmpty:'먼저 오늘 일기를 써 주세요.',aiNoClip:'클립보드에 결과가 없어요. 단축어가 끝났는지 확인해 주세요.',aiDone:'AI가 고친 글로 바꿨어요',aiUndone:'원래 글로 되돌렸어요',aiNoApp:'단축어 앱이 열리지 않았어요. 아이폰에서 써 주세요.',
+ aiPromptFix:'아래 일기의 맞춤법, 띄어쓰기, 문장부호만 고쳐 주세요. 낱말, 말투, 문장 순서는 바꾸지 마세요. 설명 없이 고친 일기만 돌려주세요.',aiPromptPolish:'아래 일기를 글쓴이의 말투와 내용은 살려서 자연스럽게 다듬어 주세요. 새 내용은 더하지 마세요. 설명 없이 다듬은 일기만 돌려주세요.',
+ printH:'종이책으로 받기',printP:'인쇄 업체 Lulu에서 하드커버 책으로 주문할 수 있게, 인쇄용 속지 PDF와 앞표지 이미지를 만들어요.',
  printS1:'아래 “인쇄용 파일 만들기”를 눌러 속지 PDF와 앞표지 이미지를 차례로 저장해요.',printS2:'Lulu에 들어가 인쇄 책(Print Book)을 고르고, 책 크기와 하드커버(Casewrap)를 골라요.',printS3:'속지 PDF를 올리고, 표지 만들기에서 앞표지 이미지를 올려요.',printS4:'미리보기를 확인하고 주문해요. 결제와 배송은 Lulu에서 해요.',
  mkPrint:'인쇄용 파일 만들기',luluBtn:'Lulu에서 책 만들기 ↗',printNote:'Lulu 계정이 필요해요. 일기는 직접 올리실 때만 Lulu로 보내지고, 이 앱은 아무것도 보내지 않아요. 인쇄용 속지는 흰 바탕에 여백을 넓게 잡았고, 24쪽보다 적으면 빈 쪽을 채워요.',
  printReady:p=>`인쇄용 속지 ${p}쪽과 앞표지가 준비됐어요.`,printF1:p=>`1/2 인쇄용 속지 PDF (${p}쪽)`,printF2:'2/2 앞표지 이미지',
@@ -407,7 +444,13 @@ const D={ko:{
  pencilToast:'Apple Pencil로 그려요. 손가락은 스크롤용이에요.',photoFail:'사진을 불러오지 못했어요',saveBtn:'저장하기',saved:'저장했어요',saveFail:'저장하지 못했어요',
  privacy:'일기는 서버로 보내지 않고 이 기기 안에만 저장돼요.',coffeeAsk:'이 앱이 마음에 드셨나요?',coffee:'커피 한 잔 사 주기'
 },en:{
- settingsS:'Settings',printH:'Get a printed book',printP:'Make a print-ready interior PDF and front cover image so you can order a hardcover from the print service Lulu.',
+ settingsS:'Settings',aiH:'AI proofread & polish (beta)',aiP:'Uses Apple Intelligence on your iPhone through Shortcuts to fix typos or smooth out today’s entry. Your diary isn’t sent to any server by this app; only your iPhone’s AI is used.',aiL:'Use',
+ aiS1:'In the Shortcuts app, make a new shortcut named “5 AI”.',aiS2:'Add the “Use Model” action, choose “On-Device”, and put “Shortcut Input” in the request.',aiS3:'Add “Copy to Clipboard” so it copies the “Response”.',aiS4:'Tap ✨ Proofread or ✨ Polish under today’s entry. When the shortcut finishes, come back to 5 and tap “Get result”.',
+ aiNote:'Works only on devices with Apple Intelligence turned on, such as iPhone 15 Pro or later. If you don’t like the result, ↩ Original brings back your own words.',
+ aiFix:'Proofread',aiPolish:'Polish',aiUndo:'Original',aiSheetH:'AI result',aiWaitP:'When the shortcut has finished, tap below to get the result. If your iPhone asks to paste, allow it.',aiPaste:'Get result',aiManual:'If the button doesn’t work, press and hold the box below and paste.',aiUseBox:'Compare with this text',
+ aiNew:'AI version',aiOld:'Your original',aiApply:'Replace',aiKeep:'Keep mine',aiHlWarn:'Replacing removes today’s highlights.',aiEmpty:'Write today’s entry first.',aiNoClip:'No result on the clipboard yet. Check that the shortcut finished.',aiDone:'Replaced with the AI version',aiUndone:'Restored your original',aiNoApp:'Shortcuts didn’t open. Please use this on an iPhone.',
+ aiPromptFix:'Fix only the spelling, spacing and punctuation of the diary below. Do not change words, tone or sentence order. Return only the corrected diary, with no explanation.',aiPromptPolish:'Smooth out the diary below while keeping the writer’s tone and content. Do not add anything new. Return only the polished diary, with no explanation.',
+ printH:'Get a printed book',printP:'Make a print-ready interior PDF and front cover image so you can order a hardcover from the print service Lulu.',
  printS1:'Tap “Make print files” and save the interior PDF and the front cover image, one after the other.',printS2:'On Lulu, choose Print Book, your book size, and Hardcover (Casewrap).',printS3:'Upload the interior PDF, then upload the front cover image in the cover step.',printS4:'Check the preview and order. Payment and shipping happen on Lulu.',
  mkPrint:'Make print files',luluBtn:'Make a book on Lulu ↗',printNote:'You need a Lulu account. Your diary only reaches Lulu if you upload it yourself; this app sends nothing. The print interior uses white pages and wider margins, and adds blank pages if there are fewer than 24.',
  printReady:p=>`Print interior (${p} pages) and front cover are ready.`,printF1:p=>`1/2 Print interior PDF (${p} pages)`,printF2:'2/2 Front cover image',
@@ -592,10 +635,10 @@ function focusToday(){if(cur.getTime()!==today.getTime())return;const ta=documen
 function showCover(){paintCover();$('#cover').hidden=false;document.body.style.overflow='hidden'}
 $('#openBtn').addEventListener('click',async()=>{
  if(S.pin&&!await askPin(t('pinEnter'),verify,true))return;
- $('#cover').hidden=true;document.body.style.overflow='';autoWeather();if(+S.quick)focusToday();
+ $('#cover').hidden=true;document.body.style.overflow='';autoWeather();if(aiPend()){openAI();return}if(+S.quick)focusToday();
 });
 $('#lock').addEventListener('click',showCover);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.pin)showCover()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(S.pin&&!aiPend())showCover()}else if(aiPend()&&$('#cover').hidden)openAI()});
 $('#pinSet').addEventListener('click',async()=>{
  if(S.pin&&!await askPin(t('pinNow'),verify))return;
  const a=await askPin(t('pinNew'));if(!a)return;
@@ -654,7 +697,8 @@ function cardHTML(y,m,d){
  }else{
   b=`<div class="wxp" hidden><p>${t('wxNote')}</p>${Object.keys(WX).map(k=>`<button data-w="${k}">${WX[k]}${t(k)}</button>`).join('')}</div>`+
    pola(e,y,true)+floatsHTML(e,y)+
-   `<div class="tx" role="textbox" aria-multiline="true" contenteditable="true" data-ph="${t('placeholder')}" aria-label="${t('diaryOf',y)}"></div>`;
+   `<div class="tx" role="textbox" aria-multiline="true" contenteditable="true" data-ph="${t('placeholder')}" aria-label="${t('diaryOf',y)}"></div>`+
+   (+S.aiOn?`<div class="aibar"><button data-ai="fix">✨ ${t('aiFix')}</button><button data-ai="polish">✨ ${t('aiPolish')}</button>${e&&e.orig?`<button data-ai="undo">↩ ${t('aiUndo')}</button>`:''}</div>`:'');
  }
  return`<section class="card ${st}${st==='edit'?' this':''}" data-y="${y}"><div class="in"${e&&e.photo?` style="--mh:${mhOf(e)}"`:''}>${hd}${b}</div></section>`;
 }
@@ -730,6 +774,7 @@ function wire(){
    szB.addEventListener('pointermove',ev=>{if(!rz)return;const d=Math.hypot(ev.clientX-rz.cx,ev.clientY-rz.cy),an=Math.atan2(ev.clientY-rz.cy,ev.clientX-rz.cx),s0=rz.p0.s,s1=Math.min(.62,Math.max(.2,s0*d/rz.d0));
     q.s=s1;q.x=rz.p0.x+(s0-s1)/2;q.y=rz.p0.y+(s0-s1)*PR_/2;q.r=norm(rz.p0.r+(an-rz.a0)*180/Math.PI);show()});
    const rzEnd=()=>{if(!rz)return;rz=null;commit()};szB.addEventListener('pointerup',rzEnd);szB.addEventListener('pointercancel',rzEnd)}
+  card.querySelectorAll('.aibar button').forEach(b=>b.addEventListener('click',()=>runAI(y,b.dataset.ai)));
   const wb=card.querySelector('button.wx'),wp=card.querySelector('.wxp');
   if(wb){wb.addEventListener('click',()=>wp.hidden=!wp.hidden);
    wp.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const e=ent(y);e.weather=b.dataset.w;delete e.temp;save(y);wb.innerHTML=WX[e.weather]+esc(wxText(e));wp.hidden=true}))}
@@ -803,6 +848,33 @@ $('#cards').addEventListener('pointerup',hdEnd,true);
 $('#cards').addEventListener('touchstart',ev=>{if(HM&&ev.target.closest&&ev.target.closest('.tx'))ev.preventDefault()},{passive:false,capture:true});
 document.addEventListener('selectstart',ev=>{if(HM)ev.preventDefault()});$('#cards').addEventListener('pointercancel',hdEnd,true);
 document.addEventListener('pointerdown',ev=>{if(ev.target.closest('.pola.edit,.ptools'))return;document.querySelectorAll('.pola.edit').forEach(x=>x._leave&&x._leave())});
+/* ---- AI (아이폰 단축어) ---- */
+const aiPend=()=>{try{const p=JSON.parse(localStorage.getItem('fy.ai')||'null');return p&&Date.now()-p.t<15*60000?p:null}catch(e){return null}};
+const aiClear=()=>{try{localStorage.removeItem('fy.ai')}catch(e){}};
+function runAI(y,mode){const e=ent(y);
+ if(mode==='undo'){if(e.orig){e.text=e.orig;delete e.orig;e.hl=[];save(y);render();toast(t('aiUndone'))}return}
+ const tx=(e.text||'').trim();if(!tx)return toast(t('aiEmpty'));
+ try{localStorage.setItem('fy.ai',JSON.stringify({y,md:MD,mode,orig:e.text,t:Date.now()}))}catch(err){}
+ const prompt=t(mode==='fix'?'aiPromptFix':'aiPromptPolish')+'\n\n---\n'+tx;
+ const url='shortcuts://run-shortcut?name='+encodeURIComponent(S.aiName||'5 AI')+'&input=text&text='+encodeURIComponent(prompt);
+ const t0=Date.now();location.href=url;setTimeout(()=>{if(!document.hidden&&Date.now()-t0<2500){aiClear();toast(t('aiNoApp'))}},1800)}
+function openAI(){const p=aiPend();if(!p)return;$('#aiWait').hidden=false;$('#aiCmp').hidden=true;$('#aiBox').value='';$('#aiSheet').hidden=false;document.body.style.overflow='hidden'}
+function closeAI(){aiClear();$('#aiSheet').hidden=true;document.body.style.overflow=''}
+function wdiff(a,b){const A=a.split(/(\s+)/),B=b.split(/(\s+)/),n=A.length,m=B.length;if(n*m>400000)return{o:esc(a),w:b.split('').length?esc(b):''};
+ const D=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=A[i]===B[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+ let i=0,j=0,o='',w='';while(i<n&&j<m){if(A[i]===B[j]){o+=esc(A[i]);w+=esc(B[j]);i++;j++}else if(D[i+1][j]>=D[i][j+1]){o+=/\S/.test(A[i])?`<del>${esc(A[i])}</del>`:esc(A[i]);i++}else{w+=/\S/.test(B[j])?`<ins>${esc(B[j])}</ins>`:esc(B[j]);j++}}
+ while(i<n){o+=/\S/.test(A[i])?`<del>${esc(A[i])}</del>`:esc(A[i]);i++}while(j<m){w+=/\S/.test(B[j])?`<ins>${esc(B[j])}</ins>`:esc(B[j]);j++}return{o,w}}
+let aiNewText='';
+async function showCmp(txt){const p=aiPend();if(!p)return closeAI();txt=String(txt||'').replace(/^\s*---\s*\n/,'').trim();if(!txt)return toast(t('aiNoClip'));
+ if(txt===String(p.orig).trim()&&p.mode==='fix'){}
+ aiNewText=txt;const d=wdiff(String(p.orig).trim(),txt);$('#aiNewT').innerHTML=d.w;$('#aiOldT').innerHTML=d.o;
+ const e=ents[p.y];$('#aiHlWarn').hidden=!(e&&e.hl&&e.hl.length&&p.md===MD);$('#aiWait').hidden=true;$('#aiCmp').hidden=false}
+$('#aiPaste').addEventListener('click',async()=>{try{const v=await navigator.clipboard.readText();showCmp(v)}catch(e){toast(t('aiManual'))}});
+$('#aiUseBox').addEventListener('click',()=>showCmp($('#aiBox').value));
+$('#aiCancel').addEventListener('click',closeAI);$('#aiKeep').addEventListener('click',closeAI);
+$('#aiApply').addEventListener('click',async()=>{const p=aiPend();if(!p)return closeAI();const k=p.y+'-'+p.md,e=(await get(k))||{text:''};
+ e.orig=e.orig||p.orig;e.text=aiNewText;e.hl=[];await put(k,e);closeAI();toast(t('aiDone'));render()});
+
 /* ---- 날짜 이동 ---- */
 const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);render()};
 $('#prev').addEventListener('click',()=>go(-1));
@@ -853,7 +925,7 @@ $('#fbSave').addEventListener('click',async()=>{
 });
 const stamp=()=>todayKey();
 $('#bkup').addEventListener('click',async()=>{
- const out={app:'five-year-diary',v:1,settings:{paper:S.paper,start:S.start,years:S.years,quick:S.quick,bookSize:S.bookSize,title:S.title,name:S.name,cover:S.cover,coverStyle:S.coverStyle,lang:S.lang,remOn:S.remOn,remT:S.remT},entries:{}};
+ const out={app:'five-year-diary',v:1,settings:{paper:S.paper,start:S.start,years:S.years,quick:S.quick,aiOn:S.aiOn,bookSize:S.bookSize,title:S.title,name:S.name,cover:S.cover,coverStyle:S.coverStyle,lang:S.lang,remOn:S.remOn,remT:S.remT},entries:{}};
  for(const k of await keys())out.entries[k]=await get(k);
  offerFile(`5 backup ${stamp()}.json`,new Blob([JSON.stringify(out)],{type:'application/json'}),t('backupReady'));
 });
@@ -866,7 +938,7 @@ $('#restore').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());if(o.app!=='five-year-diary'||!o.entries)throw 0;
   for(const[k,v]of Object.entries(o.entries))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object')await put(k,v);
-  if(o.settings){for(const k of['paper','start','years','quick','bookSize','title','name','cover','coverStyle','lang','remOn','remT'])if(o.settings[k]!=null)S[k]=o.settings[k];saveS();applyAll()}
+  if(o.settings){for(const k of['paper','start','years','quick','aiOn','bookSize','title','name','cover','coverStyle','lang','remOn','remT'])if(o.settings[k]!=null)S[k]=o.settings[k];saveS();applyAll()}
   render();toast(t('restoreDone'))}
  catch(err){toast(t('restoreFail'))}
  e.target.value='';
@@ -1027,12 +1099,13 @@ const st=$('#start');
 function applyAll(){
  S.years=Math.min(5,Math.max(1,+S.years||5));
  resolveLang();applyI18n();
- st.value=S.start;$('#quick').value=String(+S.quick);$('#bookSize').value=BOOK[S.bookSize]?S.bookSize:'a5';$('#span').value=String(S.years);$('#paper').value=S.paper;document.body.dataset.paper=S.paper;
+ st.value=S.start;$('#aiOn').value=String(+S.aiOn||0);$('#quick').value=String(+S.quick);$('#bookSize').value=BOOK[S.bookSize]?S.bookSize:'a5';$('#span').value=String(S.years);$('#paper').value=S.paper;document.body.dataset.paper=S.paper;
  $('#cvTitle').value=S.title;$('#cvName').value=S.name;$('#lang').value=S.lang;
  $('#remOn').value=String(+S.remOn);$('#remT').value=S.remT||'21:00';
  paintCover();
 }
 st.addEventListener('change',()=>{const y=parseInt(st.value,10);if(!(y>=1900&&y<=2100)){st.value=S.start;toast(t('badYear'));return}S.start=y;saveS();paintCover();render()});
+$('#aiOn').addEventListener('change',e=>{S.aiOn=+e.target.value;saveS();render()});
 $('#quick').addEventListener('change',e=>{S.quick=+e.target.value;saveS()});
 $('#bookSize').addEventListener('change',e=>{S.bookSize=e.target.value;saveS()});
 $('#span').addEventListener('change',e=>{S.years=+e.target.value;saveS();applyAll();render()});
@@ -1043,7 +1116,7 @@ let tt;function toast(m){const x=$('#toast');x.textContent=m;x.classList.add('sh
 
 applyAll();showCover();
 if(document.fonts)document.fonts.ready.then(()=>Promise.all([document.fonts.load("40px 'Gowun Batang'"),document.fonts.load("700 40px 'Gowun Batang'")])).then(paintCover).catch(()=>{});
-ready.then(render).then(checkRem);
+ready.then(render).then(checkRem).then(()=>{if(aiPend()&&$('#cover').hidden)openAI()});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
