@@ -25,6 +25,7 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{overscroll-behavior:none;overflow-x:hidden}
 #cards{touch-action:pan-y}
+main{position:relative}.nbp{position:absolute;left:14px;right:14px;top:0;visibility:hidden;pointer-events:none;will-change:transform}.nbp>.card:first-child{margin-top:0}
 body{overscroll-behavior-y:none;margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 'Gowun Dodum',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button,select,input{font:inherit;color:inherit}
 button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -690,6 +691,15 @@ function cardHTML(y,m,d){
  if(e&&e.ed&&(st==='past'||st==='edit'))b+=`<p class="edl">${PEN.replace('<svg','<svg style="width:1.1em;height:1.1em;vertical-align:-.15em;margin-right:.25em"')}${t('edited',+e.ed.slice(5,7),+e.ed.slice(8))}</p>`;
  return`<section class="card ${lk?'past mine':st}${st==='edit'&&!lk?' this':''}" data-y="${y}"><div class="in"${e&&e.photo?` style="--mh:${mhOf(e)}"`:''}>${hd}${b}</div></section>`;
 }
+const ordY=ys=>ys.includes(tY)?[tY,...ys.filter(y=>y<tY).reverse(),...ys.filter(y=>y>tY)]:ys;
+async function dayHTML(dt){const m=dt.getMonth(),d=dt.getDate(),md=pad(m+1)+'-'+pad(d),ys=yrs(),es=await Promise.all(ys.map(y=>get(y+'-'+md)));
+ const sMD=MD,sE=ents,sU=UNL;MD=md;ents={};ys.forEach((y,i)=>ents[y]=es[i]||null);UNL=null;let h='';const tx={};
+ try{h=ordY(ys).map(y=>cardHTML(y,m,d)).join('');ys.forEach(y=>tx[y]=(ents[y]&&ents[y].text)||'')}finally{MD=sMD;ents=sE;UNL=sU}
+ const box=document.createElement('div');box.innerHTML=h;box.querySelectorAll('.card').forEach(c=>{const el=c.querySelector('.tx[contenteditable]');if(el){el.removeAttribute('contenteditable');el.textContent=tx[+c.dataset.y]}});
+ return box.innerHTML}
+let NB={L:null,R:null},nbT=0;
+function prepNb(){clearTimeout(nbT);nbT=setTimeout(async()=>{const c0=cur.getTime(),a=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()-1),b=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+1);
+ const[hl,hr]=await Promise.all([dayHTML(a),dayHTML(b)]);if(cur.getTime()!==c0||!NB.L)return;NB.L.innerHTML=hl;NB.R.innerHTML=hr},120)}
 async function render(){
  micStop();
  const my=++rt,m=cur.getMonth(),d=cur.getDate();
@@ -702,9 +712,9 @@ async function render(){
  if(my!==rt)return;
  ents={};ys.forEach((y,i)=>ents[y]=es[i]||null);
  obs.forEach(o=>o.disconnect());obs=[];
- const ord=ys.includes(tY)?[tY,...ys.filter(y=>y<tY).reverse(),...ys.filter(y=>y>tY)]:ys;
+ const ord=ordY(ys);
  $('#cards').innerHTML=ord.map(y=>cardHTML(y,m,d)).join('');
- wire();paintHL();if(HM)setEditable(false);
+ wire();paintHL();if(HM)setEditable(false);prepNb();
 }
 function save(y){const e=ents[y];if(e)put(key(y),e)}
 const timers={};
@@ -902,8 +912,11 @@ $('#prev').addEventListener('click',()=>go(-1));
  if(window.ResizeObserver)new ResizeObserver(setH).observe(top);else addEventListener('resize',setH);
  if(window.visualViewport){const vv=visualViewport,pin=()=>{const kb=innerHeight-vv.height>120,o=kb?Math.max(0,Math.round(vv.offsetTop)):0;top.style.transform=o>1?`translateY(${o}px)`:''};
   vv.addEventListener('scroll',pin);vv.addEventListener('resize',pin)}}
-{let sw=null,busy=false;const C=$('#cards'),W=()=>C.offsetWidth||innerWidth;
- const setX=(x,anim)=>{C.style.transition=anim?'transform .24s cubic-bezier(.2,.7,.3,1),opacity .24s':'none';C.style.transform=x?`translateX(${x}px)`:'';C.style.opacity=x?String(1-Math.min(.45,Math.abs(x)/W()*.55)):''};
+{let sw=null,busy=false;const C=$('#cards'),G=18,W=()=>C.offsetWidth||innerWidth;
+ for(const k of['L','R']){const p=document.createElement('div');p.className='nbp';p.setAttribute('aria-hidden','true');C.parentNode.insertBefore(p,C.nextSibling);NB[k]=p}
+ const tr=(el,x,y,anim)=>{el.style.transition=anim?'transform .26s cubic-bezier(.2,.7,.3,1)':'none';el.style.transform=x||y?`translate(${x}px,${y}px)`:''};
+ const setX=(x,anim)=>{const w=W()+G,oy=Math.max(0,scrollY);NB.L.style.top=NB.R.style.top=C.offsetTop+'px';
+  NB.L.style.visibility=NB.R.style.visibility=x?'visible':'hidden';tr(C,x,0,anim);tr(NB.L,x-w,oy,anim);tr(NB.R,x+w,oy,anim)};
  const reset=()=>{if(sw&&sw.lock==='h')setX(0,true);sw=null};
  C.addEventListener('touchstart',ev=>{sw=null;if(busy||ev.touches.length!==1||HM||document.querySelector('.pola.edit'))return;const sl=getSelection();if(sl&&!sl.isCollapsed)return;
   const tc=ev.touches[0];sw={x:tc.clientX,y:tc.clientY,t:Date.now(),lock:null,dx:0}},{passive:true});
@@ -913,9 +926,8 @@ $('#prev').addEventListener('click',()=>go(-1));
  C.addEventListener('touchcancel',reset,{passive:true});
  C.addEventListener('touchend',async()=>{if(!sw||sw.lock!=='h'){sw=null;return}const dx=sw.dx,v=dx/Math.max(1,Date.now()-sw.t);sw=null;
   if(Math.abs(dx)<W()*.22&&Math.abs(v)<.45)return setX(0,true);
-  const dir=dx<0?1:-1;busy=true;setX(-dir*W(),true);await new Promise(r=>setTimeout(r,200));
-  cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+dir);await render();
-  setX(dir*W()*.5,false);void C.offsetWidth;requestAnimationFrame(()=>{setX(0,true);setTimeout(()=>{C.style.transition='';busy=false},260)})},{passive:true});}
+  const dir=dx<0?1:-1;busy=true;setX(-dir*(W()+G),true);await new Promise(r=>setTimeout(r,270));
+  cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+dir);await render();window.scrollTo(0,0);setX(0,false);busy=false},{passive:true});}
 $('#next').addEventListener('click',()=>go(1));
 $('#today').addEventListener('click',()=>{cur=new Date(today);render()});
 /* ---- 달력 ---- */
