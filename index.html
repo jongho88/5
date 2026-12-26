@@ -382,7 +382,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const T=new Date(),tY=T.getFullYear(),today=new Date(tY,T.getMonth(),T.getDate());
 let cur=new Date(today);
 
-let S={paper:'lined',start:tY,title:'',name:'',cover:'#23325c',coverStyle:'linen',pin:null,salt:null,lang:'auto',remOn:1,remT:'21:00',years:5,bookSize:'a5',quick:1};
+let S={paper:'lined',start:tY,title:'',name:'',cover:'#23325c',coverStyle:'linen',pin:null,salt:null,lang:'auto',remOn:1,remT:'21:00',years:5,bookSize:'a5',qk:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('fy.s')||'{}'))}catch(e){}
 S.years=Math.min(5,Math.max(1,+S.years||5));
 const KN=['','한','두','세','네','다섯'],EN=['','one','two','three','four','five'];
@@ -620,7 +620,7 @@ function focusToday(){if(cur.getTime()!==today.getTime())return;const ta=documen
 function showCover(){paintCover();$('#cover').hidden=false;document.body.style.overflow='hidden'}
 $('#openBtn').addEventListener('click',async()=>{
  if(S.pin&&!await askPin(t('pinEnter'),verify,true))return;
- $('#cover').hidden=true;document.body.style.overflow='';autoWeather();if(+S.quick)focusToday();
+ $('#cover').hidden=true;document.body.style.overflow='';autoWeather();if(+S.qk)focusToday();
 });
 $('#lock').addEventListener('click',showCover);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.pin)showCover()});
@@ -975,7 +975,7 @@ $('#fbSave').addEventListener('click',async()=>{
 });
 const stamp=()=>todayKey();
 $('#bkup').addEventListener('click',async()=>{
- const out={app:'five-year-diary',v:1,settings:{paper:S.paper,start:S.start,years:S.years,quick:S.quick,bookSize:S.bookSize,title:S.title,name:S.name,cover:S.cover,coverStyle:S.coverStyle,lang:S.lang,remOn:S.remOn,remT:S.remT},entries:{}};
+ const out={app:'five-year-diary',v:1,settings:{paper:S.paper,start:S.start,years:S.years,qk:S.qk,bookSize:S.bookSize,title:S.title,name:S.name,cover:S.cover,coverStyle:S.coverStyle,lang:S.lang,remOn:S.remOn,remT:S.remT},entries:{}};
  for(const k of await keys())out.entries[k]=await get(k);
  offerFile(`5 backup ${stamp()}.json`,new Blob([JSON.stringify(out)],{type:'application/json'}),t('backupReady'));
 });
@@ -988,7 +988,7 @@ $('#restore').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());if(o.app!=='five-year-diary'||!o.entries)throw 0;
   for(const[k,v]of Object.entries(o.entries))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object')await put(k,v);
-  if(o.settings){for(const k of['paper','start','years','quick','bookSize','title','name','cover','coverStyle','lang','remOn','remT'])if(o.settings[k]!=null)S[k]=o.settings[k];saveS();applyAll()}
+  if(o.settings){for(const k of['paper','start','years','qk','bookSize','title','name','cover','coverStyle','lang','remOn','remT'])if(o.settings[k]!=null)S[k]=o.settings[k];saveS();applyAll()}
   render();toast(t('restoreDone'))}
  catch(err){toast(t('restoreFail'))}
  e.target.value='';
@@ -1149,13 +1149,13 @@ const st=$('#start');
 function applyAll(){
  S.years=Math.min(5,Math.max(1,+S.years||5));
  resolveLang();applyI18n();
- st.value=S.start;$('#quick').value=String(+S.quick);$('#bookSize').value=BOOK[S.bookSize]?S.bookSize:'a5';$('#span').value=String(S.years);$('#paper').value=S.paper;document.body.dataset.paper=S.paper;
+ st.value=S.start;$('#quick').value=String(+S.qk);$('#bookSize').value=BOOK[S.bookSize]?S.bookSize:'a5';$('#span').value=String(S.years);$('#paper').value=S.paper;document.body.dataset.paper=S.paper;
  $('#cvTitle').value=S.title;$('#cvName').value=S.name;$('#lang').value=S.lang;
  $('#remOn').value=String(+S.remOn);$('#remT').value=S.remT||'21:00';
  paintCover();
 }
 st.addEventListener('change',()=>{const y=parseInt(st.value,10);if(!(y>=1900&&y<=2100)){st.value=S.start;toast(t('badYear'));return}S.start=y;saveS();paintCover();render()});
-$('#quick').addEventListener('change',e=>{S.quick=+e.target.value;saveS()});
+$('#quick').addEventListener('change',e=>{S.qk=+e.target.value;saveS()});
 $('#bookSize').addEventListener('change',e=>{S.bookSize=e.target.value;saveS()});
 $('#span').addEventListener('change',e=>{S.years=+e.target.value;saveS();applyAll();render()});
 $('#paper').addEventListener('change',e=>{S.paper=e.target.value;document.body.dataset.paper=S.paper;saveS()});
