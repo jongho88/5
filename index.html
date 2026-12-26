@@ -760,7 +760,7 @@ function textEnd(ta){const r=document.createRange();r.selectNodeContents(ta);con
  if(/\n$/.test(ta.textContent)){const lh=parseFloat(getComputedStyle(ta).lineHeight)||32;b+=lh}return b}
 
 /* ---- 말로 쓰기 (음성 인식) ---- */
-const VCMD={ko:[[/\s*(새\s?문단|새\s?단락)\s*/g,'\n\n'],[/\s*(새\s?줄|줄\s?바꿈|줄\s?바꾸기|다음\s?줄)\s*/g,'\n'],[/\s*마침표/g,'.'],[/\s*쉼표/g,','],[/\s*물음표/g,'?'],[/\s*느낌표/g,'!']],
+const VCMD={ko:[[/\s*([새세쌔]\s?(문단|단락)|문단\s?(바꿈|바꿔|나눠))[.,]?\s*/g,'\n\n'],[/\s*([새세쌔]\s?줄|줄\s?(바꿈|바꿔|바꾸기|바꾸고|넘김|넘겨)|다음\s?줄|엔터)[.,]?\s*/g,'\n'],[/\s*마침표/g,'.'],[/\s*쉼표/g,','],[/\s*물음표/g,'?'],[/\s*느낌표/g,'!']],
  en:[[/\s*new paragraph\s*/gi,'\n\n'],[/\s*(new line|next line)\s*/gi,'\n'],[/\s*(period|full stop)\b/gi,'.'],[/\s*comma\b/gi,','],[/\s*question mark\b/gi,'?'],[/\s*exclamation (mark|point)\b/gi,'!']]};
 function vfix(seg,last){seg=seg.trim();if(!seg)return'';VCMD[L==='ko'?'ko':'en'].forEach(([re,to])=>seg=seg.replace(re,to));seg=seg.replace(/([^\s.?!,…~])(\n)/g,'$1.$2').replace(/^\n+/,m=>m);
  if(L!=='ko'&&seg&&(!last||/[.?!]\s*$/.test(last)||/\n$/.test(last)))seg=seg[0].toUpperCase()+seg.slice(1);
