@@ -23,7 +23,8 @@
 <style>
 :root{color-scheme:light dark;--desk:light-dark(#e6e0d4,#16181c);--ink:light-dark(#22252b,#ece8e1);--mute:light-dark(#6b6559,#a49d90);--chip:light-dark(#ffffffb0,#ffffff14);--blue:#1f45b5;--red:#cf3426;--line:rgba(50,80,150,.2)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 'Gowun Dodum',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+html{overscroll-behavior-y:none}
+body{overscroll-behavior-y:none;margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 'Gowun Dodum',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button,select,input{font:inherit;color:inherit}
 button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 select:focus,input:focus{outline:none}
@@ -896,6 +897,9 @@ document.addEventListener('pointerdown',ev=>{if(ev.target.closest('.pola.edit,.p
 /* ---- 날짜 이동 ---- */
 const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);render()};
 $('#prev').addEventListener('click',()=>go(-1));
+if(window.visualViewport){const top=document.querySelector('header.top'),vv=visualViewport;let raf=0;
+ const pin=()=>{raf=0;const o=Math.max(0,vv.offsetTop);top.style.transform=o>1?`translateY(${o}px)`:''};
+ const q=()=>{if(!raf)raf=requestAnimationFrame(pin)};vv.addEventListener('scroll',q);vv.addEventListener('resize',q);addEventListener('scroll',q,{passive:true})}
 {let sw=null;const C=$('#cards');
  C.addEventListener('touchstart',ev=>{sw=null;if(ev.touches.length!==1||HM||document.querySelector('.pola.edit'))return;const tc=ev.touches[0];sw={x:tc.clientX,y:tc.clientY,t:Date.now()}},{passive:true});
  C.addEventListener('touchmove',ev=>{if(sw&&ev.touches.length!==1)sw=null},{passive:true});
