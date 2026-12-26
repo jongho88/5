@@ -178,6 +178,12 @@ span.wx{cursor:default}
 .tx{display:block;border:0;background:transparent;color:inherit;font:inherit;line-height:2;padding:0;margin:0;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;min-height:6em;-webkit-user-select:text;user-select:text}
 .tx[contenteditable]:empty::before{content:attr(data-ph);color:#a8a191;pointer-events:none}
 .fsp,.ffl{display:block}
+::highlight(hl-ed){color:#b4532a}
+.mine .yr{color:var(--blue)}
+.edl{margin:1.5cqw 0 0;text-align:right;font-size:3cqw;color:#b4532a;position:relative;z-index:1}
+.unl{margin-left:auto;display:flex;align-items:center;gap:1cqw;font:inherit;font-size:3.4cqw;color:#4a4d55;background:#00000008;border:1px solid #0000001f;border-radius:99px;height:8cqw;min-height:30px;padding:0 2.6cqw;cursor:pointer;white-space:nowrap}
+.unl svg{width:4.4cqw;height:4.4cqw;min-width:16px;min-height:16px}
+.unl+.wx,.unl+span.wx{margin-left:1cqw}
 ::highlight(hl-y){background-color:rgba(255,222,40,.6)}
 ::highlight(hl-g){background-color:rgba(150,230,90,.55)}
 ::highlight(hl-p){background-color:rgba(255,140,190,.5)}
@@ -396,6 +402,7 @@ const D={ko:{
  nudge:'오늘 일기를 아직 안 썼어요. 지금 써 볼까요?',remToast:'일기 쓸 시간이에요',samePhotos:'같은 날 사진',
  sub:(a,b,n)=>n===1?`${a} · 1년의 기록`:`${a}–${b} · ${n}년의 기록`,date:(m,d)=>`${m}월 ${d}일`,wd:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'],
  sun:'맑음',partly:'구름 조금',cloud:'흐림',rain:'비',snow:'눈',weather:'날씨',wxNote:'위치를 허용하면 오늘 날씨가 자동으로 들어가요. 직접 고를 수도 있어요.',
+ unlock:'고치기',unlockAsk:'지난 일기를 고칠까요?\n고친 부분은 색이 바뀌고, 날짜 옆에 고친 날이 남아요.',edited:(m,d)=>`${m}/${d} 고침`,micLocked:'지난 일기예요. 먼저 ‘고치기’를 눌러 주세요.',
  micBtn:'말로 쓰기',micS:'말하기',micNoDay:'올해 칸이 있는 날에 말로 쓸 수 있어요.',micOn:'말해 보세요. 다 했으면 마이크를 한 번 더 누르세요.',micKbd:'여기서는 바로 받아쓰기가 안 돼요. 키보드 아래쪽 마이크를 눌러 말해 주세요.',micNone:'소리가 들리지 않았어요. 다시 눌러 보세요.',micErr:'받아쓰기가 잠시 안 돼요. 키보드의 마이크를 써 주세요.',
  photo:'사진',removePhoto:'사진 빼기',hlTool:'형광펜',hlHint:'칠할 글자를 손가락으로 쓸어 보세요. 낱말을 톡 누르면 그 낱말만, 칠한 곳을 톡 누르면 지워져요.',resize:'크기와 각도',lyLeft:'왼쪽',lyRight:'오른쪽',lyBig:'크게',photoHint:'사진을 길게 누르면 옮기고, 돌리고, 크기를 바꿀 수 있어요.',pinPhoto:'사진 고정',pinned:'사진을 고정했어요',unpinned:'고정을 풀었어요',hlOff:'지우기',rotate:'사진 돌리기',placeholder:'오늘은 어땠나요?',empty:'이 날은 비어 있어요.',diaryOf:y=>`${y}년 일기`,photoOf:y=>`${y}년 이 날의 사진`,
  noLeap:y=>`${y}년은 윤년이 아니라 2월 29일이 없어요.`,future:n=>n===1?'내년 이 날, 여기에 쓰게 돼요.':`${n}년 뒤 이 날, 여기에 쓰게 돼요.`,
@@ -434,6 +441,7 @@ const D={ko:{
  nudge:"You haven't written today yet. Write now?",remToast:'Time to write your diary',samePhotos:'Photos from this day',
  sub:(a,b,n)=>n===1?`${a} · a one-year record`:`${a}–${b} · a ${EN[n]}-year record`,date:(m,d)=>new Date(2000,m-1,d).toLocaleDateString('en-US',{month:'long',day:'numeric'}),wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
  sun:'Sunny',partly:'Partly cloudy',cloud:'Cloudy',rain:'Rain',snow:'Snow',weather:'Weather',wxNote:"Allow location and today's weather fills in by itself. You can also pick it.",
+ unlock:'Edit',unlockAsk:'Edit this past entry?\nChanged words will show in a different color, and the edit date will be noted.',edited:(m,d)=>`edited ${m}/${d}`,micLocked:'This is a past entry. Tap “Edit” first.',
  micBtn:'Speak to write',micS:'Speak',micNoDay:'You can dictate on days that have this year’s page.',micOn:'Go ahead and talk. Tap the mic again when you are done.',micKbd:'Voice typing isn’t available here. Tap the mic on your keyboard to dictate.',micNone:'I didn’t hear anything. Tap to try again.',micErr:'Voice typing isn’t working right now. Use the keyboard mic.',
  photo:'Photo',removePhoto:'Remove photo',hlTool:'Highlight',hlHint:'Swipe across words to highlight. Tap a word to highlight just that word; tap a highlight to remove it.',resize:'Size and angle',lyLeft:'Left',lyRight:'Right',lyBig:'Large',photoHint:'Press and hold a photo to move, rotate or resize it.',pinPhoto:'Pin photo',pinned:'Photo pinned',unpinned:'Photo unpinned',hlOff:'Clear',rotate:'Rotate photo',placeholder:'How was today?',empty:'Nothing written this day.',diaryOf:y=>`Diary for ${y}`,photoOf:y=>`Photo from this day in ${y}`,
  noLeap:y=>`${y} isn't a leap year, so there's no February 29.`,future:n=>n===1?"You'll write here on this day next year.":`You'll write here on this day in ${n} years.`,
@@ -486,6 +494,7 @@ const WX={
  rain:sv(up+'<path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/>'),
  snow:sv(up+'<path d="M9 19h.01M13 21h.01M13 18h.01M17 19.5h.01" stroke-width="2.6"/>')
 };
+const PEN=sv('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>');
 const CAM=sv('<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>');
 const useF=/-US$/i.test(navigator.language||'');
 const wxText=e=>t(e.weather)+(e.temp!=null?` ${Math.round(useF?e.temp*9/5+32:e.temp)}°`:'');
@@ -618,7 +627,7 @@ $('#cvTitle').addEventListener('input',e=>{S.title=e.target.value;saveS();paintC
 $('#cvName').addEventListener('input',e=>{S.name=e.target.value;saveS();paintCover()});
 
 /* ---- 일기 ---- */
-let ents={},MD='',obs=[],rt=0;
+let ents={},MD='',obs=[],rt=0,UNL=null;
 const key=y=>y+'-'+MD;
 const leap=y=>(y%4===0&&y%100!==0)||y%400===0;
 const todayKey=()=>{const n=new Date();return`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`};
@@ -650,13 +659,14 @@ function pola(e,y,edit){if(!(e&&e.photo))return'';const p=posOf(e,y);
  return`<div class="pola" style="--x:${p.x};--y:${p.y};--r:${p.r}deg;--w:${pwOf(p)}"><img src="${esc(e.photo)}" alt="${t('photoOf',y)}">${edit?`<button class="sz" aria-label="${t('resize')}">${SZI}</button>`:''}</div>`}
 function cardHTML(y,m,d){
  const st=status(y,m,d),e=ents[y];
+ const lk=st==='edit'&&new Date(y,m,d)<today&&e&&(e.text||'').trim()&&UNL!==y+'-'+MD;
  const wd=st==='none'?'':t('wd')[new Date(y,m,d).getDay()];
- const cam=st==='edit'&&!(e&&e.photo)?`<label class="cam">${CAM}${t('photo')}<input type="file" accept="image/*"></label>`:'';
- const hd=`<div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span>${cam}${wxBtn(e,st)}</div>`;
+ const cam=st==='edit'&&!lk&&!(e&&e.photo)?`<label class="cam">${CAM}${t('photo')}<input type="file" accept="image/*"></label>`:'';
+ const hd=`<div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span>${lk?`<button class="unl" type="button">${PEN}${t('unlock')}</button>`:''}${cam}${wxBtn(e,lk?'past':st)}</div>`;
  let b='';
  if(st==='none')b=`<p class="note">${t('noLeap',y)}</p>`;
  else if(st==='future')b=`<p class="note">${t('future',y-tY)}</p>`;
- else if(st==='past'){
+ else if(st==='past'||lk){
   b=pola(e,y,false)+floatsHTML(e,y)+
     (e&&e.text?`<div class="tx">${esc(e.text)}</div>`:`<div class="tx empty">${t('empty')}</div>`);
  }else{
@@ -664,12 +674,13 @@ function cardHTML(y,m,d){
    pola(e,y,true)+floatsHTML(e,y)+
    `<div class="tx" role="textbox" aria-multiline="true" contenteditable="true" data-ph="${t('placeholder')}" aria-label="${t('diaryOf',y)}"></div>`;
  }
- return`<section class="card ${st}${st==='edit'?' this':''}" data-y="${y}"><div class="in"${e&&e.photo?` style="--mh:${mhOf(e)}"`:''}>${hd}${b}</div></section>`;
+ if(e&&e.ed&&(st==='past'||st==='edit'))b+=`<p class="edl">${PEN.replace('<svg','<svg style="width:1.1em;height:1.1em;vertical-align:-.15em;margin-right:.25em"')}${t('edited',+e.ed.slice(5,7),+e.ed.slice(8))}</p>`;
+ return`<section class="card ${lk?'past mine':st}${st==='edit'&&!lk?' this':''}" data-y="${y}"><div class="in"${e&&e.photo?` style="--mh:${mhOf(e)}"`:''}>${hd}${b}</div></section>`;
 }
 async function render(){
  micStop();
  const my=++rt,m=cur.getMonth(),d=cur.getDate();
- MD=pad(m+1)+'-'+pad(d);
+ MD=pad(m+1)+'-'+pad(d);if(UNL&&UNL!==tY+'-'+MD)UNL=null;
  $('#dl').textContent=t('date',m+1,d);
  $('#ds').textContent=t('sub',S.start,lastY(),S.years);
  $('#today').hidden=cur.getTime()===today.getTime();
@@ -694,7 +705,7 @@ function wire(){
   if(ta){try{ta.contentEditable='plaintext-only'}catch(err){}if(ta.contentEditable!=='plaintext-only')ta.contentEditable='true';
    ta.textContent=(ents[y]&&ents[y].text)||'';
    ta.addEventListener('paste',ev=>{if(ta.contentEditable==='plaintext-only')return;ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text/plain'))});
-   ta.addEventListener('input',()=>{const v=ta.innerText.replace(/\n$/,'');if(!v.trim()&&ta.innerHTML!=='')ta.innerHTML='';const e=ent(y);shiftHL(e,e.text||'',v);e.text=v;saveSoon(y);paintHL();keepCaret(ta);setTimeout(checkRem,600)})}
+   ta.addEventListener('input',()=>{const v=ta.innerText.replace(/\n$/,'');if(!v.trim()&&ta.innerHTML!=='')ta.innerHTML='';const e=ent(y);shiftHL(e,e.text||'',v);e.text=v;if(e.org!=null){if(v===e.org){delete e.org;delete e.ed}else e.ed=todayKey()}saveSoon(y);paintHL();keepCaret(ta);setTimeout(checkRem,600)})}
   const f=card.querySelector('input[type=file]');
   if(f)f.addEventListener('change',async()=>{const file=f.files[0];if(!file)return;try{const e=ent(y);e.photo=await shrink(file);delete e.pos;await put(key(y),ents[y]);await render();toast(t('photoHint'))}catch(e){toast(t('photoFail'))}});
   const po=card.querySelector('.this .pola');
@@ -739,6 +750,9 @@ function wire(){
    szB.addEventListener('pointermove',ev=>{if(!rz)return;const d=Math.hypot(ev.clientX-rz.cx,ev.clientY-rz.cy),an=Math.atan2(ev.clientY-rz.cy,ev.clientX-rz.cx),s0=rz.p0.s,s1=Math.min(.62,Math.max(.2,s0*d/rz.d0));
     q.s=s1;q.x=rz.p0.x+(s0-s1)/2;q.y=rz.p0.y+(s0-s1)*PR_/2;q.r=norm(rz.p0.r+(an-rz.a0)*180/Math.PI);show()});
    const rzEnd=()=>{if(!rz)return;rz=null;commit()};szB.addEventListener('pointerup',rzEnd);szB.addEventListener('pointercancel',rzEnd)}
+  const ub=card.querySelector('.unl');
+  if(ub)ub.addEventListener('click',async()=>{if(!confirm(t('unlockAsk')))return;const e=ent(y);if(e.org==null)e.org=e.text||'';UNL=key(y);save(y);await render();
+   const ta2=document.querySelector('.card.this .tx');if(ta2){ta2.focus();const r=document.createRange();r.selectNodeContents(ta2);r.collapse(false);const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}});
   const wb=card.querySelector('button.wx'),wp=card.querySelector('.wxp');
   if(wb){wb.addEventListener('click',()=>wp.hidden=!wp.hidden);
    wp.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const e=ent(y);e.weather=b.dataset.w;delete e.temp;save(y);wb.innerHTML=WX[e.weather]+esc(wxText(e));wp.hidden=true}))}
@@ -788,7 +802,7 @@ function micToggle(btn,ta,y){
  MR=r;micUI(true);toast(t('micOn'))}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)micStop()});
 $('#micBtn').addEventListener('click',()=>{const btn=$('#micBtn');if(MR)return micToggle(btn);
- const card=document.querySelector('.card.this'),ta=card&&card.querySelector('.tx');if(!ta)return toast(t('micNoDay'));micToggle(btn,ta,+card.dataset.y)});
+ const card=document.querySelector('.card.this'),ta=card&&card.querySelector('.tx');if(!ta)return toast(document.querySelector('.card.mine')?t('micLocked'):t('micNoDay'));micToggle(btn,ta,+card.dataset.y)});
 
 /* ---- 날씨 자동 입력 (Open-Meteo) ---- */
 const wmo=c=>c<=1?'sun':c===2?'partly':c===3||c===45||c===48?'cloud':(c>=71&&c<=77)||c===85||c===86?'snow':'rain';
@@ -816,7 +830,15 @@ function nodeAt(el,n){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT|
  return[el,el.childNodes.length]}
 function offOf(el,node,off){const r=document.createRange();r.selectNodeContents(el);try{r.setEnd(node,off)}catch(e){return 0}
  const f=r.cloneContents(),d=document.createElement('div');d.appendChild(f);d.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return d.textContent.length}
-function paintHL(prev){if(!(window.CSS&&CSS.highlights&&window.Highlight))return;const H={};HLC.forEach(k=>H[k]=new Highlight());const PV=new Highlight();
+function insRanges(o,n){const A=o.split(/(\s+)/),B=n.split(/(\s+)/);if(A.length*B.length>400000)return[];
+ const m=A.length,k=B.length,T=Array.from({length:m+1},()=>new Uint16Array(k+1));
+ for(let i=m-1;i>=0;i--)for(let j=k-1;j>=0;j--)T[i][j]=A[i]===B[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+ const out=[];let i=0,j=0,pos=0;while(j<k){if(i<m&&A[i]===B[j]){pos+=B[j].length;i++;j++}else if(i<m&&T[i+1][j]>=T[i][j+1])i++;else{const s=pos;pos+=B[j].length;if(B[j].trim()){const l=out[out.length-1];if(l&&n.slice(l.e,s).trim()==='')l.e=pos;else out.push({s,e:pos})}j++}}
+ return out}
+function paintHL(prev){if(!(window.CSS&&CSS.highlights&&window.Highlight))return;
+ const ED=new Highlight();document.querySelectorAll('.card').forEach(card=>{const e=ents[+card.dataset.y],el=card.querySelector('.tx');if(!e||e.org==null||!el||el.classList.contains('empty')||e.text===e.org)return;
+  for(const h of insRanges(e.org,e.text||'')){try{const a=nodeAt(el,h.s),b=nodeAt(el,h.e),r=new Range();r.setStart(a[0],a[1]);r.setEnd(b[0],b[1]);ED.add(r)}catch(err){}}});
+ CSS.highlights.set('hl-ed',ED);const H={};HLC.forEach(k=>H[k]=new Highlight());const PV=new Highlight();
  if(prev){try{const a=nodeAt(prev.el,prev.s),b=nodeAt(prev.el,prev.e),r=new Range();r.setStart(a[0],a[1]);r.setEnd(b[0],b[1]);PV.add(r)}catch(err){}}
  const er=prev&&prev.c==='erase';CSS.highlights.set('hl-del',er?PV:new Highlight());CSS.highlights.set('hl-prev',new Highlight());
  document.querySelectorAll('.card').forEach(card=>{const y=+card.dataset.y,e=ents[y],el=card.querySelector('.tx');if(!e||!e.hl||!el||el.classList.contains('empty'))return;
