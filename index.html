@@ -111,10 +111,10 @@ select:focus,input:focus{outline:none}
 .cfoot .lg{font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
 .cfoot .lg i{width:6px;height:6px;border-radius:50%;background:#c58b1a}
 .cfoot .tb{background:var(--ink);color:var(--desk)}
-#today{margin-top:2px;min-height:30px;padding:0 12px;border:0;border-radius:15px;background:var(--ink);color:var(--desk);font-size:13px;cursor:pointer}
+#today{width:auto;min-width:48px;padding:0 6px;color:var(--blue)}#today small{color:var(--blue);font-weight:600}
 .tbar{display:flex;gap:2px;padding:2px 8px 6px;max-width:620px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
 .tbar::-webkit-scrollbar{display:none}
-.tbar>:first-child{margin-left:auto}.tbar>:last-child{margin-right:auto}
+.tbar::before,.tbar::after{content:"";margin:auto}
 .tbi{flex:none;width:48px;height:50px;display:grid;place-items:center;align-content:center;gap:1px;border:0;border-radius:12px;background:none;cursor:pointer;color:var(--ink)}
 .tbi svg{width:22px;height:22px}
 .tbi small{font-size:11.5px;line-height:1.1;color:var(--mute);white-space:nowrap}
@@ -128,10 +128,11 @@ select:focus,input:focus{outline:none}
 <header class="top">
   <div class="nav">
     <button id="prev" data-ta="prevDay">‹</button>
-    <div class="date"><button class="dpick" id="dpick" data-ta="pickDate"><span class="h1" id="dl"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><small id="ds"></small><button id="today" hidden data-t="todayGo"></button></div>
+    <div class="date"><button class="dpick" id="dpick" data-ta="pickDate"><span class="h1" id="dl"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><small id="ds"></small></div>
     <button id="next" data-ta="nextDay">›</button>
   </div>
   <div class="tbar" id="tools">
+    <button class="tbi" id="today" hidden data-ta="todayGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg><small data-t="todayS"></small></button>
     <button class="tbi" id="micBtn" data-ta="micBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><small data-t="micS"></small></button>
     <button class="tbi" id="hlBtn" data-ta="hlTool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l8-8 3 3-8 8H9z"/><path d="M9 18l-3 3h6"/><path d="M15 9l3 3"/></svg><small data-t="hlTool"></small></button>
     <button class="tbi" id="setBtn" data-ta="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><small data-t="settingsS"></small></button>
@@ -142,6 +143,8 @@ select:focus,input:focus{outline:none}
 
 <style>
 main{max-width:620px;margin:0 auto;padding:6px 14px 40px}
+#cards.sl{animation:swl .25s ease-out}#cards.sr{animation:swr .25s ease-out}
+@keyframes swl{from{opacity:.3;transform:translateX(40px)}}@keyframes swr{from{opacity:.3;transform:translateX(-40px)}}
 .hint{font-size:13px;color:var(--mute);text-align:center;margin:8px 0 0}
 #nudge{display:block;width:100%;margin-top:10px;background:var(--red);color:#fff}
 </style>
@@ -400,7 +403,7 @@ const D={ko:{
  kakao:'카카오톡 보내기',qrBtn:'QR 코드 보기',copyLink:'링크 복사',copied:'링크를 복사했어요',supThanks:'5를 사용해 주셔서 진심으로 감사합니다.',
  kakaoDesc:'같은 날짜의 지난 해를 보며 쓰는 일기장',kakaoBtnT:'일기장 열기',shareText:'같은 날짜의 지난 해를 보며 쓰는 일기장 앱 “5”',qrFail:'QR 코드를 만들지 못했어요',
   open:'펼치기',locked:'비밀번호로 잠겨 있어요',pinEnter:'비밀번호를 입력하세요',pinNow:'지금 비밀번호',pinNew:'새 비밀번호 4자리',pinAgain:'한 번 더 입력하세요',pinMismatch:'두 번 입력한 숫자가 달라요',pinMade:'비밀번호를 만들었어요',pinOffDone:'비밀번호를 껐어요',cancel:'취소',del:'지우기',
- prevDay:'전날',nextDay:'다음 날',pickDate:'날짜 고르기',prevMonth:'이전 달',nextMonth:'다음 달',calLegend:'점 하나 = 일기를 쓴 한 해',write:'글쓰기',pen:'만년필',pencil:'연필',marker:'마커',eraser:'지우개',undo:'되돌리기',color:'색',today:'오늘',todayGo:'오늘로 돌아가기 ›',lock:'잠그기',close:'닫기',
+ prevDay:'전날',nextDay:'다음 날',pickDate:'날짜 고르기',prevMonth:'이전 달',nextMonth:'다음 달',calLegend:'점 하나 = 일기를 쓴 한 해',write:'글쓰기',pen:'만년필',pencil:'연필',marker:'마커',eraser:'지우개',undo:'되돌리기',color:'색',today:'오늘',todayGo:'오늘로 이동',todayS:'오늘로',lock:'잠그기',close:'닫기',
  cBlack:'검정',cBlue:'파랑',cRed:'빨강',cGreen:'초록',cYellow:'노랑',cPink:'분홍',
  nudge:'오늘 일기를 아직 안 썼어요. 지금 써 볼까요?',remToast:'일기 쓸 시간이에요',samePhotos:'같은 날 사진',
  sub:(a,b,n)=>n===1?`${a} · 1년의 기록`:`${a}–${b} · ${n}년의 기록`,date:(m,d)=>`${m}월 ${d}일`,wd:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'],
@@ -440,7 +443,7 @@ const D={ko:{
  kakao:'Share on KakaoTalk',qrBtn:'Show QR code',copyLink:'Copy link',copied:'Link copied',supThanks:'Thank you for using 5.',
  kakaoDesc:'A diary where you write next to the same day in past years',kakaoBtnT:'Open the diary',shareText:'“5”, a diary for writing next to the same day in past years',qrFail:"Couldn't make the QR code",
   open:'Open',locked:'Locked with a passcode',pinEnter:'Enter your passcode',pinNow:'Current passcode',pinNew:'New 4-digit passcode',pinAgain:'Enter it again',pinMismatch:"The two entries didn't match",pinMade:'Passcode set',pinOffDone:'Passcode turned off',cancel:'Cancel',del:'Delete',
- prevDay:'Previous day',nextDay:'Next day',pickDate:'Pick a date',prevMonth:'Previous month',nextMonth:'Next month',calLegend:'Each dot = a year with an entry',write:'Write',pen:'Pen',pencil:'Pencil',marker:'Marker',eraser:'Eraser',undo:'Undo',color:'Color',today:'Today',todayGo:'Back to today ›',lock:'Lock',close:'Close',
+ prevDay:'Previous day',nextDay:'Next day',pickDate:'Pick a date',prevMonth:'Previous month',nextMonth:'Next month',calLegend:'Each dot = a year with an entry',write:'Write',pen:'Pen',pencil:'Pencil',marker:'Marker',eraser:'Eraser',undo:'Undo',color:'Color',today:'Today',todayGo:'Go to today',todayS:'Today',lock:'Lock',close:'Close',
  cBlack:'Black',cBlue:'Blue',cRed:'Red',cGreen:'Green',cYellow:'Yellow',cPink:'Pink',
  nudge:"You haven't written today yet. Write now?",remToast:'Time to write your diary',samePhotos:'Photos from this day',
  sub:(a,b,n)=>n===1?`${a} · a one-year record`:`${a}–${b} · a ${EN[n]}-year record`,date:(m,d)=>new Date(2000,m-1,d).toLocaleDateString('en-US',{month:'long',day:'numeric'}),wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
@@ -766,7 +769,7 @@ function wire(){
     q.s=s1;q.x=rz.p0.x+(s0-s1)/2;q.y=rz.p0.y+(s0-s1)*PR_/2;q.r=norm(rz.p0.r+(an-rz.a0)*180/Math.PI);show()});
    const rzEnd=()=>{if(!rz)return;rz=null;commit()};szB.addEventListener('pointerup',rzEnd);szB.addEventListener('pointercancel',rzEnd)}
   const ub=card.querySelector('.unl');
-  if(ub)ub.addEventListener('click',async()=>{if(!confirm(t('unlockAsk')))return;const e=ent(y);if(e.org==null)e.org=e.text||'';UNL=key(y);save(y);await render();
+  if(ub)ub.addEventListener('click',async()=>{const e=ent(y);if(e.org==null)e.org=e.text||'';UNL=key(y);save(y);await render();
    const ta2=document.querySelector('.card.this .tx');if(ta2){ta2.focus();const r=document.createRange();r.selectNodeContents(ta2);r.collapse(false);const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}});
   const wb=card.querySelector('button.wx'),wp=card.querySelector('.wxp');
   if(wb){wb.addEventListener('click',()=>wp.hidden=!wp.hidden);
@@ -893,6 +896,12 @@ document.addEventListener('pointerdown',ev=>{if(ev.target.closest('.pola.edit,.p
 /* ---- 날짜 이동 ---- */
 const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);render()};
 $('#prev').addEventListener('click',()=>go(-1));
+{let sw=null;const C=$('#cards');
+ C.addEventListener('touchstart',ev=>{sw=null;if(ev.touches.length!==1||HM||document.querySelector('.pola.edit'))return;const tc=ev.touches[0];sw={x:tc.clientX,y:tc.clientY,t:Date.now()}},{passive:true});
+ C.addEventListener('touchmove',ev=>{if(sw&&ev.touches.length!==1)sw=null},{passive:true});
+ C.addEventListener('touchend',ev=>{if(!sw)return;const tc=ev.changedTouches[0],dx=tc.clientX-sw.x,dy=tc.clientY-sw.y,dt=Date.now()-sw.t;sw=null;
+  if(dt>700||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.5)return;const sl=getSelection();if(sl&&!sl.isCollapsed)return;
+  const D=document.querySelector('#cards');D.classList.remove('sl','sr');void D.offsetWidth;D.classList.add(dx<0?'sl':'sr');go(dx<0?1:-1)},{passive:true});}
 $('#next').addEventListener('click',()=>go(1));
 $('#today').addEventListener('click',()=>{cur=new Date(today);render()});
 /* ---- 달력 ---- */
