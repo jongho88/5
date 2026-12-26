@@ -181,8 +181,8 @@ span.wx{cursor:default}
 ::highlight(hl-ed){color:#b4532a}
 .mine .yr{color:var(--blue)}
 .edl{margin:1.5cqw 0 0;text-align:right;font-size:3cqw;color:#b4532a;position:relative;z-index:1}
-.unl{margin-left:auto;display:flex;align-items:center;gap:1cqw;font:inherit;font-size:3.4cqw;color:#4a4d55;background:#00000008;border:1px solid #0000001f;border-radius:99px;height:8cqw;min-height:30px;padding:0 2.6cqw;cursor:pointer;white-space:nowrap}
-.unl svg{width:4.4cqw;height:4.4cqw;min-width:16px;min-height:16px}
+.unl{margin-left:auto;display:flex;align-items:center;gap:1cqw;font:inherit;font-size:3.4cqw;color:#4a4d55;background:#00000008;border:1px solid #0000001f;border-radius:99px;height:8cqw;min-height:30px;padding:0;width:9cqw;min-width:34px;justify-content:center;cursor:pointer;white-space:nowrap}
+.unl svg{width:4.6cqw;height:4.6cqw;min-width:17px;min-height:17px}
 .unl+.wx,.unl+span.wx{margin-left:1cqw}
 ::highlight(hl-y){background-color:rgba(255,222,40,.6)}
 ::highlight(hl-g){background-color:rgba(150,230,90,.55)}
@@ -402,7 +402,7 @@ const D={ko:{
  nudge:'오늘 일기를 아직 안 썼어요. 지금 써 볼까요?',remToast:'일기 쓸 시간이에요',samePhotos:'같은 날 사진',
  sub:(a,b,n)=>n===1?`${a} · 1년의 기록`:`${a}–${b} · ${n}년의 기록`,date:(m,d)=>`${m}월 ${d}일`,wd:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'],
  sun:'맑음',partly:'구름 조금',cloud:'흐림',rain:'비',snow:'눈',weather:'날씨',wxNote:'위치를 허용하면 오늘 날씨가 자동으로 들어가요. 직접 고를 수도 있어요.',
- unlock:'고치기',unlockAsk:'지난 일기를 고칠까요?\n고친 부분은 색이 바뀌고, 날짜 옆에 고친 날이 남아요.',edited:(m,d)=>`${m}/${d} 고침`,micLocked:'지난 일기예요. 먼저 ‘고치기’를 눌러 주세요.',
+ unlock:'고치기',unlockAsk:'지난 일기를 고칠까요?\n고친 부분은 색이 바뀌고, 고친 날이 남아요.',edited:(m,d)=>`${m}월 ${d}일 수정`,micLocked:'지난 일기예요. 먼저 ‘고치기’를 눌러 주세요.',
  micBtn:'말로 쓰기',micS:'말하기',micNoDay:'올해 칸이 있는 날에 말로 쓸 수 있어요.',micOn:'말해 보세요. 다 했으면 마이크를 한 번 더 누르세요.',micKbd:'여기서는 바로 받아쓰기가 안 돼요. 키보드 아래쪽 마이크를 눌러 말해 주세요.',micNone:'소리가 들리지 않았어요. 다시 눌러 보세요.',micErr:'받아쓰기가 잠시 안 돼요. 키보드의 마이크를 써 주세요.',
  photo:'사진',removePhoto:'사진 빼기',hlTool:'형광펜',hlHint:'칠할 글자를 손가락으로 쓸어 보세요. 낱말을 톡 누르면 그 낱말만, 칠한 곳을 톡 누르면 지워져요.',resize:'크기와 각도',lyLeft:'왼쪽',lyRight:'오른쪽',lyBig:'크게',photoHint:'사진을 길게 누르면 옮기고, 돌리고, 크기를 바꿀 수 있어요.',pinPhoto:'사진 고정',pinned:'사진을 고정했어요',unpinned:'고정을 풀었어요',hlOff:'지우기',rotate:'사진 돌리기',placeholder:'오늘은 어땠나요?',empty:'이 날은 비어 있어요.',diaryOf:y=>`${y}년 일기`,photoOf:y=>`${y}년 이 날의 사진`,
  noLeap:y=>`${y}년은 윤년이 아니라 2월 29일이 없어요.`,future:n=>n===1?'내년 이 날, 여기에 쓰게 돼요.':`${n}년 뒤 이 날, 여기에 쓰게 돼요.`,
@@ -662,7 +662,7 @@ function cardHTML(y,m,d){
  const lk=st==='edit'&&new Date(y,m,d)<today&&e&&(e.text||'').trim()&&UNL!==y+'-'+MD;
  const wd=st==='none'?'':t('wd')[new Date(y,m,d).getDay()];
  const cam=st==='edit'&&!lk&&!(e&&e.photo)?`<label class="cam">${CAM}${t('photo')}<input type="file" accept="image/*"></label>`:'';
- const hd=`<div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span>${lk?`<button class="unl" type="button">${PEN}${t('unlock')}</button>`:''}${cam}${wxBtn(e,lk?'past':st)}</div>`;
+ const hd=`<div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span>${lk?`<button class="unl" type="button" aria-label="${t('unlock')}">${PEN}</button>`:''}${cam}${wxBtn(e,lk?'past':st)}</div>`;
  let b='';
  if(st==='none')b=`<p class="note">${t('noLeap',y)}</p>`;
  else if(st==='future')b=`<p class="note">${t('future',y-tY)}</p>`;
