@@ -402,10 +402,10 @@ const saveS=()=>{try{localStorage.setItem('fy.s',JSON.stringify(S))}catch(e){}};
 /* ---- 언어 ---- */
 const D={ko:{
  settingsS:'설정',aiH:'AI 교정·다듬기 (시험)',aiP:'아이폰에 있는 애플 인텔리전스를 단축어로 불러서, 오늘 일기의 오타를 고치거나 문장을 다듬어요. 일기는 이 앱 밖의 서버로 보내지 않고 아이폰의 AI만 써요.',aiL:'사용',
- aiS1:'아이폰 “단축어” 앱에서 새 단축어를 만들고 이름을 “5 AI”로 정해요.',aiS2:'“모델 사용(Use Model)” 동작을 넣고 “기기 내(On-Device)”를 고른 뒤, 요청 칸에 “단축어 입력”을 넣어요.',aiS3:'“클립보드에 복사” 동작을 넣어 “응답”을 복사하게 해요.',aiS4:'오늘 칸 아래 ✨ 교정 또는 ✨ 다듬기를 누르면 단축어가 실행되고, 5로 돌아와 “결과 가져오기”를 누르면 돼요.',
+ aiS1:'아이폰 “단축어” 앱에서 새 단축어를 만들고 이름을 “5 AI”로 정해요.',aiS2:'“클립보드 가져오기(Get Clipboard)” 동작을 넣고, 그 아래 “모델 사용(Use Model)”을 넣어 모델은 “기기(Device)”, 요청 칸에는 “클립보드(Clipboard)”를 넣어요.',aiS3:'“클립보드에 복사(Copy to Clipboard)”를 넣어 “응답(Response)”을 복사하게 해요.',aiS4:'오늘 칸 아래 ✨ 교정 또는 ✨ 다듬기를 누르면 단축어가 실행되고, 5로 돌아와 “결과 가져오기”를 누르면 돼요.',
  aiNote:'아이폰 15 Pro 이상 등 애플 인텔리전스가 켜진 기기에서만 돼요. 다듬은 글이 마음에 안 들면 ↩ 되돌리기로 원래 글로 돌아갈 수 있어요.',
  aiFix:'교정',aiPolish:'다듬기',aiUndo:'원래 글',aiSheetH:'AI 결과',aiWaitP:'단축어가 끝났으면 아래 버튼을 눌러 결과를 가져오세요. 아이폰이 “붙여넣기”를 물으면 허용해 주세요.',aiPaste:'결과 가져오기',aiManual:'버튼이 안 되면 아래 칸을 길게 눌러 붙여넣기 하세요.',aiUseBox:'이 글로 비교하기',
- aiNew:'AI가 고친 글',aiOld:'원래 글',aiApply:'바꾸기',aiKeep:'그대로 두기',aiHlWarn:'바꾸면 오늘 칠한 형광펜은 지워져요.',aiEmpty:'먼저 오늘 일기를 써 주세요.',aiNoClip:'클립보드에 결과가 없어요. 단축어가 끝났는지 확인해 주세요.',aiDone:'AI가 고친 글로 바꿨어요',aiUndone:'원래 글로 되돌렸어요',aiNoApp:'단축어 앱이 열리지 않았어요. 아이폰에서 써 주세요.',
+ aiNew:'AI가 고친 글',aiOld:'원래 글',aiApply:'바꾸기',aiKeep:'그대로 두기',aiHlWarn:'바꾸면 오늘 칠한 형광펜은 지워져요.',aiEmpty:'먼저 오늘 일기를 써 주세요.',aiNoClip:'클립보드에 결과가 없어요. 단축어가 끝났는지 확인해 주세요.',aiDone:'AI가 고친 글로 바꿨어요',aiUndone:'원래 글로 되돌렸어요',aiNoApp:'단축어 앱이 열리지 않았어요. 아이폰에서 써 주세요.',aiClipFail:'글을 단축어로 넘기지 못했어요. 다시 눌러 주세요.',
  aiPromptFix:'아래 일기의 맞춤법, 띄어쓰기, 문장부호만 고쳐 주세요. 낱말, 말투, 문장 순서는 바꾸지 마세요. 설명 없이 고친 일기만 돌려주세요.',aiPromptPolish:'아래 일기를 글쓴이의 말투와 내용은 살려서 자연스럽게 다듬어 주세요. 새 내용은 더하지 마세요. 설명 없이 다듬은 일기만 돌려주세요.',
  printH:'종이책으로 받기',printP:'인쇄 업체 Lulu에서 하드커버 책으로 주문할 수 있게, 인쇄용 속지 PDF와 앞표지 이미지를 만들어요.',
  printS1:'아래 “인쇄용 파일 만들기”를 눌러 속지 PDF와 앞표지 이미지를 차례로 저장해요.',printS2:'Lulu에 들어가 인쇄 책(Print Book)을 고르고, 책 크기와 하드커버(Casewrap)를 골라요.',printS3:'속지 PDF를 올리고, 표지 만들기에서 앞표지 이미지를 올려요.',printS4:'미리보기를 확인하고 주문해요. 결제와 배송은 Lulu에서 해요.',
@@ -445,10 +445,10 @@ const D={ko:{
  privacy:'일기는 서버로 보내지 않고 이 기기 안에만 저장돼요.',coffeeAsk:'이 앱이 마음에 드셨나요?',coffee:'커피 한 잔 사 주기'
 },en:{
  settingsS:'Settings',aiH:'AI proofread & polish (beta)',aiP:'Uses Apple Intelligence on your iPhone through Shortcuts to fix typos or smooth out today’s entry. Your diary isn’t sent to any server by this app; only your iPhone’s AI is used.',aiL:'Use',
- aiS1:'In the Shortcuts app, make a new shortcut named “5 AI”.',aiS2:'Add the “Use Model” action, choose “On-Device”, and put “Shortcut Input” in the request.',aiS3:'Add “Copy to Clipboard” so it copies the “Response”.',aiS4:'Tap ✨ Proofread or ✨ Polish under today’s entry. When the shortcut finishes, come back to 5 and tap “Get result”.',
+ aiS1:'In the Shortcuts app, make a new shortcut named “5 AI”.',aiS2:'Add “Get Clipboard”, then “Use Model” with the model set to “Device” and “Clipboard” in the request.',aiS3:'Add “Copy to Clipboard” so it copies the “Response”.',aiS4:'Tap ✨ Proofread or ✨ Polish under today’s entry. When the shortcut finishes, come back to 5 and tap “Get result”.',
  aiNote:'Works only on devices with Apple Intelligence turned on, such as iPhone 15 Pro or later. If you don’t like the result, ↩ Original brings back your own words.',
  aiFix:'Proofread',aiPolish:'Polish',aiUndo:'Original',aiSheetH:'AI result',aiWaitP:'When the shortcut has finished, tap below to get the result. If your iPhone asks to paste, allow it.',aiPaste:'Get result',aiManual:'If the button doesn’t work, press and hold the box below and paste.',aiUseBox:'Compare with this text',
- aiNew:'AI version',aiOld:'Your original',aiApply:'Replace',aiKeep:'Keep mine',aiHlWarn:'Replacing removes today’s highlights.',aiEmpty:'Write today’s entry first.',aiNoClip:'No result on the clipboard yet. Check that the shortcut finished.',aiDone:'Replaced with the AI version',aiUndone:'Restored your original',aiNoApp:'Shortcuts didn’t open. Please use this on an iPhone.',
+ aiNew:'AI version',aiOld:'Your original',aiApply:'Replace',aiKeep:'Keep mine',aiHlWarn:'Replacing removes today’s highlights.',aiEmpty:'Write today’s entry first.',aiNoClip:'No result on the clipboard yet. Check that the shortcut finished.',aiDone:'Replaced with the AI version',aiUndone:'Restored your original',aiNoApp:'Shortcuts didn’t open. Please use this on an iPhone.',aiClipFail:'Couldn’t pass your text to Shortcuts. Please tap again.',
  aiPromptFix:'Fix only the spelling, spacing and punctuation of the diary below. Do not change words, tone or sentence order. Return only the corrected diary, with no explanation.',aiPromptPolish:'Smooth out the diary below while keeping the writer’s tone and content. Do not add anything new. Return only the polished diary, with no explanation.',
  printH:'Get a printed book',printP:'Make a print-ready interior PDF and front cover image so you can order a hardcover from the print service Lulu.',
  printS1:'Tap “Make print files” and save the interior PDF and the front cover image, one after the other.',printS2:'On Lulu, choose Print Book, your book size, and Hardcover (Casewrap).',printS3:'Upload the interior PDF, then upload the front cover image in the cover step.',printS4:'Check the preview and order. Payment and shipping happen on Lulu.',
@@ -851,12 +851,13 @@ document.addEventListener('pointerdown',ev=>{if(ev.target.closest('.pola.edit,.p
 /* ---- AI (아이폰 단축어) ---- */
 const aiPend=()=>{try{const p=JSON.parse(localStorage.getItem('fy.ai')||'null');return p&&Date.now()-p.t<15*60000?p:null}catch(e){return null}};
 const aiClear=()=>{try{localStorage.removeItem('fy.ai')}catch(e){}};
-function runAI(y,mode){const e=ent(y);
+async function runAI(y,mode){const e=ent(y);
  if(mode==='undo'){if(e.orig){e.text=e.orig;delete e.orig;e.hl=[];save(y);render();toast(t('aiUndone'))}return}
  const tx=(e.text||'').trim();if(!tx)return toast(t('aiEmpty'));
  try{localStorage.setItem('fy.ai',JSON.stringify({y,md:MD,mode,orig:e.text,t:Date.now()}))}catch(err){}
  const prompt=t(mode==='fix'?'aiPromptFix':'aiPromptPolish')+'\n\n---\n'+tx;
- const url='shortcuts://run-shortcut?name='+encodeURIComponent(S.aiName||'5 AI')+'&input=text&text='+encodeURIComponent(prompt);
+ try{await navigator.clipboard.writeText(prompt)}catch(err){aiClear();return toast(t('aiClipFail'))}
+ const url='shortcuts://run-shortcut?name='+encodeURIComponent(S.aiName||'5 AI')+'&input=clipboard';
  const t0=Date.now();location.href=url;setTimeout(()=>{if(!document.hidden&&Date.now()-t0<2500){aiClear();toast(t('aiNoApp'))}},1800)}
 function openAI(){const p=aiPend();if(!p)return;$('#aiWait').hidden=false;$('#aiCmp').hidden=true;$('#aiBox').value='';$('#aiSheet').hidden=false;document.body.style.overflow='hidden'}
 function closeAI(){aiClear();$('#aiSheet').hidden=true;document.body.style.overflow=''}
