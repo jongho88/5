@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--desk:light-dark(#e6e0d4,#16181c);--ink:light-dark(#22252b,#ece8e1);--mute:light-dark(#6b6559,#a49d90);--chip:light-dark(#ffffffb0,#ffffff14);--blue:#1f45b5;--red:#cf3426;--line:rgba(50,80,150,.2)}
-@font-face{font-family:'Five Hand';src:url(hand-1.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Jongho Seoche';src:url(jongho-1.woff2) format('woff2');font-display:swap}
 
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -289,6 +289,7 @@ body.pen body.pen.pencil </style>
       <label><span data-t="paperL"></span> <select id="paper"><option value="lined" data-t="pLined"></option><option value="grid" data-t="pGrid"></option><option value="plain" data-t="pPlain"></option><option value="kraft" data-t="pKraft"></option></select></label>
       <div class="frow" role="group" aria-labelledby="fontLb"><span id="fontLb" data-t="fontL"></span><span class="btns" id="fonts"></span></div>
       <p id="fontPrev" data-t="fontPrev"></p>
+      <p id="fontKeep" data-t="fontKeep" hidden></p>
     </section>
     <section class="scard">
       <h3 data-t="bookH"></h3>
@@ -435,7 +436,7 @@ const D={ko:{
  linen:'린넨',embroidery:'자수 꽃',cork:'코르크',band:'밴드',navy:'남색',burgundy:'버건디',forest:'숲 초록',charcoal:'차콜',beige:'베이지',
  pinH:'비밀번호',pinMake:'비밀번호 만들기',pinChange:'비밀번호 바꾸기',pinOff:'비밀번호 끄기',pinNote:'앱을 열 때와 다른 앱에 갔다 올 때 비밀번호를 물어요. 비밀번호를 잊으면 열 수 없으니 꼭 기억해 두세요.',
  remH:'매일 알림',remL:'알림',on:'켜기',off:'끄기',timeL:'시간',remNote:'정한 시간이 지났는데 오늘 일기를 아직 안 썼으면 앱을 열었을 때 알려 드려요. 앱을 닫아 둔 동안에도 알림을 받으려면 아이폰 미리 알림에 매일 반복 알림을 만들어 두세요.',
- paperH:'종이',fontL:'글씨체',fBatang:'고운바탕',fDodum:'고운돋움',fHand:'5 손글씨',fGaegu:'개구',fontPrev:'오늘은 하늘이 맑고 바람이 시원했다. 2026',fontWait:'글씨체를 받고 있어요. 처음 한 번만 조금 걸려요.',fontFail:'글씨체를 받지 못했어요. 인터넷에 연결한 뒤 다시 골라 주세요.',paperL:'종이',pLined:'줄노트',pGrid:'모눈',pPlain:'무지',pKraft:'크라프트',startL:'시작 연도',spanL:'기간',spanOpt:n=>n===5?'5년 (기본)':`${n}년`,badYear:'1900년부터 2100년 사이의 연도를 넣어 주세요',startOpt:y=>`${y}년부터`,
+ paperH:'종이',fontL:'글씨체',fBatang:'고운바탕',fDodum:'고운돋움',fHand:'종호서체',fontKeep:'종호서체는 이 앱을 만든 사람의 손글씨예요. 서체 이름은 바꾸지 말아 주세요.',fGaegu:'개구',fontPrev:'오늘은 하늘이 맑고 바람이 시원했다. 2026',fontWait:'글씨체를 받고 있어요. 처음 한 번만 조금 걸려요.',fontFail:'글씨체를 받지 못했어요. 인터넷에 연결한 뒤 다시 골라 주세요.',paperL:'종이',pLined:'줄노트',pGrid:'모눈',pPlain:'무지',pKraft:'크라프트',startL:'시작 연도',spanL:'기간',spanOpt:n=>n===5?'5년 (기본)':`${n}년`,badYear:'1900년부터 2100년 사이의 연도를 넣어 주세요',startOpt:y=>`${y}년부터`,
  backupH:'백업',backupSave:'백업 파일 저장',restore:'백업에서 불러오기',backupNote:'글과 그림, 사진은 이 기기 안에만 저장돼요. 백업 파일을 iCloud Drive 같은 곳에 저장해 두면 폰을 바꿔도 이어 쓸 수 있어요.',
  backupReady:'백업 파일이 준비됐어요.',restoreDone:'백업에서 불러왔어요',restoreFail:'백업 파일을 읽지 못했어요',
  installH:'홈 화면에 설치',installNote:'아이폰·아이패드: Safari에서 공유 버튼을 누르고 “홈 화면에 추가”를 고르세요. 앱처럼 열리고 인터넷이 없어도 써져요.',
@@ -475,7 +476,7 @@ const D={ko:{
  linen:'Linen',embroidery:'Embroidered',cork:'Cork',band:'Band',navy:'Navy',burgundy:'Burgundy',forest:'Forest green',charcoal:'Charcoal',beige:'Beige',
  pinH:'Passcode',pinMake:'Set passcode',pinChange:'Change passcode',pinOff:'Turn off passcode',pinNote:"Asks for your passcode when you open the app or come back to it. If you forget it, you can't open your diary, so keep it safe.",
  remH:'Daily reminder',remL:'Reminder',on:'On',off:'Off',timeL:'Time',remNote:"If you haven't written by this time, the app reminds you when you open it. To be reminded while the app is closed, add a daily repeating reminder in your phone's Reminders app.",
- paperH:'Paper',fontL:'Font',fBatang:'Gowun Batang',fDodum:'Gowun Dodum',fHand:'5 Handwriting',fGaegu:'Gaegu',fontPrev:'The sky was clear and the wind felt cool. 2026',fontWait:'Getting the font. This only takes a moment the first time.',fontFail:'Could not get the font. Connect to the internet and pick it again.',paperL:'Paper',pLined:'Lined',pGrid:'Grid',pPlain:'Plain',pKraft:'Kraft',startL:'Start year',spanL:'Length',spanOpt:n=>n===5?'5 years (default)':n===1?'1 year':`${n} years`,badYear:'Enter a year between 1900 and 2100',startOpt:y=>`From ${y}`,
+ paperH:'Paper',fontL:'Font',fBatang:'Gowun Batang',fDodum:'Gowun Dodum',fHand:'Jongho Seoche',fontKeep:'Jongho Seoche (종호서체) is the app maker’s own handwriting. Please do not rename the font.',fGaegu:'Gaegu',fontPrev:'The sky was clear and the wind felt cool. 2026',fontWait:'Getting the font. This only takes a moment the first time.',fontFail:'Could not get the font. Connect to the internet and pick it again.',paperL:'Paper',pLined:'Lined',pGrid:'Grid',pPlain:'Plain',pKraft:'Kraft',startL:'Start year',spanL:'Length',spanOpt:n=>n===5?'5 years (default)':n===1?'1 year':`${n} years`,badYear:'Enter a year between 1900 and 2100',startOpt:y=>`From ${y}`,
  backupH:'Backup',backupSave:'Save backup',restore:'Restore backup',backupNote:'Your words, drawings and photos are stored only on this device. Keep a backup file in iCloud Drive or similar so you can continue on a new phone.',
  backupReady:'Your backup file is ready.',restoreDone:'Restored from backup',restoreFail:"Couldn't read that backup file",
  installH:'Add to Home Screen',installNote:'iPhone and iPad: in Safari, tap Share, then “Add to Home Screen”. It opens like an app and works offline.',
@@ -499,10 +500,10 @@ function applyI18n(){
 }
 
 /* ---- 글씨체 ---- */
-const FONTS={batang:{fam:'Gowun Batang',t:'fBatang'},dodum:{fam:'Gowun Dodum',t:'fDodum'},hand:{fam:'Five Hand',name:'Five Hand Name',t:'fHand'},gaegu:{fam:'Gaegu',t:'fGaegu'}};
+const FONTS={batang:{fam:'Gowun Batang',t:'fBatang'},dodum:{fam:'Gowun Dodum',t:'fDodum'},hand:{fam:'Jongho Seoche',name:'Jongho Name',t:'fHand'},gaegu:{fam:'Gaegu',t:'fGaegu'}};
 const fontKey=()=>FONTS[S.font]?S.font:'batang';
 let BF="'Gowun Batang',serif";
-function markFont(){document.querySelectorAll('#fonts .tb').forEach(b=>{const on=b.dataset.f===fontKey();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function markFont(){document.querySelectorAll('#fonts .tb').forEach(b=>{const on=b.dataset.f===fontKey();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('#fontKeep').hidden=fontKey()!=='hand'}
 function setFont(){const f=FONTS[fontKey()].fam;BF=`'${f}','Gowun Batang',serif`;document.documentElement.style.setProperty('--df',`'${f}'`);document.documentElement.dataset.font=fontKey();markFont()}
 // 한글 웹글꼴은 글자 묶음별로 나뉘어 있어서, 실제로 쓸 글자를 넘겨야 모두 받아진다
 const loadFont=txt=>{const f=FONTS[fontKey()].fam,u=[...new Set(txt+'0123456789/·°')].join('');return Promise.all([document.fonts.load(`40px '${f}'`,u),document.fonts.load(`700 40px '${f}'`,u)]).then(a=>{if(!a[0].length)throw 0})};
