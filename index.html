@@ -19,9 +19,11 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--desk:light-dark(#e6e0d4,#16181c);--ink:light-dark(#22252b,#ece8e1);--mute:light-dark(#6b6559,#a49d90);--chip:light-dark(#ffffffb0,#ffffff14);--blue:#1f45b5;--red:#cf3426;--line:rgba(50,80,150,.2)}
+@font-face{font-family:'Five Hand';src:url(hand-1.woff2) format('woff2');font-display:swap}
+
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100%);display:flex;flex-direction:column}
@@ -162,7 +164,7 @@ main{max-width:620px;margin:0 auto;padding:6px 14px 40px}
 .card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 [data-paper=kraft] .card{background:#d9c49f}
 [data-paper=kraft] .card::before{opacity:.5}
-.in{position:relative;z-index:1;padding:4.5cqw 5.5cqw 5.5cqw 7cqw;font:4.2cqw/1.9 'Gowun Batang',serif}
+.in{position:relative;z-index:1;padding:4.5cqw 5.5cqw 5.5cqw 7cqw;font:4.2cqw/1.9 var(--df,'Gowun Batang'),'Gowun Batang',serif}
 [data-paper=grid] .in{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:1em 1em}
 .hd{display:flex;align-items:center;gap:2.4cqw;height:11.5cqw;border-bottom:1px solid #00000022;padding-bottom:1.5cqw;margin-bottom:3cqw}
 .yr{font-size:7cqw;font-weight:700;line-height:1}
@@ -231,6 +233,10 @@ body.pen body.pen.pencil </style>
 
 <style>
 .btns{display:flex;flex-wrap:wrap;gap:8px}
+.scard label.frow,.scard .frow{display:grid;grid-template-columns:6.5em minmax(0,1fr);align-items:start;gap:8px}.frow>span:first-child{padding-top:9px}
+#fonts .tb{font-size:17px;border:1px solid light-dark(#0002,#fff3)}
+[data-font=hand] .yr{font-size:5.4cqw}[data-font=hand] .md{font-size:4cqw;margin-left:0}[data-font=hand] .hd{gap:1.8cqw}[data-font=hand] .hd>.yr,[data-font=hand] .hd>.md{flex:none}[lang=en][data-font=hand] .yr{font-size:4.8cqw}[lang=en][data-font=hand] .md{font-size:3.5cqw}[lang=en][data-font=hand] :is(.wd,.wx,.cam){font-size:3cqw}
+.scard #fontPrev{margin:0;padding:12px 14px;border-radius:10px;background:#fcfaf4;color:#2a2c31;font:18px/1.8 var(--df,'Gowun Batang'),'Gowun Batang',serif}
 .sheet{position:fixed;inset:0;z-index:30;background:var(--desk);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .shead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:620px;margin:0 auto;padding:10px 16px;background:color-mix(in srgb,var(--desk) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .shead h2{margin:0;font:700 24px/1.2 'Gowun Batang',serif}
@@ -281,6 +287,8 @@ body.pen body.pen.pencil </style>
       <label><span data-t="spanL"></span> <select id="span"><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option></select></label>
       <label><span data-t="startL"></span> <input type="number" id="start" inputmode="numeric" min="1900" max="2100" step="1"></label>
       <label><span data-t="paperL"></span> <select id="paper"><option value="lined" data-t="pLined"></option><option value="grid" data-t="pGrid"></option><option value="plain" data-t="pPlain"></option><option value="kraft" data-t="pKraft"></option></select></label>
+      <div class="frow" role="group" aria-labelledby="fontLb"><span id="fontLb" data-t="fontL"></span><span class="btns" id="fonts"></span></div>
+      <p id="fontPrev" data-t="fontPrev"></p>
     </section>
     <section class="scard">
       <h3 data-t="bookH"></h3>
@@ -386,7 +394,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const T=new Date(),tY=T.getFullYear(),today=new Date(tY,T.getMonth(),T.getDate());
 let cur=new Date(today);
 
-let S={paper:'lined',start:tY,title:'',name:'',cover:'#23325c',coverStyle:'linen',pin:null,salt:null,lang:'auto',remOn:1,remT:'21:00',years:5,bookSize:'a5',qk:0};
+let S={paper:'lined',start:tY,title:'',name:'',cover:'#23325c',coverStyle:'linen',pin:null,salt:null,lang:'auto',remOn:1,remT:'21:00',years:5,bookSize:'a5',qk:0,font:'batang'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('fy.s')||'{}'))}catch(e){}
 S.years=Math.min(5,Math.max(1,+S.years||5));
 const KN=['','한','두','세','네','다섯'],EN=['','one','two','three','four','five'];
@@ -427,7 +435,7 @@ const D={ko:{
  linen:'린넨',embroidery:'자수 꽃',cork:'코르크',band:'밴드',navy:'남색',burgundy:'버건디',forest:'숲 초록',charcoal:'차콜',beige:'베이지',
  pinH:'비밀번호',pinMake:'비밀번호 만들기',pinChange:'비밀번호 바꾸기',pinOff:'비밀번호 끄기',pinNote:'앱을 열 때와 다른 앱에 갔다 올 때 비밀번호를 물어요. 비밀번호를 잊으면 열 수 없으니 꼭 기억해 두세요.',
  remH:'매일 알림',remL:'알림',on:'켜기',off:'끄기',timeL:'시간',remNote:'정한 시간이 지났는데 오늘 일기를 아직 안 썼으면 앱을 열었을 때 알려 드려요. 앱을 닫아 둔 동안에도 알림을 받으려면 아이폰 미리 알림에 매일 반복 알림을 만들어 두세요.',
- paperH:'종이',paperL:'종이',pLined:'줄노트',pGrid:'모눈',pPlain:'무지',pKraft:'크라프트',startL:'시작 연도',spanL:'기간',spanOpt:n=>n===5?'5년 (기본)':`${n}년`,badYear:'1900년부터 2100년 사이의 연도를 넣어 주세요',startOpt:y=>`${y}년부터`,
+ paperH:'종이',fontL:'글씨체',fBatang:'고운바탕',fDodum:'고운돋움',fHand:'5 손글씨',fGaegu:'개구',fontPrev:'오늘은 하늘이 맑고 바람이 시원했다. 2026',fontWait:'글씨체를 받고 있어요. 처음 한 번만 조금 걸려요.',fontFail:'글씨체를 받지 못했어요. 인터넷에 연결한 뒤 다시 골라 주세요.',paperL:'종이',pLined:'줄노트',pGrid:'모눈',pPlain:'무지',pKraft:'크라프트',startL:'시작 연도',spanL:'기간',spanOpt:n=>n===5?'5년 (기본)':`${n}년`,badYear:'1900년부터 2100년 사이의 연도를 넣어 주세요',startOpt:y=>`${y}년부터`,
  backupH:'백업',backupSave:'백업 파일 저장',restore:'백업에서 불러오기',backupNote:'글과 그림, 사진은 이 기기 안에만 저장돼요. 백업 파일을 iCloud Drive 같은 곳에 저장해 두면 폰을 바꿔도 이어 쓸 수 있어요.',
  backupReady:'백업 파일이 준비됐어요.',restoreDone:'백업에서 불러왔어요',restoreFail:'백업 파일을 읽지 못했어요',
  installH:'홈 화면에 설치',installNote:'아이폰·아이패드: Safari에서 공유 버튼을 누르고 “홈 화면에 추가”를 고르세요. 앱처럼 열리고 인터넷이 없어도 써져요.',
@@ -467,7 +475,7 @@ const D={ko:{
  linen:'Linen',embroidery:'Embroidered',cork:'Cork',band:'Band',navy:'Navy',burgundy:'Burgundy',forest:'Forest green',charcoal:'Charcoal',beige:'Beige',
  pinH:'Passcode',pinMake:'Set passcode',pinChange:'Change passcode',pinOff:'Turn off passcode',pinNote:"Asks for your passcode when you open the app or come back to it. If you forget it, you can't open your diary, so keep it safe.",
  remH:'Daily reminder',remL:'Reminder',on:'On',off:'Off',timeL:'Time',remNote:"If you haven't written by this time, the app reminds you when you open it. To be reminded while the app is closed, add a daily repeating reminder in your phone's Reminders app.",
- paperH:'Paper',paperL:'Paper',pLined:'Lined',pGrid:'Grid',pPlain:'Plain',pKraft:'Kraft',startL:'Start year',spanL:'Length',spanOpt:n=>n===5?'5 years (default)':n===1?'1 year':`${n} years`,badYear:'Enter a year between 1900 and 2100',startOpt:y=>`From ${y}`,
+ paperH:'Paper',fontL:'Font',fBatang:'Gowun Batang',fDodum:'Gowun Dodum',fHand:'5 Handwriting',fGaegu:'Gaegu',fontPrev:'The sky was clear and the wind felt cool. 2026',fontWait:'Getting the font. This only takes a moment the first time.',fontFail:'Could not get the font. Connect to the internet and pick it again.',paperL:'Paper',pLined:'Lined',pGrid:'Grid',pPlain:'Plain',pKraft:'Kraft',startL:'Start year',spanL:'Length',spanOpt:n=>n===5?'5 years (default)':n===1?'1 year':`${n} years`,badYear:'Enter a year between 1900 and 2100',startOpt:y=>`From ${y}`,
  backupH:'Backup',backupSave:'Save backup',restore:'Restore backup',backupNote:'Your words, drawings and photos are stored only on this device. Keep a backup file in iCloud Drive or similar so you can continue on a new phone.',
  backupReady:'Your backup file is ready.',restoreDone:'Restored from backup',restoreFail:"Couldn't read that backup file",
  installH:'Add to Home Screen',installNote:'iPhone and iPad: in Safari, tap Share, then “Add to Home Screen”. It opens like an app and works offline.',
@@ -486,8 +494,18 @@ function applyI18n(){
  $('#cvTitle').placeholder=t('defaultTitle',S.years);
  $('#hlBar .x').textContent=t('done');
  $('#cvStyles').innerHTML=STYLES.map(k=>`<button class="tb" data-s="${k}">${t(k)}</button>`).join('');
+ $('#fonts').innerHTML=Object.entries(FONTS).map(([k,f])=>`<button class="tb" data-f="${k}" style="font-family:'${f.name||f.fam}'">${t(f.t)}</button>`).join('');markFont();
  $('#cvCols').innerHTML=COVERS.map(([n,c])=>`<button class="sw" style="--c:${c}" data-c="${c}" aria-label="${t(n)}"></button>`).join('');
 }
+
+/* ---- 글씨체 ---- */
+const FONTS={batang:{fam:'Gowun Batang',t:'fBatang'},dodum:{fam:'Gowun Dodum',t:'fDodum'},hand:{fam:'Five Hand',name:'Five Hand Name',t:'fHand'},gaegu:{fam:'Gaegu',t:'fGaegu'}};
+const fontKey=()=>FONTS[S.font]?S.font:'batang';
+let BF="'Gowun Batang',serif";
+function markFont(){document.querySelectorAll('#fonts .tb').forEach(b=>{const on=b.dataset.f===fontKey();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function setFont(){const f=FONTS[fontKey()].fam;BF=`'${f}','Gowun Batang',serif`;document.documentElement.style.setProperty('--df',`'${f}'`);document.documentElement.dataset.font=fontKey();markFont()}
+// 한글 웹글꼴은 글자 묶음별로 나뉘어 있어서, 실제로 쓸 글자를 넘겨야 모두 받아진다
+const loadFont=txt=>{const f=FONTS[fontKey()].fam,u=[...new Set(txt+'0123456789/·°')].join('');return Promise.all([document.fonts.load(`40px '${f}'`,u),document.fonts.load(`700 40px '${f}'`,u)]).then(a=>{if(!a[0].length)throw 0})};
 
 /* ---- 저장소 ---- */
 const mem=new Map();let db=null;
@@ -978,7 +996,7 @@ $('#fbSave').addEventListener('click',async()=>{
 });
 const stamp=()=>todayKey();
 $('#bkup').addEventListener('click',async()=>{
- const out={app:'five-year-diary',v:1,settings:{paper:S.paper,start:S.start,years:S.years,qk:S.qk,bookSize:S.bookSize,title:S.title,name:S.name,cover:S.cover,coverStyle:S.coverStyle,lang:S.lang,remOn:S.remOn,remT:S.remT},entries:{}};
+ const out={app:'five-year-diary',v:1,settings:{paper:S.paper,font:S.font,start:S.start,years:S.years,qk:S.qk,bookSize:S.bookSize,title:S.title,name:S.name,cover:S.cover,coverStyle:S.coverStyle,lang:S.lang,remOn:S.remOn,remT:S.remT},entries:{}};
  for(const k of await keys())out.entries[k]=await get(k);
  offerFile(`5 backup ${stamp()}.json`,new Blob([JSON.stringify(out)],{type:'application/json'}),t('backupReady'));
 });
@@ -991,7 +1009,7 @@ $('#restore').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());if(o.app!=='five-year-diary'||!o.entries)throw 0;
   for(const[k,v]of Object.entries(o.entries))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object')await put(k,v);
-  if(o.settings){for(const k of['paper','start','years','qk','bookSize','title','name','cover','coverStyle','lang','remOn','remT'])if(o.settings[k]!=null)S[k]=o.settings[k];saveS();applyAll()}
+  if(o.settings){for(const k of['paper','font','start','years','qk','bookSize','title','name','cover','coverStyle','lang','remOn','remT'])if(o.settings[k]!=null)S[k]=o.settings[k];saveS();applyAll()}
   render();toast(t('restoreDone'))}
  catch(err){toast(t('restoreFail'))}
  e.target.value='';
@@ -1010,7 +1028,7 @@ function wrapIdx(c,text,wAt){const out=[];let gi=0;const skip=()=>{let n=0;while
 function lineGeo(e,cw){const tw=cw*.875,f=cw*.042;if(!(e&&e.photo))return()=>[0,tw];const g=fgeo(posOf(e,0));
  return i=>{const a=T0+i*2*.042,b=a+2*.042;if(a<g.bot&&b>g.t1){const rw=tw-g.w*cw;if(rw<cw*.12)return[0,-1];return g.left?[g.w*cw,rw]:[0,rw]}return[0,tw]}}
 const hasContent=e=>e&&((e.text&&e.text.trim())||e.photo);
-const PW=1240,M=100,BOOK={a5:[148,210],us55:[139.7,215.9],us6:[152.4,228.6]};let PH=1760;const PAPER=()=>S.paper==='kraft'?'#d9c49f':'#fcfaf4',BF="'Gowun Batang',serif";
+const PW=1240,M=100,BOOK={a5:[148,210],us55:[139.7,215.9],us6:[152.4,228.6]};let PH=1760;const PAPER=()=>S.paper==='kraft'?'#d9c49f':'#fcfaf4';
 function blockLines(c,e,cw){c.font=`${cw*.042}px ${BF}`;const lg=lineGeo(e,cw);return{lg,LI:e.text?wrapIdx(c,e.text,i=>lg(i)[1]):[]}}
 function partH(e,cw,a,b,first,last){const f=cw*.042;
  if(first){const base=cw*.19+(last?Math.max(6*f,(b-a)*2*f):(b-a)*2*f)+cw*.055;return e.photo?Math.max(base,(bbox(posOf(e,0)).b+.04)*cw):base}
@@ -1034,9 +1052,9 @@ async function drawBlock(c,x,y0,cw,yr,e,md,P){
   if(S.paper==='lined'){c.fillStyle='rgba(50,80,150,.2)';for(let k=1;k<=P.b-P.a;k++)c.fillRect(x+pl,ty+k*2*f-1,tw,1)}
   drawLines(c,e,LI,lg,P.a,P.b,x+pl,i=>ty+(i-P.a)*2*f,f);return h}
  const hb=y0+cw*.045+cw*.1;
- c.font=`700 ${cw*.07}px ${BF}`;c.fillText(String(yr),x+pl,hb-cw*.012);
+ const hk=fontKey()==='hand'?.8:1;c.font=`700 ${cw*.07*hk}px ${BF}`;c.fillText(String(yr),x+pl,hb-cw*.012);
  const yw=c.measureText(String(yr)).width;
- c.font=`700 ${cw*.046}px ${BF}`;const mdt=`${mm}/${dd}`;c.fillText(mdt,x+pl+yw+cw*.018,hb-cw*.012);const mw=c.measureText(mdt).width;
+ c.font=`700 ${cw*.046*(hk<1?.88:1)}px ${BF}`;const mdt=`${mm}/${dd}`;c.fillText(mdt,x+pl+yw+cw*.018,hb-cw*.012);const mw=c.measureText(mdt).width;
  c.font=`${cw*.036}px ${BF}`;c.fillStyle='#6b6559';c.fillText(wd,x+pl+yw+cw*.018+mw+cw*.024,hb-cw*.014);
  if(e.weather&&WX[e.weather]){c.font=`${cw*.035}px ${BF}`;c.fillStyle='#4a4d55';c.textAlign='right';c.fillText(wxText(e),x+cw-cw*.055,hb-cw*.014);c.textAlign='left'}
  c.fillStyle='#00000022';c.fillRect(x+pl,y0+cw*.045+cw*.115-1,tw,1);
@@ -1062,6 +1080,7 @@ async function makeBook(print){
   for(const k of await keys()){const y=+k.slice(0,4),md=k.slice(5);if(!ys.includes(y))continue;const e=await get(k);if(hasContent(e))(G[md]||(G[md]={}))[y]=e}
   const mds=Object.keys(G).sort();
   if(!mds.length){msg.textContent=t('noEntries');return}
+  try{await loadFont(mds.map(m=>Object.values(G[m]).map(e=>e.text||'').join('')).join('')+t('fontPrev')+t('wd').join('')+t('cont')+t('emptyBlock')+t('noDay')+Object.keys(WX).map(k=>t(k)).join('')+t('date',1,1)+t('back',S.start,lastY(),S.years))}catch(e){}
   const[bw,bh]=BOOK[S.bookSize]||BOOK.a5;PH=Math.round(PW*bh/bw);
   const pdf=new window.jspdf.jsPDF({unit:'mm',format:[bw,bh],orientation:'portrait',compress:true});
   const pxW=Math.round(bw/25.4*300),K=pxW/PW,cv=document.createElement('canvas');cv.width=pxW;cv.height=Math.round(PH*K);const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);
@@ -1152,7 +1171,7 @@ const st=$('#start');
 function applyAll(){
  S.years=Math.min(5,Math.max(1,+S.years||5));
  resolveLang();applyI18n();
- st.value=S.start;$('#quick').value=String(+S.qk);$('#bookSize').value=BOOK[S.bookSize]?S.bookSize:'a5';$('#span').value=String(S.years);$('#paper').value=S.paper;document.body.dataset.paper=S.paper;
+ st.value=S.start;$('#quick').value=String(+S.qk);$('#bookSize').value=BOOK[S.bookSize]?S.bookSize:'a5';$('#span').value=String(S.years);$('#paper').value=S.paper;document.body.dataset.paper=S.paper;setFont();
  $('#cvTitle').value=S.title;$('#cvName').value=S.name;$('#lang').value=S.lang;
  $('#remOn').value=String(+S.remOn);$('#remT').value=S.remT||'21:00';
  paintCover();
@@ -1162,6 +1181,9 @@ $('#quick').addEventListener('change',e=>{S.qk=+e.target.value;saveS()});
 $('#bookSize').addEventListener('change',e=>{S.bookSize=e.target.value;saveS()});
 $('#span').addEventListener('change',e=>{S.years=+e.target.value;saveS();applyAll();render()});
 $('#paper').addEventListener('change',e=>{S.paper=e.target.value;document.body.dataset.paper=S.paper;saveS()});
+$('#fonts').addEventListener('click',async e=>{const b=e.target.closest('.tb');if(!b)return;const k=b.dataset.f;S.font=k;saveS();setFont();
+ const w=setTimeout(()=>toast(t('fontWait')),500);
+ try{await loadFont(t('fontPrev'))}catch(x){if(S.font===k)toast(t('fontFail'))}clearTimeout(w)});
 $('#lang').addEventListener('change',e=>{S.lang=e.target.value;saveS();applyAll();render()});
 
 let tt;function toast(m){const x=$('#toast');x.textContent=m;x.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>x.classList.remove('show'),2600)}
