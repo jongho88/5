@@ -19,7 +19,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Gothic:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--desk:light-dark(#e6e0d4,#16181c);--ink:light-dark(#22252b,#ece8e1);--mute:light-dark(#6b6559,#a49d90);--chip:light-dark(#ffffffb0,#ffffff14);--blue:#1f45b5;--red:#cf3426;--line:rgba(50,80,150,.2)}
 @font-face{font-family:'Jongho Seoche';src:url(jongho-1.woff2) format('woff2');font-display:swap}
@@ -186,7 +186,7 @@ span.wx{cursor:default}
 .wxp p{flex-basis:100%;margin:0 0 1cqw;color:#8a8478;font-size:3cqw;line-height:1.4}
 .wxp button{display:flex;align-items:center;gap:1cqw;min-height:44px;padding:0 2.4cqw;border:1px solid #0002;border-radius:22px;background:#fff;color:#2a2c31;font:inherit;cursor:pointer}
 .wxp svg{width:5cqw;height:5cqw}
-.tx{display:block;border:0;background:transparent;color:inherit;font:inherit;font-family:var(--df,'Gowun Batang'),'Gowun Batang',serif;line-height:2;padding:0;margin:0;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;min-height:6em;-webkit-user-select:text;user-select:text}
+.tx{display:block;border:0;background:transparent;color:inherit;font:inherit;font-family:var(--df,'Gowun Dodum'),'Gowun Dodum',sans-serif;font-size:calc(4.2cqw*var(--fs,1));line-height:8.4cqw;padding:0;margin:0;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;min-height:25.2cqw;-webkit-user-select:text;user-select:text}
 .tx[contenteditable]:empty::before{content:attr(data-ph);color:#a8a191;pointer-events:none}
 .fsp,.ffl{display:block}
 ::highlight(hl-ed){text-decoration-line:underline;text-decoration-thickness:.5px;text-underline-offset:3px;text-decoration-color:#2a2c3199}
@@ -208,8 +208,8 @@ body.hlmode #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 body.hlmode .tx{cursor:crosshair;touch-action:none;-webkit-touch-callout:none}
 ::highlight(hl-prev){background-color:rgba(255,222,40,.45)}
 ::highlight(hl-del){background-color:rgba(120,120,120,.3)}
-.tx.empty{color:#a8a191}.tx.empty,.tx[contenteditable]:empty::before{font-family:'Gowun Dodum',system-ui,sans-serif}
-[data-paper=lined] .tx{background-image:repeating-linear-gradient(transparent 0 calc(2em - 1px),var(--line) calc(2em - 1px) 2em)}
+.tx.empty{color:#a8a191}.tx.empty,.tx[contenteditable]:empty::before{font-family:'Gowun Dodum',system-ui,sans-serif;font-size:4.2cqw}
+[data-paper=lined] .tx{background-image:repeating-linear-gradient(transparent 0 calc(8.4cqw - 1px),var(--line) calc(8.4cqw - 1px) 8.4cqw)}
 .pola{position:absolute;z-index:1;left:calc(var(--x)*100cqw);top:calc(var(--y)*100cqw);width:calc(var(--w,.32)*100cqw);background:#fff;padding:calc(var(--w,.32)*5.94cqw) calc(var(--w,.32)*5.94cqw) calc(var(--w,.32)*21.9cqw);transform:rotate(var(--r,0deg));box-shadow:0 .4cqw 1.2cqw #0003,0 2cqw 4cqw -2cqw #0004;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .15s,box-shadow .15s}
 .pola .pim{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#eee}
 .pola .pim img{position:absolute;display:block;max-width:none;width:var(--iw,100%);height:auto;left:var(--il,0);top:var(--it,0);pointer-events:none;-webkit-user-drag:none}
@@ -235,7 +235,7 @@ body.pen body.pen.pencil </style>
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .scard label.frow,.scard .frow{display:grid;grid-template-columns:6.5em minmax(0,1fr);align-items:start;gap:8px}.frow>span:first-child{padding-top:9px}
 #fonts .tb{font-size:17px;border:1px solid light-dark(#0002,#fff3)}
-.scard #fontPrev{margin:0;padding:12px 14px;border-radius:10px;background:#fcfaf4;color:#2a2c31;font:18px/1.8 var(--df,'Gowun Batang'),'Gowun Batang',serif}
+.scard #fontPrev{margin:0;padding:12px 14px;border-radius:10px;background:#fcfaf4;color:#2a2c31;font:calc(18px*var(--fs,1))/32px var(--df,'Gowun Dodum'),'Gowun Dodum',sans-serif}
 .sheet{position:fixed;inset:0;z-index:30;background:var(--desk);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .shead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:620px;margin:0 auto;padding:10px 16px;background:color-mix(in srgb,var(--desk) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .shead h2{margin:0;font:700 24px/1.2 'Gowun Dodum',sans-serif}
@@ -394,7 +394,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const T=new Date(),tY=T.getFullYear(),today=new Date(tY,T.getMonth(),T.getDate());
 let cur=new Date(today);
 
-let S={paper:'lined',start:tY,title:'',name:'',cover:'#23325c',coverStyle:'linen',pin:null,salt:null,lang:'auto',remOn:1,remT:'21:00',years:5,bookSize:'a5',qk:0,font:'batang'};
+let S={paper:'lined',start:tY,title:'',name:'',cover:'#23325c',coverStyle:'linen',pin:null,salt:null,lang:'auto',remOn:1,remT:'21:00',years:5,bookSize:'a5',qk:0,font:'dodum'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('fy.s')||'{}'))}catch(e){}
 S.years=Math.min(5,Math.max(1,+S.years||5));
 const KN=['','한','두','세','네','다섯'],EN=['','one','two','three','four','five'];
@@ -435,7 +435,7 @@ const D={ko:{
  linen:'린넨',embroidery:'자수 꽃',cork:'코르크',band:'밴드',navy:'남색',burgundy:'버건디',forest:'숲 초록',charcoal:'차콜',beige:'베이지',
  pinH:'비밀번호',pinMake:'비밀번호 만들기',pinChange:'비밀번호 바꾸기',pinOff:'비밀번호 끄기',pinNote:'앱을 열 때와 다른 앱에 갔다 올 때 비밀번호를 물어요. 비밀번호를 잊으면 열 수 없으니 꼭 기억해 두세요.',
  remH:'매일 알림',remL:'알림',on:'켜기',off:'끄기',timeL:'시간',remNote:'정한 시간이 지났는데 오늘 일기를 아직 안 썼으면 앱을 열었을 때 알려 드려요. 앱을 닫아 둔 동안에도 알림을 받으려면 아이폰 미리 알림에 매일 반복 알림을 만들어 두세요.',
- paperH:'종이',fontL:'글씨체',fBatang:'고운바탕',fDodum:'고운돋움',fHand:'종호서체',fontKeep:'종호서체는 이 앱을 만든 사람의 손글씨예요. 서체 이름은 바꾸지 말아 주세요.',fGaegu:'개구',fontPrev:'오늘은 하늘이 맑고 바람이 시원했다. 2026',fontWait:'글씨체를 받고 있어요. 처음 한 번만 조금 걸려요.',fontFail:'글씨체를 받지 못했어요. 인터넷에 연결한 뒤 다시 골라 주세요.',paperL:'종이',pLined:'줄노트',pGrid:'모눈',pPlain:'무지',pKraft:'크라프트',startL:'시작 연도',spanL:'기간',spanOpt:n=>n===5?'5년 (기본)':`${n}년`,badYear:'1900년부터 2100년 사이의 연도를 넣어 주세요',startOpt:y=>`${y}년부터`,
+ paperH:'종이',fontL:'글씨체',fDodum:'고운돋움',fHand:'종호서체',fontKeep:'종호서체는 이 앱을 만든 사람의 손글씨예요. 서체 이름은 바꾸지 말아 주세요.',fGothic:'나눔고딕',fPen:'나눔펜',fontPrev:'오늘은 하늘이 맑고 바람이 시원했다. 2026',fontWait:'글씨체를 받고 있어요. 처음 한 번만 조금 걸려요.',fontFail:'글씨체를 받지 못했어요. 인터넷에 연결한 뒤 다시 골라 주세요.',paperL:'종이',pLined:'줄노트',pGrid:'모눈',pPlain:'무지',pKraft:'크라프트',startL:'시작 연도',spanL:'기간',spanOpt:n=>n===5?'5년 (기본)':`${n}년`,badYear:'1900년부터 2100년 사이의 연도를 넣어 주세요',startOpt:y=>`${y}년부터`,
  backupH:'백업',backupSave:'백업 파일 저장',restore:'백업에서 불러오기',backupNote:'글과 그림, 사진은 이 기기 안에만 저장돼요. 백업 파일을 iCloud Drive 같은 곳에 저장해 두면 폰을 바꿔도 이어 쓸 수 있어요.',
  backupReady:'백업 파일이 준비됐어요.',restoreDone:'백업에서 불러왔어요',restoreFail:'백업 파일을 읽지 못했어요',
  installH:'홈 화면에 설치',installNote:'아이폰·아이패드: Safari에서 공유 버튼을 누르고 “홈 화면에 추가”를 고르세요. 앱처럼 열리고 인터넷이 없어도 써져요.',
@@ -475,7 +475,7 @@ const D={ko:{
  linen:'Linen',embroidery:'Embroidered',cork:'Cork',band:'Band',navy:'Navy',burgundy:'Burgundy',forest:'Forest green',charcoal:'Charcoal',beige:'Beige',
  pinH:'Passcode',pinMake:'Set passcode',pinChange:'Change passcode',pinOff:'Turn off passcode',pinNote:"Asks for your passcode when you open the app or come back to it. If you forget it, you can't open your diary, so keep it safe.",
  remH:'Daily reminder',remL:'Reminder',on:'On',off:'Off',timeL:'Time',remNote:"If you haven't written by this time, the app reminds you when you open it. To be reminded while the app is closed, add a daily repeating reminder in your phone's Reminders app.",
- paperH:'Paper',fontL:'Font',fBatang:'Gowun Batang',fDodum:'Gowun Dodum',fHand:'Jongho Seoche',fontKeep:'Jongho Seoche (종호서체) is the app maker’s own handwriting. Please do not rename the font.',fGaegu:'Gaegu',fontPrev:'The sky was clear and the wind felt cool. 2026',fontWait:'Getting the font. This only takes a moment the first time.',fontFail:'Could not get the font. Connect to the internet and pick it again.',paperL:'Paper',pLined:'Lined',pGrid:'Grid',pPlain:'Plain',pKraft:'Kraft',startL:'Start year',spanL:'Length',spanOpt:n=>n===5?'5 years (default)':n===1?'1 year':`${n} years`,badYear:'Enter a year between 1900 and 2100',startOpt:y=>`From ${y}`,
+ paperH:'Paper',fontL:'Font',fDodum:'Gowun Dodum',fHand:'Jongho Seoche',fontKeep:'Jongho Seoche (종호서체) is the app maker’s own handwriting. Please do not rename the font.',fGothic:'Nanum Gothic',fPen:'Nanum Pen',fontPrev:'The sky was clear and the wind felt cool. 2026',fontWait:'Getting the font. This only takes a moment the first time.',fontFail:'Could not get the font. Connect to the internet and pick it again.',paperL:'Paper',pLined:'Lined',pGrid:'Grid',pPlain:'Plain',pKraft:'Kraft',startL:'Start year',spanL:'Length',spanOpt:n=>n===5?'5 years (default)':n===1?'1 year':`${n} years`,badYear:'Enter a year between 1900 and 2100',startOpt:y=>`From ${y}`,
  backupH:'Backup',backupSave:'Save backup',restore:'Restore backup',backupNote:'Your words, drawings and photos are stored only on this device. Keep a backup file in iCloud Drive or similar so you can continue on a new phone.',
  backupReady:'Your backup file is ready.',restoreDone:'Restored from backup',restoreFail:"Couldn't read that backup file",
  installH:'Add to Home Screen',installNote:'iPhone and iPad: in Safari, tap Share, then “Add to Home Screen”. It opens like an app and works offline.',
@@ -494,17 +494,17 @@ function applyI18n(){
  $('#cvTitle').placeholder=t('defaultTitle',S.years);
  $('#hlBar .x').textContent=t('done');
  $('#cvStyles').innerHTML=STYLES.map(k=>`<button class="tb" data-s="${k}">${t(k)}</button>`).join('');
- $('#fonts').innerHTML=Object.entries(FONTS).map(([k,f])=>`<button class="tb" data-f="${k}" style="font-family:'${f.name||f.fam}'">${t(f.t)}</button>`).join('');markFont();
+ $('#fonts').innerHTML=Object.entries(FONTS).map(([k,f])=>`<button class="tb" data-f="${k}" style="font-family:'${f.name||f.fam}'${f.k?`;font-size:${17*f.k}px`:''}">${t(f.t)}</button>`).join('');markFont();
  $('#cvCols').innerHTML=COVERS.map(([n,c])=>`<button class="sw" style="--c:${c}" data-c="${c}" aria-label="${t(n)}"></button>`).join('');
 }
 
 /* ---- 글씨체 ---- */
-const FONTS={batang:{fam:'Gowun Batang',t:'fBatang'},dodum:{fam:'Gowun Dodum',t:'fDodum'},hand:{fam:'Jongho Seoche',name:'Jongho Name',t:'fHand'},gaegu:{fam:'Gaegu',t:'fGaegu'}};
-const fontKey=()=>FONTS[S.font]?S.font:'batang';
+const FONTS={dodum:{fam:'Gowun Dodum',t:'fDodum'},gothic:{fam:'Nanum Gothic',t:'fGothic'},hand:{fam:'Jongho Seoche',name:'Jongho Name',t:'fHand'},pen:{fam:'Nanum Pen Script',t:'fPen',k:1.3}};
+const fontKey=()=>FONTS[S.font]?S.font:'dodum';
 const OF="'Gowun Dodum',sans-serif"; // 날짜·날씨·제목 등 일기 내용이 아닌 글자
-let BF="'Gowun Batang',serif";
+let BF=OF,FS=1; // 일기 글씨체와 크기 배율(나눔펜은 원래 작아서 키움)
 function markFont(){document.querySelectorAll('#fonts .tb').forEach(b=>{const on=b.dataset.f===fontKey();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('#fontKeep').hidden=fontKey()!=='hand'}
-function setFont(){const f=FONTS[fontKey()].fam;BF=`'${f}','Gowun Batang',serif`;document.documentElement.style.setProperty('--df',`'${f}'`);markFont()}
+function setFont(){const{fam:f,k=1}=FONTS[fontKey()];FS=k;BF=`'${f}',${OF}`;const d=document.documentElement.style;d.setProperty('--df',`'${f}'`);d.setProperty('--fs',k);markFont()}
 // 한글 웹글꼴은 글자 묶음별로 나뉘어 있어서, 실제로 쓸 글자를 넘겨야 모두 받아진다
 const loadFont=txt=>{const f=FONTS[fontKey()].fam,u=[...new Set(txt+'0123456789/·°')].join('');return Promise.all([document.fonts.load(`40px '${f}'`,u),document.fonts.load(`700 40px '${f}'`,u)]).then(a=>{if(!a[0].length)throw 0})};
 
@@ -1030,7 +1030,7 @@ function lineGeo(e,cw){const tw=cw*.875,f=cw*.042;if(!(e&&e.photo))return()=>[0,
  return i=>{const a=T0+i*2*.042,b=a+2*.042;if(a<g.bot&&b>g.t1){const rw=tw-g.w*cw;if(rw<cw*.12)return[0,-1];return g.left?[g.w*cw,rw]:[0,rw]}return[0,tw]}}
 const hasContent=e=>e&&((e.text&&e.text.trim())||e.photo);
 const PW=1240,M=100,BOOK={a5:[148,210],us55:[139.7,215.9],us6:[152.4,228.6]};let PH=1760;const PAPER=()=>S.paper==='kraft'?'#d9c49f':'#fcfaf4';
-function blockLines(c,e,cw){c.font=`${cw*.042}px ${BF}`;const lg=lineGeo(e,cw);return{lg,LI:e.text?wrapIdx(c,e.text,i=>lg(i)[1]):[]}}
+function blockLines(c,e,cw){c.font=`${cw*.042*FS}px ${BF}`;const lg=lineGeo(e,cw);return{lg,LI:e.text?wrapIdx(c,e.text,i=>lg(i)[1]):[]}}
 function partH(e,cw,a,b,first,last){const f=cw*.042;
  if(first){const base=cw*.19+(last?Math.max(6*f,(b-a)*2*f):(b-a)*2*f)+cw*.055;return e.photo?Math.max(base,(bbox(posOf(e,0)).b+.04)*cw):base}
  return cw*.075+(b-a)*2*f+cw*.045}
@@ -1049,7 +1049,7 @@ async function drawBlock(c,x,y0,cw,yr,e,md,P){
  c.fillStyle='#2a2c31';c.textBaseline='alphabetic';
  if(!hasContent(e)){c.font=`700 ${cw*.045}px ${OF}`;c.fillText(String(yr),x+pl,y0+h*.65);c.font=`${cw*.032}px ${OF}`;c.fillStyle='#9a9488';c.fillText(wd?wd+' · '+t('emptyBlock'):t('noDay'),x+pl+cw*.13,y0+h*.65);return h}
  if(!P.first){c.font=`700 ${cw*.04}px ${OF}`;c.fillStyle='#8a8478';c.fillText(`${yr} ${mm}/${dd}${t('cont')}`,x+pl,y0+cw*.055);
-  const lg=BL.lg,LI=BL.LI,ty=y0+cw*.075;c.font=`${f}px ${BF}`;
+  const lg=BL.lg,LI=BL.LI,ty=y0+cw*.075;c.font=`${f*FS}px ${BF}`;
   if(S.paper==='lined'){c.fillStyle='rgba(50,80,150,.2)';for(let k=1;k<=P.b-P.a;k++)c.fillRect(x+pl,ty+k*2*f-1,tw,1)}
   drawLines(c,e,LI,lg,P.a,P.b,x+pl,i=>ty+(i-P.a)*2*f,f);return h}
  const hb=y0+cw*.045+cw*.1;
@@ -1061,7 +1061,7 @@ async function drawBlock(c,x,y0,cw,yr,e,md,P){
  c.fillStyle='#00000022';c.fillRect(x+pl,y0+cw*.045+cw*.115-1,tw,1);
  let ty=y0+cw*.045+cw*.115+cw*.03;
 const ph=e.photo?await loadImg(e.photo):null;
- c.font=`${f}px ${BF}`;
+ c.font=`${f*FS}px ${BF}`;
  const lg=BL.lg,LI=BL.LI,th=P.last?Math.max(6*f,P.b*2*f):P.b*2*f;
  if(S.paper==='lined'){c.fillStyle='rgba(50,80,150,.2)';for(let i=1;i*2*f<=th+1;i++)c.fillRect(x+pl,ty+i*2*f-1,tw,1)}
  drawLines(c,e,LI,lg,0,P.b,x+pl,i=>ty+i*2*f,f);
