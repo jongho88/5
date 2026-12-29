@@ -82,7 +82,7 @@ select:focus,input:focus{outline:none}
 .nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;max-width:620px;margin:0 auto;padding:6px 8px 0}
 .nav>button{height:48px;border:0;background:none;font-size:30px;line-height:1;border-radius:50%;cursor:pointer}
 .date{position:relative;text-align:center}
-.date .h1{margin:0;font:700 30px/1.1 'Gowun Batang',serif}
+.date .h1{margin:0;font:700 30px/1.1 'Gowun Dodum',sans-serif}
 .date small{display:block;font-size:13px;color:var(--mute)}
 .dpick{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:2px 10px;border-radius:12px;cursor:pointer;color:inherit}
 .dpick:active{background:var(--chip)}
@@ -97,7 +97,7 @@ select:focus,input:focus{outline:none}
 .chead{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
 .chead button{height:44px;border:0;background:none;cursor:pointer;color:inherit;border-radius:22px}
 .chead>button:first-child,.chead>button:last-child{font-size:26px}
-#cTitle{font:700 20px 'Gowun Batang',serif;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#cTitle{font:700 20px 'Gowun Dodum',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 #cTitle svg{width:14px;height:14px;transition:transform .2s}
 #cal.mo #cTitle svg{transform:rotate(180deg)}
 .cweek,.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
@@ -164,7 +164,7 @@ main{max-width:620px;margin:0 auto;padding:6px 14px 40px}
 .card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 [data-paper=kraft] .card{background:#d9c49f}
 [data-paper=kraft] .card::before{opacity:.5}
-.in{position:relative;z-index:1;padding:4.5cqw 5.5cqw 5.5cqw 7cqw;font:4.2cqw/1.9 var(--df,'Gowun Batang'),'Gowun Batang',serif}
+.in{position:relative;z-index:1;padding:4.5cqw 5.5cqw 5.5cqw 7cqw;font:4.2cqw/1.9 'Gowun Dodum',system-ui,sans-serif}
 [data-paper=grid] .in{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:1em 1em}
 .hd{display:flex;align-items:center;gap:2.4cqw;height:11.5cqw;border-bottom:1px solid #00000022;padding-bottom:1.5cqw;margin-bottom:3cqw}
 .yr{font-size:7cqw;font-weight:700;line-height:1}
@@ -186,7 +186,7 @@ span.wx{cursor:default}
 .wxp p{flex-basis:100%;margin:0 0 1cqw;color:#8a8478;font-size:3cqw;line-height:1.4}
 .wxp button{display:flex;align-items:center;gap:1cqw;min-height:44px;padding:0 2.4cqw;border:1px solid #0002;border-radius:22px;background:#fff;color:#2a2c31;font:inherit;cursor:pointer}
 .wxp svg{width:5cqw;height:5cqw}
-.tx{display:block;border:0;background:transparent;color:inherit;font:inherit;line-height:2;padding:0;margin:0;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;min-height:6em;-webkit-user-select:text;user-select:text}
+.tx{display:block;border:0;background:transparent;color:inherit;font:inherit;font-family:var(--df,'Gowun Batang'),'Gowun Batang',serif;line-height:2;padding:0;margin:0;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;min-height:6em;-webkit-user-select:text;user-select:text}
 .tx[contenteditable]:empty::before{content:attr(data-ph);color:#a8a191;pointer-events:none}
 .fsp,.ffl{display:block}
 ::highlight(hl-ed){text-decoration-line:underline;text-decoration-thickness:.5px;text-underline-offset:3px;text-decoration-color:#2a2c3199}
@@ -208,7 +208,7 @@ body.hlmode #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 body.hlmode .tx{cursor:crosshair;touch-action:none;-webkit-touch-callout:none}
 ::highlight(hl-prev){background-color:rgba(255,222,40,.45)}
 ::highlight(hl-del){background-color:rgba(120,120,120,.3)}
-.tx.empty{color:#a8a191}
+.tx.empty{color:#a8a191}.tx.empty,.tx[contenteditable]:empty::before{font-family:'Gowun Dodum',system-ui,sans-serif}
 [data-paper=lined] .tx{background-image:repeating-linear-gradient(transparent 0 calc(2em - 1px),var(--line) calc(2em - 1px) 2em)}
 .pola{position:absolute;z-index:1;left:calc(var(--x)*100cqw);top:calc(var(--y)*100cqw);width:calc(var(--w,.32)*100cqw);background:#fff;padding:calc(var(--w,.32)*5.94cqw) calc(var(--w,.32)*5.94cqw) calc(var(--w,.32)*21.9cqw);transform:rotate(var(--r,0deg));box-shadow:0 .4cqw 1.2cqw #0003,0 2cqw 4cqw -2cqw #0004;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .15s,box-shadow .15s}
 .pola .pim{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#eee}
@@ -235,11 +235,10 @@ body.pen body.pen.pencil </style>
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .scard label.frow,.scard .frow{display:grid;grid-template-columns:6.5em minmax(0,1fr);align-items:start;gap:8px}.frow>span:first-child{padding-top:9px}
 #fonts .tb{font-size:17px;border:1px solid light-dark(#0002,#fff3)}
-[data-font=hand] .yr{font-size:5.4cqw}[data-font=hand] .md{font-size:4cqw;margin-left:0}[data-font=hand] .hd{gap:1.8cqw}[data-font=hand] .hd>.yr,[data-font=hand] .hd>.md{flex:none}[lang=en][data-font=hand] .yr{font-size:4.8cqw}[lang=en][data-font=hand] .md{font-size:3.5cqw}[lang=en][data-font=hand] :is(.wd,.wx,.cam){font-size:3cqw}
 .scard #fontPrev{margin:0;padding:12px 14px;border-radius:10px;background:#fcfaf4;color:#2a2c31;font:18px/1.8 var(--df,'Gowun Batang'),'Gowun Batang',serif}
 .sheet{position:fixed;inset:0;z-index:30;background:var(--desk);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .shead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:620px;margin:0 auto;padding:10px 16px;background:color-mix(in srgb,var(--desk) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.shead h2{margin:0;font:700 24px/1.2 'Gowun Batang',serif}
+.shead h2{margin:0;font:700 24px/1.2 'Gowun Dodum',sans-serif}
 .shead .tb{background:var(--ink);color:var(--desk)}
 .sbody{max-width:620px;margin:0 auto;padding:4px 14px 40px;display:grid;gap:14px}
 .scard{background:light-dark(#fffdf8,#1f2227);border-radius:16px;padding:18px 16px;display:grid;gap:12px;box-shadow:0 1px 0 #0000000d}
@@ -502,9 +501,10 @@ function applyI18n(){
 /* ---- 글씨체 ---- */
 const FONTS={batang:{fam:'Gowun Batang',t:'fBatang'},dodum:{fam:'Gowun Dodum',t:'fDodum'},hand:{fam:'Jongho Seoche',name:'Jongho Name',t:'fHand'},gaegu:{fam:'Gaegu',t:'fGaegu'}};
 const fontKey=()=>FONTS[S.font]?S.font:'batang';
+const OF="'Gowun Dodum',sans-serif"; // 날짜·날씨·제목 등 일기 내용이 아닌 글자
 let BF="'Gowun Batang',serif";
 function markFont(){document.querySelectorAll('#fonts .tb').forEach(b=>{const on=b.dataset.f===fontKey();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('#fontKeep').hidden=fontKey()!=='hand'}
-function setFont(){const f=FONTS[fontKey()].fam;BF=`'${f}','Gowun Batang',serif`;document.documentElement.style.setProperty('--df',`'${f}'`);document.documentElement.dataset.font=fontKey();markFont()}
+function setFont(){const f=FONTS[fontKey()].fam;BF=`'${f}','Gowun Batang',serif`;document.documentElement.style.setProperty('--df',`'${f}'`);markFont()}
 // 한글 웹글꼴은 글자 묶음별로 나뉘어 있어서, 실제로 쓸 글자를 넘겨야 모두 받아진다
 const loadFont=txt=>{const f=FONTS[fontKey()].fam,u=[...new Set(txt+'0123456789/·°')].join('');return Promise.all([document.fonts.load(`40px '${f}'`,u),document.fonts.load(`700 40px '${f}'`,u)]).then(a=>{if(!a[0].length)throw 0})};
 
@@ -1047,17 +1047,17 @@ async function drawBlock(c,x,y0,cw,yr,e,md,P){
  c.save();c.fillStyle=PAPER();c.shadowColor='#0002';c.shadowBlur=cw*.02;c.shadowOffsetY=cw*.006;c.fillRect(x,y0,cw,h);c.restore();
  const wd=(mm===2&&dd===29&&!leap(yr))?'':t('wd')[new Date(yr,mm-1,dd).getDay()];
  c.fillStyle='#2a2c31';c.textBaseline='alphabetic';
- if(!hasContent(e)){c.font=`700 ${cw*.045}px ${BF}`;c.fillText(String(yr),x+pl,y0+h*.65);c.font=`${cw*.032}px ${BF}`;c.fillStyle='#9a9488';c.fillText(wd?wd+' · '+t('emptyBlock'):t('noDay'),x+pl+cw*.13,y0+h*.65);return h}
- if(!P.first){c.font=`700 ${cw*.04}px ${BF}`;c.fillStyle='#8a8478';c.fillText(`${yr} ${mm}/${dd}${t('cont')}`,x+pl,y0+cw*.055);
+ if(!hasContent(e)){c.font=`700 ${cw*.045}px ${OF}`;c.fillText(String(yr),x+pl,y0+h*.65);c.font=`${cw*.032}px ${OF}`;c.fillStyle='#9a9488';c.fillText(wd?wd+' · '+t('emptyBlock'):t('noDay'),x+pl+cw*.13,y0+h*.65);return h}
+ if(!P.first){c.font=`700 ${cw*.04}px ${OF}`;c.fillStyle='#8a8478';c.fillText(`${yr} ${mm}/${dd}${t('cont')}`,x+pl,y0+cw*.055);
   const lg=BL.lg,LI=BL.LI,ty=y0+cw*.075;c.font=`${f}px ${BF}`;
   if(S.paper==='lined'){c.fillStyle='rgba(50,80,150,.2)';for(let k=1;k<=P.b-P.a;k++)c.fillRect(x+pl,ty+k*2*f-1,tw,1)}
   drawLines(c,e,LI,lg,P.a,P.b,x+pl,i=>ty+(i-P.a)*2*f,f);return h}
  const hb=y0+cw*.045+cw*.1;
- const hk=fontKey()==='hand'?.8:1;c.font=`700 ${cw*.07*hk}px ${BF}`;c.fillText(String(yr),x+pl,hb-cw*.012);
+ c.font=`700 ${cw*.07}px ${OF}`;c.fillText(String(yr),x+pl,hb-cw*.012);
  const yw=c.measureText(String(yr)).width;
- c.font=`700 ${cw*.046*(hk<1?.88:1)}px ${BF}`;const mdt=`${mm}/${dd}`;c.fillText(mdt,x+pl+yw+cw*.018,hb-cw*.012);const mw=c.measureText(mdt).width;
- c.font=`${cw*.036}px ${BF}`;c.fillStyle='#6b6559';c.fillText(wd,x+pl+yw+cw*.018+mw+cw*.024,hb-cw*.014);
- if(e.weather&&WX[e.weather]){c.font=`${cw*.035}px ${BF}`;c.fillStyle='#4a4d55';c.textAlign='right';c.fillText(wxText(e),x+cw-cw*.055,hb-cw*.014);c.textAlign='left'}
+ c.font=`700 ${cw*.046}px ${OF}`;const mdt=`${mm}/${dd}`;c.fillText(mdt,x+pl+yw+cw*.018,hb-cw*.012);const mw=c.measureText(mdt).width;
+ c.font=`${cw*.036}px ${OF}`;c.fillStyle='#6b6559';c.fillText(wd,x+pl+yw+cw*.018+mw+cw*.024,hb-cw*.014);
+ if(e.weather&&WX[e.weather]){c.font=`${cw*.035}px ${OF}`;c.fillStyle='#4a4d55';c.textAlign='right';c.fillText(wxText(e),x+cw-cw*.055,hb-cw*.014);c.textAlign='left'}
  c.fillStyle='#00000022';c.fillRect(x+pl,y0+cw*.045+cw*.115-1,tw,1);
  let ty=y0+cw*.045+cw*.115+cw*.03;
 const ph=e.photo?await loadImg(e.photo):null;
@@ -1081,7 +1081,9 @@ async function makeBook(print){
   for(const k of await keys()){const y=+k.slice(0,4),md=k.slice(5);if(!ys.includes(y))continue;const e=await get(k);if(hasContent(e))(G[md]||(G[md]={}))[y]=e}
   const mds=Object.keys(G).sort();
   if(!mds.length){msg.textContent=t('noEntries');return}
-  try{await loadFont(mds.map(m=>Object.values(G[m]).map(e=>e.text||'').join('')).join('')+t('fontPrev')+t('wd').join('')+t('cont')+t('emptyBlock')+t('noDay')+Object.keys(WX).map(k=>t(k)).join('')+t('date',1,1)+t('back',S.start,lastY(),S.years))}catch(e){}
+  const ot=t('fontPrev')+t('wd').join('')+t('cont')+t('emptyBlock')+t('noDay')+Object.keys(WX).map(k=>t(k)).join('')+t('date',1,1)+t('back',S.start,lastY(),S.years)+'0123456789/·°';
+  try{await Promise.all([document.fonts.load("40px 'Gowun Dodum'",ot),document.fonts.load("700 40px 'Gowun Dodum'",ot)])}catch(e){}
+  try{await loadFont(mds.map(m=>Object.values(G[m]).map(e=>e.text||'').join('')).join(''))}catch(e){}
   const[bw,bh]=BOOK[S.bookSize]||BOOK.a5;PH=Math.round(PW*bh/bw);
   const pdf=new window.jspdf.jsPDF({unit:'mm',format:[bw,bh],orientation:'portrait',compress:true});
   const pxW=Math.round(bw/25.4*300),K=pxW/PW,cv=document.createElement('canvas');cv.width=pxW;cv.height=Math.round(PH*K);const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);
@@ -1094,7 +1096,7 @@ async function makeBook(print){
    const md=mds[i],[mm,dd]=md.split('-').map(Number);
    let cont=false,yPos;
    const startPage=()=>{c.fillStyle=print?'#ffffff':PAPER();c.fillRect(0,0,PW,PH);
-    c.fillStyle='#2a2c31';c.font=`700 64px ${BF}`;c.fillText(t('date',mm,dd)+(cont?t('cont'):''),MM,MM+60);
+    c.fillStyle='#2a2c31';c.font=`700 64px ${OF}`;c.fillText(t('date',mm,dd)+(cont?t('cont'):''),MM,MM+60);
     c.fillStyle='#00000030';c.fillRect(MM,MM+90,cw,2);yPos=MM+130};
    startPage();
    const top0=()=>yPos<=MM+131,newPage=()=>{foot();add();cont=true;startPage()},f2=cw*.042*2;
@@ -1120,7 +1122,7 @@ async function makeBook(print){
   }
   if(print){while(pages<24||pages%2){c.fillStyle='#fff';c.fillRect(0,0,PW,PH);add()}}
   const bc=S.coverStyle==='cork'?'#c29767':S.cover;
-  if(!print){c.fillStyle=bc;c.fillRect(0,0,PW,PH);c.fillStyle=lum(bc)>.62||S.coverStyle==='cork'?'#5a4a30':'#f3ead6b0';c.textAlign='center';c.font=`40px ${BF}`;c.fillText(t('back',S.start,lastY(),S.years),PW/2,PH-200);c.textAlign='left';add()}
+  if(!print){c.fillStyle=bc;c.fillRect(0,0,PW,PH);c.fillStyle=lum(bc)>.62||S.coverStyle==='cork'?'#5a4a30':'#f3ead6b0';c.textAlign='center';c.font=`40px ${OF}`;c.fillText(t('back',S.start,lastY(),S.years),PW/2,PH-200);c.textAlign='left';add()}
   const name=`${ctitle().replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'5'} ${S.years===1?S.start:S.start+'-'+lastY()}.pdf`;
   msg.textContent=t('bookReady',pages);
   if(!print){offerFile(name,pdf.output('blob'),t('bookReady',pages));return}
