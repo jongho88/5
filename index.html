@@ -983,11 +983,13 @@ $('#prev').addEventListener('click',()=>go(-1));
 {const R=document.documentElement.style;
  const kbOpen=()=>{const a=document.activeElement,vv=window.visualViewport;return !!(vv&&a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))&&innerHeight-vv.height>100)};
  let lastH=0,tmr=0;
+ const size0=()=>{const vv=window.visualViewport;if(vv&&kbOpen()){const h=Math.round(vv.height);if(Math.abs(h-lastH)>2){lastH=h;R.setProperty('--vh',h+'px')}}};
  const size=()=>{const vv=window.visualViewport;if(kbOpen()){const h=Math.round(vv.height);if(Math.abs(h-lastH)>2){lastH=h;R.setProperty('--vh',h+'px')}}else if(lastH){lastH=0;R.removeProperty('--vh');R.removeProperty('--vt')}settle()};
- const settle=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const vv=window.visualViewport;if(lastH&&(scrollY||scrollX))scrollTo(0,0);const t=vv?Math.round(Math.max(0,vv.offsetTop)):0;if(t>2)R.setProperty('--vt',t+'px');else R.removeProperty('--vt')},160)};
+ let kbT=0;const align=()=>{const vv=window.visualViewport;if(scrollY||scrollX)scrollTo(0,0);const t=vv?Math.round(Math.max(0,vv.offsetTop)):0;if(t>2)R.setProperty('--vt',t+'px');else R.removeProperty('--vt')};
+ const settle=()=>{if(Date.now()-kbT<900){size0();align();return}clearTimeout(tmr);tmr=setTimeout(()=>{const vv=window.visualViewport;if(lastH&&(scrollY||scrollX))scrollTo(0,0);const t=vv?Math.round(Math.max(0,vv.offsetTop)):0;if(t>2)R.setProperty('--vt',t+'px');else R.removeProperty('--vt')},160)};
  size();addEventListener('resize',size);
- document.addEventListener('focusin',()=>setTimeout(size,60));document.addEventListener('focusout',()=>{setTimeout(size,60);setTimeout(()=>{if(!kbOpen()&&(scrollY||scrollX))scrollTo(0,0)},400)});
- if(window.visualViewport){visualViewport.addEventListener('resize',size);visualViewport.addEventListener('scroll',settle)}}
+ document.addEventListener('focusin',()=>{kbT=Date.now();setTimeout(size,60)});document.addEventListener('focusout',()=>{setTimeout(size,60);setTimeout(()=>{if(!kbOpen()&&(scrollY||scrollX))scrollTo(0,0)},400)});
+ if(window.visualViewport){visualViewport.addEventListener('resize',()=>{if(Date.now()-kbT<900){size0();align()}else size()});visualViewport.addEventListener('scroll',settle)}}
 /* 아이폰: 페이지 전체가 끌려 움직이지 않게 — 스크롤할 수 있는 영역 안에서만 스크롤 */
 {const canScroll=el=>{for(;el&&el!==document.body&&el!==document.documentElement;el=el.parentElement){if(el.scrollHeight>el.clientHeight+1){const o=getComputedStyle(el).overflowY;if(o==='auto'||o==='scroll')return el}}return null};
  document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const sc=canScroll(e.target);if(!sc)return;const max=sc.scrollHeight-sc.clientHeight;if(sc.scrollTop<=0)sc.scrollTop=1;else if(sc.scrollTop>=max)sc.scrollTop=max-1},{passive:true});
