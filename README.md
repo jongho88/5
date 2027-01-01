@@ -12,8 +12,8 @@
 
 아이폰·아이패드: Safari → 공유 → 홈 화면에 추가.
 
-## 종호서체 (jongho-1.woff2)
+## 종호체 (jongho-1.woff2)
 
-앱을 만든 사람의 손글씨로 만든 서체입니다. **서체 이름 ‘종호서체’는 바꾸지 마세요.**
+앱을 만든 사람의 손글씨로 만든 서체입니다. **서체 이름 ‘종호체’는 바꾸지 마세요.**
 
-Made from the app maker's own handwriting. **Please do not rename the font (Jongho Seoche, 종호서체).**
+Made from the app maker's own handwriting. **Please do not rename the font (Jongho-che, 종호체).**
