@@ -699,14 +699,15 @@ $('#cvTitle').addEventListener('input',e=>{S.title=e.target.value;saveS();paintC
 $('#cvName').addEventListener('input',e=>{S.name=e.target.value;saveS();paintCover()});
 
 /* ---- 일기 ---- */
-let ents={},MD='',obs=[],rt=0,UNL=null;
+let ents={},MD='',obs=[],rt=0,UNL=null,FY=tY;
+const fyOf=dt=>{const y=dt.getFullYear();return yrs().includes(y)?y:tY};
 const key=y=>y+'-'+MD;
 const leap=y=>(y%4===0&&y%100!==0)||y%400===0;
 const todayKey=()=>{const n=new Date();return`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`};
 function status(y,m,d){
  if(m===1&&d===29&&!leap(y))return'none';
  if(new Date(y,m,d)>today)return'future';
- return y===tY?'edit':'past';
+ return y===FY?'edit':'past';
 }
 function wxBtn(e,st){
  const w=e&&e.weather&&WX[e.weather];
@@ -752,8 +753,8 @@ function cardHTML(y,m,d){
  const hd=`<div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span>${lk?`<button class="unl" type="button" aria-label="${t('unlock')}">${PEN}</button>`:''}${cam}${wxBtn(e,lk?'past':st)}</div>`;
  let b='';
  if(st==='none')b=`<p class="note">${t('noLeap',y)}</p>`;
- else if(st==='future'&&y===tY)return`<section class="card future cury" data-y="${y}"><div class="in"><div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span></div><div class="tx"></div></div></section>`;
- else if(st==='future'||(st==='past'&&!(e&&((e.text||'').trim()||e.photo))))return`<section class="card ${st} slim${y<tY?' old':''}" data-y="${y}"><div class="in"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span></div></section>`;
+ else if(st==='future'&&y===FY)return`<section class="card future cury" data-y="${y}"><div class="in"><div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span></div><div class="tx"></div></div></section>`;
+ else if(st==='future'||(st==='past'&&!(e&&((e.text||'').trim()||e.photo))))return`<section class="card ${st} slim${y<FY?' old':''}" data-y="${y}"><div class="in"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span></div></section>`;
  else if(st==='past'||lk){
   b=pola(e,y,false)+floatsHTML(e,y)+savedVerse(e)+
     (e&&e.text?`<div class="tx">${esc(e.text)}</div>`:`<div class="tx empty">${t('empty')}</div>`);
@@ -763,12 +764,12 @@ function cardHTML(y,m,d){
    `<div class="tx" role="textbox" aria-multiline="true" contenteditable="true" data-ph="${t('placeholder')}" aria-label="${t('diaryOf',y)}"></div>`;
  }
  if(e&&e.ed&&(st==='past'||st==='edit'))b+=`<p class="edl">${PEN.replace('<svg','<svg style="width:1.1em;height:1.1em;vertical-align:-.15em;margin-right:.25em"')}${t('edited',+e.ed.slice(5,7),+e.ed.slice(8))}</p>`;
- return`<section class="card ${lk?'past mine':st}${st==='edit'&&!lk?' this':''}${y<tY?' old':''}" data-y="${y}"><div class="in"${e&&e.photo?` style="--mh:${mhOf(e)}"`:''}>${hd}${b}</div></section>`;
+ return`<section class="card ${lk?'past mine':st}${st==='edit'&&!lk?' this':''}${y<FY?' old':''}" data-y="${y}"><div class="in"${e&&e.photo?` style="--mh:${mhOf(e)}"`:''}>${hd}${b}</div></section>`;
 }
-const ordY=ys=>ys.includes(tY)?[tY,...ys.filter(y=>y<tY).reverse(),...ys.filter(y=>y>tY)]:ys;
+const ordY=ys=>ys.includes(FY)?[FY,...ys.filter(y=>y<FY).reverse(),...ys.filter(y=>y>FY)]:ys;
 async function dayHTML(dt){const m=dt.getMonth(),d=dt.getDate(),md=pad(m+1)+'-'+pad(d),ys=yrs(),es=await Promise.all(ys.map(y=>get(y+'-'+md)));
- const sMD=MD,sE=ents,sU=UNL;MD=md;ents={};ys.forEach((y,i)=>ents[y]=es[i]||null);UNL=null;let h='';const tx={};
- try{h=ordY(ys).map(y=>cardHTML(y,m,d)).join('');ys.forEach(y=>tx[y]=(ents[y]&&ents[y].text)||'')}finally{MD=sMD;ents=sE;UNL=sU}
+ const sMD=MD,sE=ents,sU=UNL,sF=FY;MD=md;FY=fyOf(dt);ents={};ys.forEach((y,i)=>ents[y]=es[i]||null);UNL=null;let h='';const tx={};
+ try{h=ordY(ys).map(y=>cardHTML(y,m,d)).join('');ys.forEach(y=>tx[y]=(ents[y]&&ents[y].text)||'')}finally{MD=sMD;ents=sE;UNL=sU;FY=sF}
  const box=document.createElement('div');box.innerHTML=h;box.querySelectorAll('.card').forEach(c=>{const el=c.querySelector('.tx[contenteditable]');if(el){el.removeAttribute('contenteditable');el.textContent=tx[+c.dataset.y]}});
  return box.innerHTML}
 let NB={L:null,R:null},nbT=0;
@@ -776,7 +777,7 @@ function prepNb(){clearTimeout(nbT);nbT=setTimeout(async()=>{const c0=cur.getTim
  const[hl,hr]=await Promise.all([dayHTML(a),dayHTML(b)]);if(cur.getTime()!==c0||!NB.L)return;NB.L.innerHTML=hl;NB.R.innerHTML=hr},120)}
 async function render(){
  const my=++rt,m=cur.getMonth(),d=cur.getDate();
- MD=pad(m+1)+'-'+pad(d);if(UNL&&UNL!==tY+'-'+MD)UNL=null;
+ MD=pad(m+1)+'-'+pad(d);FY=fyOf(cur);if(UNL&&UNL!==FY+'-'+MD)UNL=null;
  $('#dl').textContent=t('date',m+1,d);
  $('#ds').textContent=t('sub',S.start,lastY(),S.years);
  $('#today').hidden=cur.getTime()===today.getTime();
