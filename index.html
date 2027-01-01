@@ -300,6 +300,13 @@ body.pen body.pen.pencil </style>
   <div class="shead"><h2 id="setT" data-t="settings"></h2><button class="tb" data-close data-t="done"></button></div>
   <div class="sbody">
     <section class="scard">
+      <h3 data-t="installH"></h3>
+      <p data-t="installNote"></p>
+      <div class="btns"><a class="tb pri" id="guideBtn" href="guide.html" data-t="guideB" style="text-decoration:none;display:inline-flex;align-items:center"></a></div>
+      <p data-t="penNote"></p>
+      <p data-t="privacy"></p>
+    </section>
+    <section class="scard">
       <h3 data-t="diaryH"></h3>
       <label><span data-t="spanL"></span> <select id="span"><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option></select></label>
       <label><span data-t="startL"></span> <input type="number" id="start" inputmode="numeric" min="1900" max="2100" step="1"></label>
@@ -364,12 +371,6 @@ body.pen body.pen.pencil </style>
       <h3 data-t="backupH"></h3>
       <div class="btns"><button class="tb" id="bkup" data-t="backupSave"></button><button class="tb" id="txtOut" data-t="txtOut"></button><label class="tb" style="display:inline-flex;align-items:center"><span data-t="restore"></span><input type="file" id="restore" accept=".json,application/json" hidden></label></div>
       <p data-t="backupNote"></p>
-    </section>
-    <section class="scard">
-      <h3 data-t="installH"></h3>
-      <p data-t="installNote"></p>
-      <p data-t="penNote"></p>
-      <p data-t="privacy"></p>
     </section>
     <section class="scard">
       <h3 data-t="shareH"></h3>
@@ -475,7 +476,7 @@ const D={ko:{
  paperH:'종이',fontL:'글씨체',fDodum:'고운돋움',fHand:'종호서체',fontKeep:'종호서체는 이 앱을 만든 사람의 손글씨예요. 서체 이름은 바꾸지 말아 주세요.',fGothic:'나눔고딕',fPen:'나눔펜',fontPrev:'오늘은 하늘이 맑고 바람이 시원했다. 2026',fontWait:'글씨체를 받고 있어요. 처음 한 번만 조금 걸려요.',fontFail:'글씨체를 받지 못했어요. 인터넷에 연결한 뒤 다시 골라 주세요.',paperL:'종이',pLined:'줄노트',pGrid:'모눈',pPlain:'무지',pKraft:'크라프트',startL:'시작 연도',spanL:'기간',spanOpt:n=>n===5?'5년 (기본)':`${n}년`,badYear:'1900년부터 2100년 사이의 연도를 넣어 주세요',startOpt:y=>`${y}년부터`,
  backupH:'백업',backupSave:'백업 파일 저장',restore:'백업에서 불러오기',backupNote:'글과 그림, 사진은 이 기기 안에만 저장돼요. 백업 파일을 iCloud Drive 같은 곳에 저장해 두면 폰을 바꿔도 이어 쓸 수 있어요.',
  backupReady:'백업 파일이 준비됐어요.',restoreDone:'백업에서 불러왔어요',restoreFail:'백업 파일을 읽지 못했어요',
- installH:'홈 화면에 설치',installNote:'아이폰·아이패드: Safari에서 공유 버튼을 누르고 “홈 화면에 추가”를 고르세요. 앱처럼 열리고 인터넷이 없어도 써져요.',
+ installH:'홈 화면에 설치',installNote:'사파리에서 ⋯ → 공유 → “홈 화면에 추가”를 누르고, “웹 앱으로 열기”를 켠 채 추가하세요. 앱처럼 열리고 인터넷이 없어도 써져요. 자세한 방법과 다른 기능은 사용설명서에 있어요.',guideB:'사용설명서 보기',
  penNote:'위쪽 형광펜을 누른 뒤 글자를 손가락으로 쓸면 칠해져요. 지난해 글에도 칠할 수 있어요.',
  pencilToast:'Apple Pencil로 그려요. 손가락은 스크롤용이에요.',photoFail:'사진을 불러오지 못했어요',saveBtn:'저장하기',saved:'저장했어요',saveFail:'저장하지 못했어요',
  privacy:'일기는 서버로 보내지 않고 이 기기 안에만 저장돼요.',coffeeAsk:'이 앱이 마음에 드셨나요?',coffee:'커피 한 잔 사 주기'
@@ -516,7 +517,7 @@ const D={ko:{
  paperH:'Paper',fontL:'Font',fDodum:'Gowun Dodum',fHand:'Jongho Seoche',fontKeep:'Jongho Seoche (종호서체) is the app maker’s own handwriting. Please do not rename the font.',fGothic:'Nanum Gothic',fPen:'Nanum Pen',fontPrev:'The sky was clear and the wind felt cool. 2026',fontWait:'Getting the font. This only takes a moment the first time.',fontFail:'Could not get the font. Connect to the internet and pick it again.',paperL:'Paper',pLined:'Lined',pGrid:'Grid',pPlain:'Plain',pKraft:'Kraft',startL:'Start year',spanL:'Length',spanOpt:n=>n===5?'5 years (default)':n===1?'1 year':`${n} years`,badYear:'Enter a year between 1900 and 2100',startOpt:y=>`From ${y}`,
  backupH:'Backup',backupSave:'Save backup',restore:'Restore backup',backupNote:'Your words, drawings and photos are stored only on this device. Keep a backup file in iCloud Drive or similar so you can continue on a new phone.',
  backupReady:'Your backup file is ready.',restoreDone:'Restored from backup',restoreFail:"Couldn't read that backup file",
- installH:'Add to Home Screen',installNote:'iPhone and iPad: in Safari, tap Share, then “Add to Home Screen”. It opens like an app and works offline.',
+ installH:'Add to Home Screen',installNote:'In Safari, tap ⋯ → Share → “Add to Home Screen”, keep “Open as Web App” on, and tap Add. It opens like an app and works offline. The user guide has step-by-step help and explains every feature.',guideB:'Open user guide',
  penNote:'Tap Highlight at the top, then swipe across words. Works on past years too.',
  pencilToast:'Drawing with Apple Pencil. Your finger scrolls.',photoFail:"Couldn't load that photo",saveBtn:'Save',saved:'Saved',saveFail:"Couldn't save the file",
  privacy:'Your diary is never sent to a server. It stays on this device.',coffeeAsk:'Enjoying the app?',coffee:'Buy me a coffee'

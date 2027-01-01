@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>5 사용설명서</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#e6e0d4,#16181c);--ink:light-dark(#22252b,#ece8e1);--mute:light-dark(#6b6559,#a49d90);--card:light-dark(#fbf8f1,#202329);--line:light-dark(#0000001a,#ffffff18);--blue:#1f45b5;--gold:#b08a3c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:'Gowun Dodum',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.75;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:680px;margin:0 auto;padding:20px 16px 60px}
+header.hero{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
+header.hero img{width:56px;height:56px;border-radius:14px;box-shadow:0 2px 8px #0002}
+h1{font-family:'Gowun Batang',serif;font-size:26px;line-height:1.3;margin:0}
+.sub{margin:2px 0 0;color:var(--mute);font-size:14px}
+.lang{margin-left:auto;display:flex;gap:6px}
+.lang button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer}
+.lang button.on{background:var(--ink);color:var(--desk)}
+nav.toc{background:var(--card);border-radius:14px;padding:14px 18px;margin:0 0 18px;box-shadow:0 1px 3px #0001}
+nav.toc b{display:block;margin-bottom:4px}
+nav.toc ol{margin:0;padding-left:22px}
+nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--mute)}
+section{background:var(--card);border-radius:14px;padding:18px 18px 8px;margin:0 0 16px;box-shadow:0 1px 3px #0001;scroll-margin-top:12px}
+h2{font-family:'Gowun Batang',serif;font-size:20px;margin:0 0 10px;line-height:1.35}
+h3{font-size:16px;margin:16px 0 6px}
+p{margin:0 0 12px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 14px}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 10px 38px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;display:grid;place-items:center}
+ul{padding-left:20px;margin:0 0 12px}
+.k{display:inline-block;padding:0 7px;border:1px solid var(--line);border-radius:6px;background:light-dark(#fff,#2a2e35);font-size:14px;line-height:1.6;white-space:nowrap}
+.ic{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin:0 1px}
+.note{background:light-dark(#f3ecdc,#2a2a22);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:10px 12px;font-size:15px;margin:0 0 14px}
+.tip{color:var(--mute);font-size:14px}
+.back{display:inline-block;margin:6px 0 0;color:var(--blue);text-decoration:none;font-size:15px}
+footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
+[data-l]{display:none}
+html[lang=ko] [data-l=ko],html[lang=en] [data-l=en]{display:block}
+html[lang=ko] span[data-l=ko],html[lang=en] span[data-l=en]{display:inline}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></symbol>
+ <symbol id="i-vmore" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="19" r="1.8" fill="currentColor"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+<main>
+<header class="hero">
+ <img src="icon-192.png" alt="">
+ <div><h1><span data-l="ko">5 사용설명서</span><span data-l="en">5 — User Guide</span></h1>
+ <p class="sub"><span data-l="ko">해마다 같은 날, 지난 기록을 보며 쓰는 일기장</span><span data-l="en">A diary where you write each day while reading the same day from past years</span></p></div>
+ <div class="lang"><button type="button" data-set="ko">한국어</button><button type="button" data-set="en">English</button></div>
+</header>
+
+<!-- ============ 한국어 ============ -->
+<div data-l="ko">
+<nav class="toc"><b>차례</b><ol>
+ <li><a href="#k-install">홈 화면에 설치하기</a></li>
+ <li><a href="#k-start">처음 시작하기</a></li>
+ <li><a href="#k-write">일기 쓰기</a></li>
+ <li><a href="#k-move">날짜 넘기기</a></li>
+ <li><a href="#k-photo">사진</a></li>
+ <li><a href="#k-hl">형광펜</a></li>
+ <li><a href="#k-edit">지난 일기 수정하기</a></li>
+ <li><a href="#k-word">오늘의 한마디</a></li>
+ <li><a href="#k-backup">백업과 복원</a></li>
+ <li><a href="#k-book">PDF 책 만들기와 인쇄</a></li>
+ <li><a href="#k-more">비밀번호·알림·친구에게 알리기</a></li>
+ <li><a href="#k-faq">자주 묻는 질문</a></li>
+</ol></nav>
+
+<section id="k-install">
+<h2>1. 홈 화면에 설치하기</h2>
+<p>5는 앱스토어에서 받는 앱이 아니라, 인터넷 주소로 여는 <b>웹 앱</b>이에요. 한 번 홈 화면에 추가해 두면 일반 앱처럼 아이콘을 눌러 바로 열리고, 인터넷이 없을 때도 쓸 수 있어요.</p>
+<p>주소: <b>jongho88.github.io/5</b></p>
+
+<h3>아이폰 · 아이패드 — 사파리 (iOS 26 이후)</h3>
+<ol class="steps">
+ <li><b>사파리</b>를 열고 주소창에 <span class="k">jongho88.github.io/5</span>를 입력해 들어가요.</li>
+ <li>주소창 오른쪽(또는 화면 아래)의 <span class="k"><svg class="ic"><use href="#i-more"/></svg> 더 보기</span> 버튼을 눌러요.</li>
+ <li>나온 메뉴에서 <span class="k"><svg class="ic"><use href="#i-share"/></svg> 공유</span>를 눌러요. (영어: <i>Share</i>)</li>
+ <li>아래에서 위로 올라온 공유 화면을 위로 밀어 <span class="k"><svg class="ic"><use href="#i-plus"/></svg> 홈 화면에 추가</span>를 눌러요. (영어: <i>Add to Home Screen</i>)</li>
+ <li><b>웹 앱으로 열기</b>(영어: <i>Open as Web App</i>) 스위치가 <b>켜져 있는지</b> 확인해요. 꺼져 있으면 일반 사파리 창으로 열려서 앱처럼 쓰기 어려워요.</li>
+ <li>이름이 <b>5</b>로 되어 있는지 보고, 오른쪽 위 <span class="k">추가</span>(<i>Add</i>)를 눌러요.</li>
+ <li>홈 화면에 생긴 <b>5</b> 아이콘을 눌러 열어요. 이제부터는 늘 이 아이콘으로 여세요.</li>
+</ol>
+<div class="note">공유 화면에 <b>홈 화면에 추가</b>가 안 보이면, 맨 아래 <b>작업 편집</b>(<i>Edit Actions</i>)을 눌러 <b>홈 화면에 추가</b> 옆의 <b>+</b>를 누르면 목록에 나타나요.</div>
+
+<h3>아이폰 — 예전 iOS (iOS 18 이하)</h3>
+<ol class="steps">
+ <li>사파리에서 <span class="k">jongho88.github.io/5</span>를 열어요.</li>
+ <li>화면 아래 가운데의 <span class="k"><svg class="ic"><use href="#i-share"/></svg></span> 공유 버튼(네모에서 화살표가 위로 나온 모양)을 눌러요.</li>
+ <li>아래로 내려 <span class="k">홈 화면에 추가</span>를 누르고, 오른쪽 위 <span class="k">추가</span>를 눌러요.</li>
+</ol>
+
+<h3>아이폰 — 크롬</h3>
+<ol class="steps">
+ <li><b>크롬</b>을 열고 <span class="k">jongho88.github.io/5</span>에 들어가요.</li>
+ <li>주소창 오른쪽의 <span class="k"><svg class="ic"><use href="#i-share"/></svg></span> 공유 버튼을 눌러요. (안 보이면 아래쪽 <span class="k"><svg class="ic"><use href="#i-more"/></svg></span> → <b>공유</b>)</li>
+ <li>공유 화면에서 <span class="k">홈 화면에 추가</span>를 누르고 <span class="k">추가</span>를 눌러요.</li>
+</ol>
+<p class="tip">아이폰에서는 사파리로 추가하는 걸 권해요. 크롬으로 추가해도 잘 열리지만, 아이폰이 웹 앱을 가장 잘 지원하는 건 사파리예요.</p>
+
+<h3>안드로이드 — 크롬</h3>
+<ol class="steps">
+ <li>크롬에서 <span class="k">jongho88.github.io/5</span>를 열어요.</li>
+ <li>오른쪽 위 <span class="k"><svg class="ic"><use href="#i-vmore"/></svg></span> 메뉴를 눌러요.</li>
+ <li><span class="k">홈 화면에 추가</span> 또는 <span class="k">앱 설치</span>를 누르고, <span class="k">설치</span>(또는 <b>추가</b>)를 눌러요.</li>
+</ol>
+
+<div class="note"><b>중요:</b> 일기는 <b>처음 연 곳</b>에 저장돼요. 사파리 창에서 쓴 일기와 홈 화면 아이콘으로 쓴 일기는 서로 따로 보관돼요. 그래서 <b>홈 화면에 추가한 뒤에는 늘 아이콘으로 열어서</b> 쓰세요. 이미 사파리에서 쓴 일기가 있다면, 사파리에서 <b>설정 → 백업 파일 저장</b>을 한 뒤 아이콘으로 연 앱에서 <b>백업에서 불러오기</b>를 하면 옮겨져요.</div>
+</section>
+
+<section id="k-start">
+<h2>2. 처음 시작하기</h2>
+<ol class="steps">
+ <li>앱을 열면 일기장 표지가 나와요. 표지를 누르면 펼쳐져요.</li>
+ <li>오른쪽 위 <b>설정</b>을 눌러 <b>시작 연도</b>와 <b>몇 년짜리 일기장</b>(1~5년, 기본 5년)으로 쓸지 정해요.</li>
+ <li>같은 곳에서 <b>일기장 제목</b>, <b>이름</b>, <b>표지 디자인</b>, <b>종이</b>(줄, 모눈, 무지, 크라프트), <b>글씨체</b>를 고를 수 있어요.</li>
+</ol>
+</section>
+
+<section id="k-write">
+<h2>3. 일기 쓰기</h2>
+<ul>
+ <li>맨 위 파란 연도의 큰 칸이 <b>오늘 칸</b>이에요. 눌러서 바로 쓰면 되고, 저장 버튼 없이 <b>쓰는 대로 자동 저장</b>돼요.</li>
+ <li><b>날짜와 요일, 날씨</b>는 자동으로 채워져요. 날씨는 처음에 위치 사용을 허용해야 나와요. 날씨를 눌러 직접 바꿀 수도 있어요.</li>
+ <li>아래쪽에는 <b>같은 날짜의 지난해 일기</b>가 보여요. 지난해를 읽으며 오늘을 쓰는 게 이 일기장의 핵심이에요. 내용이 없는 해는 날짜 한 줄로만 보여요.</li>
+ <li><b>말로 쓰기:</b> 키보드 아래쪽의 마이크 버튼을 누르고 말하면 글로 바뀌어요.</li>
+</ul>
+</section>
+
+<section id="k-move">
+<h2>4. 날짜 넘기기</h2>
+<ul>
+ <li><b>옆으로 밀기:</b> 화면을 오른쪽으로 밀면 전날, 왼쪽으로 밀면 다음 날이에요. 옆에서 다음 장이 따라 나와요.</li>
+ <li><b>날짜 고르기:</b> 맨 위 날짜(예: 1월 1일 ⌄)를 누르면 달력이 열려요. 점이 찍힌 날은 일기를 쓴 날이에요.</li>
+ <li><b>오늘로:</b> 다른 날짜를 보고 있을 때 맨 왼쪽에 생기는 <b>오늘로</b>를 누르면 오늘로 돌아와요.</li>
+</ul>
+</section>
+
+<section id="k-photo">
+<h2>5. 사진</h2>
+<ul>
+ <li>오늘 칸 오른쪽 위 <b>사진</b>을 눌러 사진을 넣어요. 폴라로이드처럼 붙고, 글은 사진을 피해 흘러요.</li>
+ <li><b>크게 보기:</b> 사진을 한 번 누르면 화면 가득 크게 보여요. 아무 데나 누르면 닫혀요.</li>
+ <li><b>옮기기·크기·각도:</b> 사진을 <b>길게 누르면</b> 편집 모드가 돼요. 한 손가락으로 옮기고, 두 손가락으로 크기와 각도를 바꿔요. 위에 뜨는 <b>왼쪽 · 오른쪽 · 크게</b>로 한 번에 배치할 수도 있어요.</li>
+ <li><b>사진 맞추기:</b> 편집 모드에서 <b>사진 맞추기</b>를 누르면, 틀은 그대로 두고 틀 안의 사진만 옮기거나 확대할 수 있어요.</li>
+ <li><b>완료</b>를 누르거나 바깥을 누르면 저장돼요. 사진을 빼려면 <b>✕</b>를 눌러요.</li>
+</ul>
+</section>
+
+<section id="k-hl">
+<h2>6. 형광펜</h2>
+<ol class="steps">
+ <li>위쪽 <b>형광펜</b>을 눌러요. 아래에 색 고르기가 나와요.</li>
+ <li>칠하고 싶은 글자를 손가락으로 <b>쓱 문지르거나</b>, 낱말을 <b>톡</b> 눌러요.</li>
+ <li>칠한 곳을 다시 누르면 지워져요. 다 했으면 <b>완료</b>를 눌러요.</li>
+</ol>
+<p class="tip">지난해 일기에도 칠할 수 있어요.</p>
+</section>
+
+<section id="k-edit">
+<h2>7. 지난 일기 수정하기</h2>
+<p>일기는 그날의 기록이라서, <b>어제부터는 쉽게 바뀌지 않게 잠겨</b> 있어요.</p>
+<ol class="steps">
+ <li>고치고 싶은 날로 가서 날짜 옆의 <span class="k"><svg class="ic"><use href="#i-pen"/></svg></span> 연필 버튼을 눌러요.</li>
+ <li>글을 고쳐요. 새로 쓰거나 바꾼 낱말에는 <b>얇은 밑줄</b>이 남아요.</li>
+ <li>카드 아래에 <b>“○월 ○일 수정”</b>이 표시돼요. 다른 날짜로 넘어가면 다시 잠겨요.</li>
+</ol>
+<p class="tip">못 쓰고 지나간 빈 날은 잠기지 않아서 나중에라도 바로 채울 수 있어요. 작년 이전의 일기는 고칠 수 없어요.</p>
+</section>
+
+<section id="k-word">
+<h2>8. 오늘의 한마디</h2>
+<ul>
+ <li>오늘 칸이 비어 있으면 <b>성경 말씀, 명언, 위로의 말, 공감의 말</b> 중 하나가 나와요.</li>
+ <li>마음에 들면 <b>저장</b>: 그날 일기 위에 작게 남아요. 맞지 않으면 <b>취소</b>: 오늘은 더 나오지 않아요.</li>
+ <li>저장한 말은 <b>설정 → 오늘의 한마디 → 저장한 말</b>에서 모아 볼 수 있어요. 작은 하트를 누르면 저장이 취소돼요.</li>
+ <li>같은 곳에서 보여 줄 종류(모두 섞어서 / 성경 말씀만 / 명언만 / 위로·공감의 말만)를 고르거나 끌 수 있어요.</li>
+</ul>
+</section>
+
+<section id="k-backup">
+<h2>9. 백업과 복원</h2>
+<p>일기는 <b>그 폰 안에만</b> 저장되고 서버로 보내지 않아요. 그래서 폰을 바꾸거나 앱을 지우면 같이 사라져요. <b>한 달에 한 번쯤 꼭 백업</b>해 두세요.</p>
+<ol class="steps">
+ <li><b>설정 → 백업 파일 저장</b>을 누르고, 아래에 뜨는 <b>저장하기</b>를 눌러요.</li>
+ <li>공유 화면에서 <b>파일에 저장</b>을 골라 <b>iCloud Drive</b>에 저장해요. (메일로 나에게 보내도 돼요.)</li>
+ <li>새 폰에서는 5를 홈 화면에 추가한 뒤 <b>설정 → 백업에서 불러오기</b>를 눌러 그 파일을 고르면 그대로 돌아와요.</li>
+</ol>
+<p class="tip"><b>글 내보내기 (텍스트)</b>를 누르면 글만 모은 .txt 파일도 만들 수 있어요.</p>
+</section>
+
+<section id="k-book">
+<h2>10. PDF 책 만들기와 인쇄</h2>
+<ul>
+ <li><b>설정 → 한 권의 책으로</b>에서 책 크기(A5, 5.5×8.5인치, 6×9인치)를 고르고 <b>PDF 책 만들기</b>를 눌러요. 표지와 뒤표지까지 한 권의 PDF가 만들어져요.</li>
+ <li>긴 일기는 다음 쪽으로 자연스럽게 이어져요.</li>
+ <li><b>설정 → 종이책으로 받기 → 인쇄용 파일 만들기</b>를 누르면 흰 속지와 표지 이미지가 따로 나와요. Lulu 같은 인쇄 업체에 올리면 진짜 책으로 받아볼 수 있어요.</li>
+</ul>
+</section>
+
+<section id="k-more">
+<h2>11. 비밀번호 · 알림 · 친구에게 알리기</h2>
+<ul>
+ <li><b>비밀번호:</b> 설정에서 숫자 4자리를 정하면, 앱을 열 때와 다른 앱에 갔다 올 때 물어요. 잊으면 열 수 없으니 꼭 기억하세요.</li>
+ <li><b>매일 알림:</b> 정한 시간이 지났는데 아직 안 썼으면 앱을 열 때 알려 줘요. 앱을 닫아 둔 동안에도 알림을 받으려면 아이폰 <b>미리 알림</b>에 매일 반복 알림을 만들어 두세요.</li>
+ <li><b>친구에게 알리기:</b> 설정 맨 아래에서 <b>카카오톡 보내기</b>, <b>QR 코드 보기</b>, <b>링크 복사</b>를 할 수 있어요. 친구가 폰 카메라로 QR 코드를 비추면 바로 열려요.</li>
+</ul>
+</section>
+
+<section id="k-faq">
+<h2>12. 자주 묻는 질문</h2>
+<h3>일기를 다른 사람이 볼 수 있나요?</h3>
+<p>아니요. 일기는 내 폰 안에만 있고, 어디로도 보내지 않아요.</p>
+<h3>키보드가 올라오면 화면이 위로 올라가요.</h3>
+<p>아이폰이 쓰는 줄을 보여 주려고 화면을 올리는 거예요. 키보드를 내리면 제자리로 와요.</p>
+<h3>새 기능이 안 보여요.</h3>
+<p>앱을 위로 쓸어 올려 완전히 닫았다가 다시 열면 새 버전으로 바뀌어요.</p>
+<h3>사파리에서 쓰던 일기가 홈 화면 앱에 없어요.</h3>
+<p>둘은 저장 공간이 따로예요. 사파리에서 <b>백업 파일 저장</b> → 홈 화면 앱에서 <b>백업에서 불러오기</b>를 하세요.</p>
+</section>
+<a class="back" href="./">← 일기장으로 돌아가기</a>
+</div>
+
+<!-- ============ English ============ -->
+<div data-l="en">
+<nav class="toc"><b>Contents</b><ol>
+ <li><a href="#e-install">Add to your Home Screen</a></li>
+ <li><a href="#e-start">Getting started</a></li>
+ <li><a href="#e-write">Writing</a></li>
+ <li><a href="#e-move">Moving between days</a></li>
+ <li><a href="#e-photo">Photos</a></li>
+ <li><a href="#e-hl">Highlighter</a></li>
+ <li><a href="#e-edit">Editing past entries</a></li>
+ <li><a href="#e-word">A word for today</a></li>
+ <li><a href="#e-backup">Backup and restore</a></li>
+ <li><a href="#e-book">PDF book and printing</a></li>
+ <li><a href="#e-more">Passcode, reminder, sharing</a></li>
+ <li><a href="#e-faq">FAQ</a></li>
+</ol></nav>
+
+<section id="e-install">
+<h2>1. Add to your Home Screen</h2>
+<p>5 is a <b>web app</b>: you open it from a web address instead of the App Store. Once it's on your Home Screen, it opens from its icon like any app and works offline.</p>
+<p>Address: <b>jongho88.github.io/5</b></p>
+
+<h3>iPhone · iPad — Safari (iOS 26 and later)</h3>
+<ol class="steps">
+ <li>Open <b>Safari</b> and go to <span class="k">jongho88.github.io/5</span>.</li>
+ <li>Tap the <span class="k"><svg class="ic"><use href="#i-more"/></svg> More</span> button next to the address bar.</li>
+ <li>Tap <span class="k"><svg class="ic"><use href="#i-share"/></svg> Share</span>.</li>
+ <li>Scroll the share sheet and tap <span class="k"><svg class="ic"><use href="#i-plus"/></svg> Add to Home Screen</span>.</li>
+ <li>Make sure <b>Open as Web App</b> is <b>on</b>. If it's off, it opens as a normal Safari tab.</li>
+ <li>Check the name is <b>5</b>, then tap <span class="k">Add</span>.</li>
+ <li>Open 5 from the new icon on your Home Screen — and always use the icon from now on.</li>
+</ol>
+<div class="note">If <b>Add to Home Screen</b> isn't in the list, scroll to the bottom, tap <b>Edit Actions</b>, and tap <b>+</b> next to <b>Add to Home Screen</b>.</div>
+
+<h3>iPhone — older iOS (iOS 18 and earlier)</h3>
+<ol class="steps">
+ <li>Open <span class="k">jongho88.github.io/5</span> in Safari.</li>
+ <li>Tap the <span class="k"><svg class="ic"><use href="#i-share"/></svg></span> Share button at the bottom (a square with an arrow pointing up).</li>
+ <li>Tap <span class="k">Add to Home Screen</span>, then <span class="k">Add</span>.</li>
+</ol>
+
+<h3>iPhone — Chrome</h3>
+<ol class="steps">
+ <li>Open <span class="k">jongho88.github.io/5</span> in <b>Chrome</b>.</li>
+ <li>Tap the <span class="k"><svg class="ic"><use href="#i-share"/></svg></span> Share button in the address bar (or <span class="k"><svg class="ic"><use href="#i-more"/></svg></span> → <b>Share</b>).</li>
+ <li>Tap <span class="k">Add to Home Screen</span>, then <span class="k">Add</span>.</li>
+</ol>
+<p class="tip">On iPhone, Safari is recommended — it has the best web app support.</p>
+
+<h3>Android — Chrome</h3>
+<ol class="steps">
+ <li>Open <span class="k">jongho88.github.io/5</span> in Chrome.</li>
+ <li>Tap the <span class="k"><svg class="ic"><use href="#i-vmore"/></svg></span> menu at the top right.</li>
+ <li>Tap <span class="k">Add to Home screen</span> or <span class="k">Install app</span>, then <span class="k">Install</span>.</li>
+</ol>
+
+<div class="note"><b>Important:</b> your diary is saved <b>where you opened it</b>. Entries written in a Safari tab and in the Home Screen app are kept separately, so <b>always open 5 from the icon</b>. If you already wrote in Safari, use <b>Settings → Save backup</b> there, then <b>Restore backup</b> in the Home Screen app.</div>
+</section>
+
+<section id="e-start">
+<h2>2. Getting started</h2>
+<ol class="steps">
+ <li>Tap the cover to open your diary.</li>
+ <li>In <b>Settings</b>, set the <b>start year</b> and how many years the diary covers (1–5, default 5).</li>
+ <li>You can also choose a title, your name, the cover design, paper (lined, grid, plain, kraft) and font.</li>
+</ol>
+</section>
+
+<section id="e-write">
+<h2>3. Writing</h2>
+<ul>
+ <li>The large card with the blue year is <b>today</b>. Tap and write — it <b>saves automatically</b>.</li>
+ <li><b>Date, weekday and weather</b> fill in by themselves (allow location once for weather). Tap the weather to change it.</li>
+ <li>Below, you'll see <b>the same day from past years</b>. Years with nothing written show as a single line.</li>
+ <li><b>Dictation:</b> tap the mic on your keyboard and speak.</li>
+</ul>
+</section>
+
+<section id="e-move">
+<h2>4. Moving between days</h2>
+<ul>
+ <li><b>Swipe</b> right for the previous day, left for the next. The next page slides in alongside.</li>
+ <li><b>Pick a date:</b> tap the date at the top to open the calendar. Dots mark days you wrote.</li>
+ <li><b>Today:</b> when you're on another day, tap <b>Today</b> at the far left to come back.</li>
+</ul>
+</section>
+
+<section id="e-photo">
+<h2>5. Photos</h2>
+<ul>
+ <li>Tap <b>Photo</b> on today's card to add one. It sits like a polaroid and the text flows around it.</li>
+ <li><b>View large:</b> tap the photo once. Tap anywhere to close.</li>
+ <li><b>Move, resize, rotate:</b> <b>press and hold</b> the photo. Drag with one finger; use two fingers to resize and rotate. Use <b>Left · Right · Large</b> for quick layouts.</li>
+ <li><b>Adjust:</b> in edit mode, tap <b>Adjust</b> to move or zoom the picture inside the frame.</li>
+ <li>Tap <b>Done</b> or outside to save. Tap <b>✕</b> to remove the photo.</li>
+</ul>
+</section>
+
+<section id="e-hl">
+<h2>6. Highlighter</h2>
+<ol class="steps">
+ <li>Tap <b>Highlighter</b> at the top and choose a color.</li>
+ <li><b>Swipe</b> across words, or <b>tap</b> a word.</li>
+ <li>Tap a highlight again to remove it. Tap <b>Done</b> when finished.</li>
+</ol>
+</section>
+
+<section id="e-edit">
+<h2>7. Editing past entries</h2>
+<p>A diary records the day as it was, so entries from <b>yesterday and earlier are locked</b>.</p>
+<ol class="steps">
+ <li>Go to the day and tap the <span class="k"><svg class="ic"><use href="#i-pen"/></svg></span> pencil next to the date.</li>
+ <li>Edit. New or changed words get a <b>thin underline</b>.</li>
+ <li>An <b>“edited”</b> date appears at the bottom of the card. It locks again when you move to another day.</li>
+</ol>
+<p class="tip">Empty days aren't locked, so you can still fill in a day you missed. Entries from previous years can't be edited.</p>
+</section>
+
+<section id="e-word">
+<h2>8. A word for today</h2>
+<ul>
+ <li>When today's page is empty, you'll see a Bible verse, a quote, or a word of comfort or empathy.</li>
+ <li><b>Save</b> keeps it on that day's page; <b>Cancel</b> hides it for today.</li>
+ <li>Find saved ones in <b>Settings → A word for today → Saved words</b>. Tap the small heart to remove one.</li>
+ <li>You can choose what to show, or turn it off, in the same place.</li>
+</ul>
+</section>
+
+<section id="e-backup">
+<h2>9. Backup and restore</h2>
+<p>Your diary stays <b>only on your phone</b> and is never sent anywhere. If you change phones or delete the app, it goes too — so <b>back up about once a month</b>.</p>
+<ol class="steps">
+ <li>Tap <b>Settings → Save backup</b>, then <b>Save</b> in the bar that appears.</li>
+ <li>Choose <b>Save to Files</b> and save it in <b>iCloud Drive</b> (or email it to yourself).</li>
+ <li>On a new phone, add 5 to the Home Screen, then <b>Settings → Restore backup</b> and pick the file.</li>
+</ol>
+</section>
+
+<section id="e-book">
+<h2>10. PDF book and printing</h2>
+<ul>
+ <li>In <b>Settings → Make it a book</b>, choose a size (A5, 5.5×8.5 in, 6×9 in) and tap <b>Make PDF book</b>. You get one PDF with front and back covers.</li>
+ <li>Long entries continue onto the next page.</li>
+ <li><b>Settings → Get a printed book → Make print files</b> gives you white interior pages and a separate cover image to upload to a printer such as Lulu.</li>
+</ul>
+</section>
+
+<section id="e-more">
+<h2>11. Passcode, reminder, sharing</h2>
+<ul>
+ <li><b>Passcode:</b> set 4 digits in Settings. If you forget it, the diary can't be opened.</li>
+ <li><b>Daily reminder:</b> if you haven't written by your chosen time, 5 reminds you when you open it. For a reminder while 5 is closed, create a daily repeating reminder in the iPhone <b>Reminders</b> app.</li>
+ <li><b>Share with friends:</b> at the bottom of Settings — KakaoTalk, QR code, or copy link.</li>
+</ul>
+</section>
+
+<section id="e-faq">
+<h2>12. FAQ</h2>
+<h3>Can anyone else see my diary?</h3>
+<p>No. It stays on your phone and is never sent anywhere.</p>
+<h3>The screen moves up when the keyboard opens.</h3>
+<p>That's iPhone keeping the line you're typing visible. It returns when you close the keyboard.</p>
+<h3>I don't see a new feature.</h3>
+<p>Swipe the app away to close it fully, then open it again.</p>
+<h3>My entries from Safari aren't in the Home Screen app.</h3>
+<p>They're stored separately. <b>Save backup</b> in Safari, then <b>Restore backup</b> in the Home Screen app.</p>
+</section>
+<a class="back" href="./">← Back to the diary</a>
+</div>
+
+<footer>5 · jongho88.github.io/5</footer>
+</main>
+<script>
+(function(){
+ var q=new URLSearchParams(location.search).get('lang'),saved=null;
+ try{saved=JSON.parse(localStorage.getItem('fy.s')||'{}').lang}catch(e){}
+ var l=q||(saved&&saved!=='auto'?saved:null)||((navigator.language||'ko').toLowerCase().indexOf('ko')===0?'ko':'en');
+ function set(x){document.documentElement.lang=x;document.title=x==='ko'?'5 사용설명서':'5 — User Guide';
+  document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.set===x)})}
+ set(l);document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+})();
+</script>
+</body>
+</html>
