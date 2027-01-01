@@ -227,13 +227,11 @@ body.hlmode .tx{cursor:crosshair;touch-action:none;-webkit-touch-callout:none}
 .ptools .ok{background:var(--desk);color:var(--ink)}
 .in{min-height:var(--mh,0)}
 .note{color:#8a8478;font-size:3.8cqw;margin:1cqw 0}
-.card.old{width:90%;margin-left:auto;margin-right:auto;background:#f4f0e7;color:#4a4a4e;box-shadow:inset 5px 0 7px -6px #0002,0 1px 2px #0001}
-.card.old .yr{color:#6b6860}
-[data-paper=kraft] .card.old{background:#cdb994}
-.card.slim{width:90%;margin:10px auto;background:transparent;box-shadow:none;border:1px dashed #00000022;border-radius:10px}
+.card.this .tx{min-height:50.4cqw}
+.card.old{width:90%;margin-left:auto;margin-right:auto}
+.card.slim{width:90%;margin:10px auto}
 .card.slim .in{display:flex;align-items:baseline;gap:2.4cqw;padding:3cqw 5cqw}
-.card.slim .yr{font-size:5cqw;color:#9a958a}.card.slim .md,.card.slim .wd{font-size:3.6cqw;color:#9a958a}
-.card.slim .fnote{margin-left:auto;font-size:3.4cqw;color:#aaa59a}
+.card.slim .yr{font-size:5cqw}.card.slim .md{font-size:3.8cqw}.card.slim .wd{font-size:3.6cqw}
 .vs{margin:1cqw 0 3cqw;padding:3.4cqw 4cqw 2.4cqw;border-left:3px solid #c9b98f;background:#00000006;border-radius:0 8px 8px 0}
 .vs .vt{margin:0;font-size:3.9cqw;line-height:1.6;color:#4b4a46}
 .vs .vr{margin:1.2cqw 0 0;font-size:3.2cqw;color:#8a8478}
@@ -244,7 +242,7 @@ body.hlmode .tx{cursor:crosshair;touch-action:none;-webkit-touch-callout:none}
 .vs.vsin{animation:vsin .35s ease-out}@keyframes vsin{from{opacity:0;transform:translateY(4px)}}
 .vsv{display:flex;gap:1.6cqw;align-items:flex-start;margin:0 0 2.4cqw;font-size:3.3cqw;line-height:1.55;color:#6b6860}.vsv svg{flex:none;color:#b4532a;margin-top:.3em}.vsv em{font-style:normal;color:#9a958a;white-space:nowrap}
 .vslist{list-style:none;margin:0;padding:0}.vslist li{padding:12px 2px;border-bottom:1px solid light-dark(#0000001a,#ffffff14)}.vslist li p{margin:0;line-height:1.6}.vslist .vr{margin-top:4px;font-size:13px;color:var(--mute)}.vslist .vempty{color:var(--mute);border:0}
-.future,.none{opacity:.55}
+.none{opacity:.55}
 body.pen body.pen.pencil </style>
   <div id="cards"></div>
 
@@ -744,7 +742,7 @@ function cardHTML(y,m,d){
  const hd=`<div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span>${lk?`<button class="unl" type="button" aria-label="${t('unlock')}">${PEN}</button>`:''}${cam}${wxBtn(e,lk?'past':st)}</div>`;
  let b='';
  if(st==='none')b=`<p class="note">${t('noLeap',y)}</p>`;
- else if(st==='future')return`<section class="card future slim" data-y="${y}"><div class="in"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span><span class="fnote">${t('futShort',y-tY)}</span></div></section>`;
+ else if(st==='future'||(st==='past'&&!(e&&((e.text||'').trim()||e.photo))))return`<section class="card ${st} slim${y<tY?' old':''}" data-y="${y}"><div class="in"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span></div></section>`;
  else if(st==='past'||lk){
   b=pola(e,y,false)+floatsHTML(e,y)+savedVerse(e)+
     (e&&e.text?`<div class="tx">${esc(e.text)}</div>`:`<div class="tx empty">${t('empty')}</div>`);
