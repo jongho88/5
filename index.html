@@ -227,11 +227,12 @@ body.hlmode .tx{cursor:crosshair;touch-action:none;-webkit-touch-callout:none}
 .ptools .ok{background:var(--desk);color:var(--ink)}
 .in{min-height:var(--mh,0)}
 .note{color:#8a8478;font-size:3.8cqw;margin:1cqw 0}
-.card.this .tx{min-height:50.4cqw}
+.card.this .tx,.card.mine .tx,.card.cury .tx{min-height:50.4cqw}
+.card.cury .yr{color:var(--blue)}.card.cury .hd .fnote{margin-left:auto;font-size:3.4cqw;color:#8a8478}
 .card.old{width:90%;margin-left:auto;margin-right:auto}
 .card.slim{width:90%;margin:10px auto}
 .card.slim .in{display:flex;align-items:baseline;gap:2.4cqw;padding:3cqw 5cqw}
-.card.slim.cury{width:auto;margin:18px 0}.card.slim.cury .yr{color:var(--blue)}.card.slim .fnote{margin-left:auto;font-size:3.4cqw;color:#8a8478}
+.card.slim .fnote{margin-left:auto;font-size:3.4cqw;color:#8a8478}
 .card.slim .yr{font-size:5cqw}.card.slim .md{font-size:3.8cqw}.card.slim .wd{font-size:3.6cqw}
 .vs{margin:1cqw 0 3cqw;padding:3.4cqw 4cqw 2.4cqw;border-left:3px solid #c9b98f;background:#00000006;border-radius:0 8px 8px 0}
 .vs .vt{margin:0;font-size:3.9cqw;line-height:1.6;color:#4b4a46}
@@ -743,7 +744,8 @@ function cardHTML(y,m,d){
  const hd=`<div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span>${lk?`<button class="unl" type="button" aria-label="${t('unlock')}">${PEN}</button>`:''}${cam}${wxBtn(e,lk?'past':st)}</div>`;
  let b='';
  if(st==='none')b=`<p class="note">${t('noLeap',y)}</p>`;
- else if(st==='future'||(st==='past'&&!(e&&((e.text||'').trim()||e.photo))))return`<section class="card ${st} slim${y<tY?' old':''}${y===tY?' cury':''}" data-y="${y}"><div class="in"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span>${y===tY&&st==='future'?`<span class="fnote">${t('notYet')}</span>`:''}</div></section>`;
+ else if(st==='future'&&y===tY)return`<section class="card future cury" data-y="${y}"><div class="in"><div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span><span class="fnote">${t('notYet')}</span></div><div class="tx"></div></div></section>`;
+ else if(st==='future'||(st==='past'&&!(e&&((e.text||'').trim()||e.photo))))return`<section class="card ${st} slim${y<tY?' old':''}" data-y="${y}"><div class="in"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span></div></section>`;
  else if(st==='past'||lk){
   b=pola(e,y,false)+floatsHTML(e,y)+savedVerse(e)+
     (e&&e.text?`<div class="tx">${esc(e.text)}</div>`:`<div class="tx empty">${t('empty')}</div>`);
