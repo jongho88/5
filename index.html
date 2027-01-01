@@ -744,7 +744,7 @@ function cardHTML(y,m,d){
  const hd=`<div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span>${lk?`<button class="unl" type="button" aria-label="${t('unlock')}">${PEN}</button>`:''}${cam}${wxBtn(e,lk?'past':st)}</div>`;
  let b='';
  if(st==='none')b=`<p class="note">${t('noLeap',y)}</p>`;
- else if(st==='future'&&y===tY)return`<section class="card future cury" data-y="${y}"><div class="in"><div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span><span class="fnote">${t('notYet')}</span></div><div class="tx"></div></div></section>`;
+ else if(st==='future'&&y===tY)return`<section class="card future cury" data-y="${y}"><div class="in"><div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span></div><div class="tx"></div></div></section>`;
  else if(st==='future'||(st==='past'&&!(e&&((e.text||'').trim()||e.photo))))return`<section class="card ${st} slim${y<tY?' old':''}" data-y="${y}"><div class="in"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span></div></section>`;
  else if(st==='past'||lk){
   b=pola(e,y,false)+floatsHTML(e,y)+savedVerse(e)+
