@@ -1238,7 +1238,18 @@ let tt;function toast(m){const x=$('#toast');x.textContent=m;x.classList.add('sh
 applyAll();showCover();
 if(document.fonts)document.fonts.ready.then(()=>Promise.all([document.fonts.load("40px 'Gowun Batang'"),document.fonts.load("700 40px 'Gowun Batang'")])).then(paintCover).catch(()=>{});
 ready.then(render).then(checkRem);
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+/* ---- 새 버전 자동 감지 ---- */
+let updGo=()=>location.reload();const BUILD='20270101222503';let updWait=false,updAt=0;
+const updBusy=()=>{const a=document.activeElement;return !!((a&&a.isContentEditable)||document.querySelector('.sheet:not([hidden])')||document.querySelector('#cards .pola.edit')||HM||!$('#cal').hidden||!$('#pv').hidden)};
+async function checkUpd(){if(Date.now()-updAt<60000)return;updAt=Date.now();
+ try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).build;if(!v||v===BUILD)return;
+  try{const reg=await navigator.serviceWorker?.getRegistration();await reg?.update()}catch(e){}
+  let last={};try{last=JSON.parse(sessionStorage.getItem('fy.upd')||'{}')}catch(e){}if(last.v===v&&Date.now()-last.t<600000)return;
+  const go=()=>{try{sessionStorage.setItem('fy.upd',JSON.stringify({v,t:Date.now()}))}catch(e){}location.reload()};updGo=go;
+  if(updBusy())updWait=true;else go()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(updWait)updGo()}else checkUpd()});
+setInterval(()=>{if(!document.hidden)checkUpd()},30*60000);setTimeout(checkUpd,4000);
 }
 </script>
 </body>
