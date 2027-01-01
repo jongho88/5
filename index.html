@@ -231,6 +231,7 @@ body.hlmode .tx{cursor:crosshair;touch-action:none;-webkit-touch-callout:none}
 .card.old{width:90%;margin-left:auto;margin-right:auto}
 .card.slim{width:90%;margin:10px auto}
 .card.slim .in{display:flex;align-items:baseline;gap:2.4cqw;padding:3cqw 5cqw}
+.card.slim.cury{width:auto;margin:18px 0}.card.slim.cury .yr{color:var(--blue)}.card.slim .fnote{margin-left:auto;font-size:3.4cqw;color:#8a8478}
 .card.slim .yr{font-size:5cqw}.card.slim .md{font-size:3.8cqw}.card.slim .wd{font-size:3.6cqw}
 .vs{margin:1cqw 0 3cqw;padding:3.4cqw 4cqw 2.4cqw;border-left:3px solid #c9b98f;background:#00000006;border-radius:0 8px 8px 0}
 .vs .vt{margin:0;font-size:3.9cqw;line-height:1.6;color:#4b4a46}
@@ -451,7 +452,7 @@ const D={ko:{
  sun:'맑음',partly:'구름 조금',cloud:'흐림',rain:'비',snow:'눈',weather:'날씨',wxNote:'위치를 허용하면 오늘 날씨가 자동으로 들어가요. 직접 고를 수도 있어요.',
  unlock:'수정',unlockAsk:'지난 일기를 수정할까요?\n수정한 부분은 색이 바뀌고, 수정한 날이 남아요.',edited:(m,d)=>`${m}월 ${d}일 수정`,micLocked:'지난 일기예요. 먼저 연필 버튼을 눌러 수정을 켜 주세요.',
  cropBtn:'사진 맞추기',cropHint:'틀 안에서 한 손가락으로 옮기고, 두 손가락으로 벌려 확대해요.',
- futShort:n=>`${n}년 뒤 이 날`,vsSave:'저장',vsSaved:'저장됨',vsSkip:'다른 말씀',vsHide:'취소',vsUnsave:'저장 취소',vsSavedT:'이 날 일기에 저장했어요.',vsUnsaved:'저장을 취소했어요.',vsH:'오늘의 한마디',vsL:'빈 페이지에 보이기',vkL:'보여 줄 말',vkMix:'모두 섞어서',vkB:'성경 말씀만',vkQ:'명언만',vkC:'위로·공감의 말만',vsNote:'오늘 칸이 비어 있을 때 성경 말씀(개역한글), 명언, 위로와 공감의 말 가운데 하나를 보여 줘요. 마음에 들면 ‘저장’, 맞지 않으면 ‘취소’를 누르세요. 저장한 말은 하트를 누르면 저장이 취소돼요.',vsListB:'저장한 말',vsNone:'아직 저장한 말이 없어요.',
+ futShort:n=>`${n}년 뒤 이 날`,notYet:'아직 오지 않은 날이에요',vsSave:'저장',vsSaved:'저장됨',vsSkip:'다른 말씀',vsHide:'취소',vsUnsave:'저장 취소',vsSavedT:'이 날 일기에 저장했어요.',vsUnsaved:'저장을 취소했어요.',vsH:'오늘의 한마디',vsL:'빈 페이지에 보이기',vkL:'보여 줄 말',vkMix:'모두 섞어서',vkB:'성경 말씀만',vkQ:'명언만',vkC:'위로·공감의 말만',vsNote:'오늘 칸이 비어 있을 때 성경 말씀(개역한글), 명언, 위로와 공감의 말 가운데 하나를 보여 줘요. 마음에 들면 ‘저장’, 맞지 않으면 ‘취소’를 누르세요. 저장한 말은 하트를 누르면 저장이 취소돼요.',vsListB:'저장한 말',vsNone:'아직 저장한 말이 없어요.',
  micBtn:'말로 쓰기',micS:'말하기',micNoDay:'올해 칸이 있는 날에 말로 쓸 수 있어요.',micOn:'말해 보세요. 다 했으면 마이크를 한 번 더 누르세요.',micKbd:'여기서는 바로 받아쓰기가 안 돼요. 키보드 아래쪽 마이크를 눌러 말해 주세요.',micNone:'소리가 들리지 않았어요. 다시 눌러 보세요.',micErr:'받아쓰기가 잠시 안 돼요. 키보드의 마이크를 써 주세요.',
  photo:'사진',removePhoto:'사진 빼기',hlTool:'형광펜',hlHint:'칠할 글자를 손가락으로 쓸어 보세요. 낱말을 톡 누르면 그 낱말만, 칠한 곳을 톡 누르면 지워져요.',resize:'크기와 각도',lyLeft:'왼쪽',lyRight:'오른쪽',lyBig:'크게',photoHint:'사진을 길게 누르면 옮기고, 돌리고, 크기를 바꿀 수 있어요.',pinPhoto:'사진 고정',pinned:'사진을 고정했어요',unpinned:'고정을 풀었어요',hlOff:'지우기',rotate:'사진 돌리기',placeholder:'오늘은 어땠나요?',empty:'이 날은 비어 있어요.',diaryOf:y=>`${y}년 일기`,photoOf:y=>`${y}년 이 날의 사진`,
  noLeap:y=>`${y}년은 윤년이 아니라 2월 29일이 없어요.`,future:n=>n===1?'내년 이 날, 여기에 쓰게 돼요.':`${n}년 뒤 이 날, 여기에 쓰게 돼요.`,
@@ -492,7 +493,7 @@ const D={ko:{
  sun:'Sunny',partly:'Partly cloudy',cloud:'Cloudy',rain:'Rain',snow:'Snow',weather:'Weather',wxNote:"Allow location and today's weather fills in by itself. You can also pick it.",
  unlock:'Edit',unlockAsk:'Edit this past entry?\nChanged words will show in a different color, and the edit date will be noted.',edited:(m,d)=>`edited ${m}/${d}`,micLocked:'This is a past entry. Tap “Edit” first.',
  cropBtn:'Adjust',cropHint:'Drag with one finger to move the photo inside the frame; pinch to zoom.',
- futShort:n=>n===1?'in 1 year':`in ${n} years`,vsSave:'Save',vsSaved:'Saved',vsSkip:'Another verse',vsHide:'Cancel',vsUnsave:'Remove saved verse',vsSavedT:'Saved to this day.',vsUnsaved:'Removed.',vsH:'A word for today',vsL:'Show on a blank page',vkL:'What to show',vkMix:'Mix of all',vkB:'Bible verses',vkQ:'Quotes',vkC:'Comfort & empathy',vsNote:'When today’s page is empty, you’ll see a Bible verse (KJV), a quote, or a word of comfort or empathy. Tap “Save” if it speaks to you, or “Cancel” if it doesn’t fit today. Tap the heart on a saved one to remove it.',vsListB:'Saved words',vsNone:'Nothing saved yet.',
+ futShort:n=>n===1?'in 1 year':`in ${n} years`,notYet:'This day hasn’t come yet',vsSave:'Save',vsSaved:'Saved',vsSkip:'Another verse',vsHide:'Cancel',vsUnsave:'Remove saved verse',vsSavedT:'Saved to this day.',vsUnsaved:'Removed.',vsH:'A word for today',vsL:'Show on a blank page',vkL:'What to show',vkMix:'Mix of all',vkB:'Bible verses',vkQ:'Quotes',vkC:'Comfort & empathy',vsNote:'When today’s page is empty, you’ll see a Bible verse (KJV), a quote, or a word of comfort or empathy. Tap “Save” if it speaks to you, or “Cancel” if it doesn’t fit today. Tap the heart on a saved one to remove it.',vsListB:'Saved words',vsNone:'Nothing saved yet.',
  micBtn:'Speak to write',micS:'Speak',micNoDay:'You can dictate on days that have this year’s page.',micOn:'Go ahead and talk. Tap the mic again when you are done.',micKbd:'Voice typing isn’t available here. Tap the mic on your keyboard to dictate.',micNone:'I didn’t hear anything. Tap to try again.',micErr:'Voice typing isn’t working right now. Use the keyboard mic.',
  photo:'Photo',removePhoto:'Remove photo',hlTool:'Highlight',hlHint:'Swipe across words to highlight. Tap a word to highlight just that word; tap a highlight to remove it.',resize:'Size and angle',lyLeft:'Left',lyRight:'Right',lyBig:'Large',photoHint:'Press and hold a photo to move, rotate or resize it.',pinPhoto:'Pin photo',pinned:'Photo pinned',unpinned:'Photo unpinned',hlOff:'Clear',rotate:'Rotate photo',placeholder:'How was today?',empty:'Nothing written this day.',diaryOf:y=>`Diary for ${y}`,photoOf:y=>`Photo from this day in ${y}`,
  noLeap:y=>`${y} isn't a leap year, so there's no February 29.`,future:n=>n===1?"You'll write here on this day next year.":`You'll write here on this day in ${n} years.`,
@@ -742,7 +743,7 @@ function cardHTML(y,m,d){
  const hd=`<div class="hd"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span>${lk?`<button class="unl" type="button" aria-label="${t('unlock')}">${PEN}</button>`:''}${cam}${wxBtn(e,lk?'past':st)}</div>`;
  let b='';
  if(st==='none')b=`<p class="note">${t('noLeap',y)}</p>`;
- else if(st==='future'||(st==='past'&&!(e&&((e.text||'').trim()||e.photo))))return`<section class="card ${st} slim${y<tY?' old':''}" data-y="${y}"><div class="in"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span></div></section>`;
+ else if(st==='future'||(st==='past'&&!(e&&((e.text||'').trim()||e.photo))))return`<section class="card ${st} slim${y<tY?' old':''}${y===tY?' cury':''}" data-y="${y}"><div class="in"><span class="yr">${y}</span><span class="md">${m+1}/${d}</span><span class="wd">${wd}</span>${y===tY&&st==='future'?`<span class="fnote">${t('notYet')}</span>`:''}</div></section>`;
  else if(st==='past'||lk){
   b=pola(e,y,false)+floatsHTML(e,y)+savedVerse(e)+
     (e&&e.text?`<div class="tx">${esc(e.text)}</div>`:`<div class="tx empty">${t('empty')}</div>`);
