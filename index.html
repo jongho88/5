@@ -239,7 +239,7 @@ body.hlmode .tx{cursor:crosshair;touch-action:none;-webkit-touch-callout:none}
 .vs .vr{margin:1.2cqw 0 0;font-size:3.2cqw;color:#8a8478}
 .vs .va{display:flex;gap:2cqw;margin-top:2.2cqw}
 .vs .va button{display:inline-flex;align-items:center;gap:1.2cqw;font:inherit;font-size:3.2cqw;color:#6b6860;background:none;border:1px solid #0000001c;border-radius:99px;padding:1cqw 3cqw;min-height:28px;cursor:pointer}
-.vs .va .vx{margin-left:auto;border-color:transparent;color:#9a958a}
+.vs.vsv{background:none;border:0;padding:0;margin:0 0 2.4cqw}.vs .vh{flex:none;background:none;border:0;padding:0;margin-top:.15em;color:#b4532a;cursor:pointer;line-height:0}
 .vs .va button.on{color:#b4532a;border-color:#b4532a55}
 .vs.vsin{animation:vsin .35s ease-out}@keyframes vsin{from{opacity:0;transform:translateY(4px)}}
 .vsv{display:flex;gap:1.6cqw;align-items:flex-start;margin:0 0 2.4cqw;font-size:3.3cqw;line-height:1.55;color:#6b6860}.vsv svg{flex:none;color:#b4532a;margin-top:.3em}.vsv em{font-style:normal;color:#9a958a;white-space:nowrap}
@@ -452,7 +452,7 @@ const D={ko:{
  sun:'맑음',partly:'구름 조금',cloud:'흐림',rain:'비',snow:'눈',weather:'날씨',wxNote:'위치를 허용하면 오늘 날씨가 자동으로 들어가요. 직접 고를 수도 있어요.',
  unlock:'수정',unlockAsk:'지난 일기를 수정할까요?\n수정한 부분은 색이 바뀌고, 수정한 날이 남아요.',edited:(m,d)=>`${m}월 ${d}일 수정`,micLocked:'지난 일기예요. 먼저 연필 버튼을 눌러 수정을 켜 주세요.',
  cropBtn:'사진 맞추기',cropHint:'틀 안에서 한 손가락으로 옮기고, 두 손가락으로 벌려 확대해요.',
- futShort:n=>`${n}년 뒤 이 날`,vsSave:'저장',vsSaved:'저장됨',vsSkip:'다른 말씀',vsHide:'오늘은 건너뛰기',vsSavedT:'이 날 일기에 말씀을 저장했어요.',vsUnsaved:'저장을 취소했어요.',vsH:'오늘의 말씀',vsL:'빈 페이지에 보이기',vsNote:'오늘 칸이 비어 있을 때 짧은 성경 구절(개역한글)을 보여 줘요. 마음에 들면 저장하고, 맞지 않으면 ‘다른 말씀’, 오늘은 말씀 없이 쓰고 싶으면 ‘오늘은 건너뛰기’를 누르세요. 글을 쓰기 시작하면 사라져요.',vsListB:'저장한 말씀',vsNone:'아직 저장한 말씀이 없어요.',
+ futShort:n=>`${n}년 뒤 이 날`,vsSave:'저장',vsSaved:'저장됨',vsSkip:'다른 말씀',vsHide:'취소',vsUnsave:'저장 취소',vsSavedT:'이 날 일기에 말씀을 저장했어요.',vsUnsaved:'저장을 취소했어요.',vsH:'오늘의 말씀',vsL:'빈 페이지에 보이기',vsNote:'오늘 칸이 비어 있을 때 짧은 성경 구절(개역한글)을 보여 줘요. 마음에 들면 ‘저장’, 오늘과 맞지 않으면 ‘취소’를 누르세요. 저장한 말씀은 하트를 누르면 저장이 취소돼요. 글을 쓰기 시작하면 사라져요.',vsListB:'저장한 말씀',vsNone:'아직 저장한 말씀이 없어요.',
  micBtn:'말로 쓰기',micS:'말하기',micNoDay:'올해 칸이 있는 날에 말로 쓸 수 있어요.',micOn:'말해 보세요. 다 했으면 마이크를 한 번 더 누르세요.',micKbd:'여기서는 바로 받아쓰기가 안 돼요. 키보드 아래쪽 마이크를 눌러 말해 주세요.',micNone:'소리가 들리지 않았어요. 다시 눌러 보세요.',micErr:'받아쓰기가 잠시 안 돼요. 키보드의 마이크를 써 주세요.',
  photo:'사진',removePhoto:'사진 빼기',hlTool:'형광펜',hlHint:'칠할 글자를 손가락으로 쓸어 보세요. 낱말을 톡 누르면 그 낱말만, 칠한 곳을 톡 누르면 지워져요.',resize:'크기와 각도',lyLeft:'왼쪽',lyRight:'오른쪽',lyBig:'크게',photoHint:'사진을 길게 누르면 옮기고, 돌리고, 크기를 바꿀 수 있어요.',pinPhoto:'사진 고정',pinned:'사진을 고정했어요',unpinned:'고정을 풀었어요',hlOff:'지우기',rotate:'사진 돌리기',placeholder:'오늘은 어땠나요?',empty:'이 날은 비어 있어요.',diaryOf:y=>`${y}년 일기`,photoOf:y=>`${y}년 이 날의 사진`,
  noLeap:y=>`${y}년은 윤년이 아니라 2월 29일이 없어요.`,future:n=>n===1?'내년 이 날, 여기에 쓰게 돼요.':`${n}년 뒤 이 날, 여기에 쓰게 돼요.`,
@@ -493,7 +493,7 @@ const D={ko:{
  sun:'Sunny',partly:'Partly cloudy',cloud:'Cloudy',rain:'Rain',snow:'Snow',weather:'Weather',wxNote:"Allow location and today's weather fills in by itself. You can also pick it.",
  unlock:'Edit',unlockAsk:'Edit this past entry?\nChanged words will show in a different color, and the edit date will be noted.',edited:(m,d)=>`edited ${m}/${d}`,micLocked:'This is a past entry. Tap “Edit” first.',
  cropBtn:'Adjust',cropHint:'Drag with one finger to move the photo inside the frame; pinch to zoom.',
- futShort:n=>n===1?'in 1 year':`in ${n} years`,vsSave:'Save',vsSaved:'Saved',vsSkip:'Another verse',vsHide:'Skip today',vsSavedT:'Verse saved to this day.',vsUnsaved:'Verse removed.',vsH:'Verse of the day',vsL:'Show on a blank page',vsNote:'When today’s page is empty, a short Bible verse (KJV) appears. Save it if it speaks to you, or tap “Another verse” if it doesn’t fit today. It disappears once you start writing.',vsListB:'Saved verses',vsNone:'No saved verses yet.',
+ futShort:n=>n===1?'in 1 year':`in ${n} years`,vsSave:'Save',vsSaved:'Saved',vsSkip:'Another verse',vsHide:'Cancel',vsUnsave:'Remove saved verse',vsSavedT:'Verse saved to this day.',vsUnsaved:'Verse removed.',vsH:'Verse of the day',vsL:'Show on a blank page',vsNote:'When today’s page is empty, a short Bible verse (KJV) appears. Tap “Save” if it speaks to you, or “Cancel” if it doesn’t fit today. Tap the heart on a saved verse to remove it. It disappears once you start writing.',vsListB:'Saved verses',vsNone:'No saved verses yet.',
  micBtn:'Speak to write',micS:'Speak',micNoDay:'You can dictate on days that have this year’s page.',micOn:'Go ahead and talk. Tap the mic again when you are done.',micKbd:'Voice typing isn’t available here. Tap the mic on your keyboard to dictate.',micNone:'I didn’t hear anything. Tap to try again.',micErr:'Voice typing isn’t working right now. Use the keyboard mic.',
  photo:'Photo',removePhoto:'Remove photo',hlTool:'Highlight',hlHint:'Swipe across words to highlight. Tap a word to highlight just that word; tap a highlight to remove it.',resize:'Size and angle',lyLeft:'Left',lyRight:'Right',lyBig:'Large',photoHint:'Press and hold a photo to move, rotate or resize it.',pinPhoto:'Pin photo',pinned:'Photo pinned',unpinned:'Photo unpinned',hlOff:'Clear',rotate:'Rotate photo',placeholder:'How was today?',empty:'Nothing written this day.',diaryOf:y=>`Diary for ${y}`,photoOf:y=>`Photo from this day in ${y}`,
  noLeap:y=>`${y} isn't a leap year, so there's no February 29.`,future:n=>n===1?"You'll write here on this day next year.":`You'll write here on this day in ${n} years.`,
@@ -728,11 +728,11 @@ const vsIdx=k=>{let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;let sk=0;t
 const vsTxt=i=>{const v=VS[i];return L==='ko'?{t:v[1],r:v[0]}:{t:v[3],r:v[2]}};
 const HEART=(f)=>`<svg viewBox="0 0 24 24" width="16" height="16" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
 function savedVerse(e){if(!(e&&e.vi!=null&&VS[e.vi]))return'';const v=vsTxt(e.vi);return`<p class="vsv">${HEART(1)}<span>${esc(v.t)} <em>${esc(v.r)}</em></span></p>`}
-function verseHTML(y,m,d,e){if(e&&e.vi!=null&&VS[e.vi]){const v=vsTxt(e.vi);return`<div class="vs saved" data-i="${e.vi}"><p class="vt">${esc(v.t)}</p><p class="vr">${esc(v.r)}</p><div class="va"><button type="button" data-v="save" class="on">${HEART(1)}${t('vsSaved')}</button></div></div>`}
+function verseHTML(y,m,d,e){if(e&&e.vi!=null&&VS[e.vi]){const v=vsTxt(e.vi);return`<div class="vs saved vsv" data-i="${e.vi}"><button type="button" data-v="save" class="vh" aria-label="${t('vsUnsave')}">${HEART(1)}</button><span>${esc(v.t)} <em>${esc(v.r)}</em></span></div>`}
  if(!+S.verse||new Date(y,m,d).getTime()!==today.getTime()||(e&&(e.text||'').trim()))return'';
  {let o={};try{o=JSON.parse(localStorage.getItem('fy.vsk')||'{}')}catch(err){}if(o[y+'-'+MD]===-1)return''}
  const i=vsIdx(y+'-'+MD),v=vsTxt(i);
- return`<div class="vs" data-i="${i}"><p class="vt">${esc(v.t)}</p><p class="vr">${esc(v.r)}</p><div class="va"><button type="button" data-v="save">${HEART(0)}${t('vsSave')}</button><button type="button" data-v="skip">${t('vsSkip')}</button><button type="button" data-v="hide" class="vx">${t('vsHide')}</button></div></div>`}
+ return`<div class="vs" data-i="${i}"><p class="vt">${esc(v.t)}</p><p class="vr">${esc(v.r)}</p><div class="va"><button type="button" data-v="save">${HEART(0)}${t('vsSave')}</button><button type="button" data-v="hide">${t('vsHide')}</button></div></div>`}
 function cardHTML(y,m,d){
  const st=status(y,m,d),e=ents[y];
  const lk=st==='edit'&&new Date(y,m,d)<today&&e&&(e.text||'').trim()&&UNL!==y+'-'+MD;
