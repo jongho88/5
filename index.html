@@ -981,8 +981,13 @@ document.addEventListener('pointerdown',ev=>{if(ev.target.closest('.pola.edit,.p
 const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);render()};
 $('#prev').addEventListener('click',()=>go(-1));
 {const R=document.documentElement.style;
- const fit=()=>{const vv=window.visualViewport;if(vv){R.setProperty('--vh',Math.round(vv.height)+'px');R.setProperty('--vt',Math.round(Math.max(0,vv.offsetTop))+'px')}else R.setProperty('--vh',innerHeight+'px');if(scrollY)scrollTo(0,0)};
- fit();addEventListener('resize',fit);addEventListener('scroll',fit,{passive:true});if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}}
+ const kbOpen=()=>{const a=document.activeElement,vv=window.visualViewport;return !!(vv&&a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))&&innerHeight-vv.height>100)};
+ let lastH=0,tmr=0;
+ const size=()=>{const vv=window.visualViewport;if(kbOpen()){const h=Math.round(vv.height);if(Math.abs(h-lastH)>2){lastH=h;R.setProperty('--vh',h+'px')}}else if(lastH){lastH=0;R.removeProperty('--vh');R.removeProperty('--vt')}settle()};
+ const settle=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const vv=window.visualViewport;if(scrollY||scrollX)scrollTo(0,0);const t=lastH&&vv?Math.round(Math.max(0,vv.offsetTop)):0;if(t>2)R.setProperty('--vt',t+'px');else R.removeProperty('--vt')},160)};
+ size();addEventListener('resize',size);addEventListener('scroll',()=>{if(scrollY||scrollX)scrollTo(0,0)},{passive:true});
+ document.addEventListener('focusin',()=>setTimeout(size,60));document.addEventListener('focusout',()=>setTimeout(size,60));
+ if(window.visualViewport){visualViewport.addEventListener('resize',size);visualViewport.addEventListener('scroll',settle)}}
 {let sw=null,busy=false;const C=$('#cards'),SWA=$('#scroller'),G=18,W=()=>C.offsetWidth||innerWidth;
  for(const k of['L','R']){const p=document.createElement('div');p.className='nbp';p.setAttribute('aria-hidden','true');C.parentNode.insertBefore(p,C.nextSibling);NB[k]=p}
  const tr=(el,x,y,anim)=>{el.style.transition=anim?'transform .26s cubic-bezier(.2,.7,.3,1)':'none';el.style.transform=x||y?`translate(${x}px,${y}px)`:''};
