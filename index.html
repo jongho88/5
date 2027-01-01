@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>5</title>
 <meta name="description" content="5년 일기장 · Five-year diary. 같은 날짜의 여러 해(1–5년)를 한 페이지에.">
 <meta name="theme-color" content="#23325c">
@@ -984,7 +984,7 @@ $('#prev').addEventListener('click',()=>go(-1));
  const kbOpen=()=>{const a=document.activeElement,vv=window.visualViewport;return !!(vv&&a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))&&innerHeight-vv.height>100)};
  let lastH=0,tmr=0;
  const size=()=>{const vv=window.visualViewport;if(kbOpen()){const h=Math.round(vv.height);if(Math.abs(h-lastH)>2){lastH=h;R.setProperty('--vh',h+'px')}}else if(lastH){lastH=0;R.removeProperty('--vh');R.removeProperty('--vt')}settle()};
- const settle=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const vv=window.visualViewport;if(lastH&&(scrollY||scrollX))scrollTo(0,0);const t=lastH&&vv?Math.round(Math.max(0,vv.offsetTop)):0;if(t>2)R.setProperty('--vt',t+'px');else R.removeProperty('--vt')},160)};
+ const settle=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const vv=window.visualViewport;if(lastH&&(scrollY||scrollX))scrollTo(0,0);const t=vv?Math.round(Math.max(0,vv.offsetTop)):0;if(t>2)R.setProperty('--vt',t+'px');else R.removeProperty('--vt')},160)};
  size();addEventListener('resize',size);
  document.addEventListener('focusin',()=>setTimeout(size,60));document.addEventListener('focusout',()=>{setTimeout(size,60);setTimeout(()=>{if(!kbOpen()&&(scrollY||scrollX))scrollTo(0,0)},400)});
  if(window.visualViewport){visualViewport.addEventListener('resize',size);visualViewport.addEventListener('scroll',settle)}}
