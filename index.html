@@ -26,7 +26,7 @@
 
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100%);display:flex;flex-direction:column}
+body{position:fixed;left:0;right:0;top:0;height:100%;display:flex;flex-direction:column}
 #scroller{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #cards,#scroller{touch-action:pan-y}
 main{position:relative}.nbp{position:absolute;left:14px;right:14px;top:0;visibility:hidden;pointer-events:none;will-change:transform}.nbp>.card:first-child{margin-top:0}
@@ -870,7 +870,7 @@ function caretBottom(ta){const sl=getSelection();
  if(sl.rangeCount&&ta.contains(sl.anchorNode)&&document.activeElement===ta){const r0=sl.getRangeAt(0),rs=r0.getClientRects();if(rs.length&&rs[rs.length-1].height)return rs[rs.length-1].bottom;
   if(sl.anchorOffset>0||sl.anchorNode!==ta)return textEnd(ta)}
  return textEnd(ta)}
-function keepCaret(ta,end){requestAnimationFrame(()=>{const SC=$('#scroller'),lim=SC.getBoundingClientRect().bottom-40;
+function keepCaret(ta,end){requestAnimationFrame(()=>{const SC=$('#scroller'),vv=window.visualViewport,lim=Math.min(SC.getBoundingClientRect().bottom,vv?vv.offsetTop+vv.height:1e9)-40;
  const b=end?textEnd(ta):caretBottom(ta);if(b>lim)SC.scrollBy({top:b-lim+12,behavior:'smooth'})})}
 function textEnd(ta){const r=document.createRange();r.selectNodeContents(ta);const rs=r.getClientRects();let b=rs.length?rs[rs.length-1].bottom:ta.getBoundingClientRect().top;
  if(/\n$/.test(ta.textContent)){const lh=parseFloat(getComputedStyle(ta).lineHeight)||32;b+=lh}return b}
@@ -980,16 +980,7 @@ document.addEventListener('pointerdown',ev=>{if(ev.target.closest('.pola.edit,.p
 /* ---- 날짜 이동 ---- */
 const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);render()};
 $('#prev').addEventListener('click',()=>go(-1));
-{const R=document.documentElement.style;
- const kbOpen=()=>{const a=document.activeElement,vv=window.visualViewport;return !!(vv&&a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))&&innerHeight-vv.height>100)};
- let lastH=0,tmr=0;
- const size0=()=>{const vv=window.visualViewport;if(vv&&kbOpen()){const h=Math.round(vv.height);if(Math.abs(h-lastH)>2){lastH=h;R.setProperty('--vh',h+'px')}}};
- const size=()=>{const vv=window.visualViewport;if(kbOpen()){const h=Math.round(vv.height);if(Math.abs(h-lastH)>2){lastH=h;R.setProperty('--vh',h+'px')}}else if(lastH){lastH=0;R.removeProperty('--vh');R.removeProperty('--vt')}settle()};
- let kbT=0;const align=()=>{const vv=window.visualViewport;if(scrollY||scrollX)scrollTo(0,0);const t=vv?Math.round(Math.max(0,vv.offsetTop)):0;if(t>2)R.setProperty('--vt',t+'px');else R.removeProperty('--vt')};
- const settle=()=>{if(Date.now()-kbT<900){size0();align();return}clearTimeout(tmr);tmr=setTimeout(()=>{const vv=window.visualViewport;if(lastH&&(scrollY||scrollX))scrollTo(0,0);const t=vv?Math.round(Math.max(0,vv.offsetTop)):0;if(t>2)R.setProperty('--vt',t+'px');else R.removeProperty('--vt')},160)};
- size();addEventListener('resize',size);
- document.addEventListener('focusin',()=>{kbT=Date.now();setTimeout(size,60)});document.addEventListener('focusout',()=>{setTimeout(size,60);setTimeout(()=>{if(!kbOpen()&&(scrollY||scrollX))scrollTo(0,0)},400)});
- if(window.visualViewport){visualViewport.addEventListener('resize',()=>{if(Date.now()-kbT<900){size0();align()}else size()});visualViewport.addEventListener('scroll',settle)}}
+/* 키보드: 화면 이동은 아이폰에 맡김 (보정하지 않음) */
 /* 아이폰: 페이지 전체가 끌려 움직이지 않게 — 스크롤할 수 있는 영역 안에서만 스크롤 */
 {const canScroll=el=>{for(;el&&el!==document.body&&el!==document.documentElement;el=el.parentElement){if(el.scrollHeight>el.clientHeight+1){const o=getComputedStyle(el).overflowY;if(o==='auto'||o==='scroll')return el}}return null};
  document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const sc=canScroll(e.target);if(!sc)return;const max=sc.scrollHeight-sc.clientHeight;if(sc.scrollTop<=0)sc.scrollTop=1;else if(sc.scrollTop>=max)sc.scrollTop=max-1},{passive:true});
