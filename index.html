@@ -1240,7 +1240,7 @@ if(document.fonts)document.fonts.ready.then(()=>Promise.all([document.fonts.load
 ready.then(render).then(checkRem);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 /* ---- 새 버전 자동 감지 ---- */
-let updGo=()=>location.reload();const BUILD='20270101222503';let updWait=false,updAt=0;
+let updGo=()=>location.reload();const BUILD='20270101223022';let updWait=false,updAt=0;
 const updBusy=()=>{const a=document.activeElement;return !!((a&&a.isContentEditable)||document.querySelector('.sheet:not([hidden])')||document.querySelector('#cards .pola.edit')||HM||!$('#cal').hidden||!$('#pv').hidden)};
 async function checkUpd(){if(Date.now()-updAt<60000)return;updAt=Date.now();
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).build;if(!v||v===BUILD)return;
