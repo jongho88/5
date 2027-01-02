@@ -165,7 +165,7 @@ main{max-width:620px;margin:0 auto;padding:6px 14px 40px}
 [data-paper=kraft] .card::before{opacity:.5}
 .in{position:relative;z-index:1;padding:4.5cqw 5.5cqw 5.5cqw 7cqw;font:4.2cqw/1.9 'Gowun Dodum',system-ui,sans-serif}
 [data-paper=grid] .in{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:1em 1em}
-.hd{display:flex;align-items:center;gap:2.4cqw;height:11.5cqw;border-bottom:1px solid #00000022;padding-bottom:1.5cqw;margin-bottom:3cqw}
+.hd{position:relative;z-index:2;display:flex;align-items:center;gap:2.4cqw;height:11.5cqw;border-bottom:1px solid #00000022;padding-bottom:1.5cqw;margin-bottom:3cqw}
 .yr{font-size:7cqw;font-weight:700;line-height:1}
 .md{font-size:4.6cqw;font-weight:700;line-height:1;margin-left:-.6cqw}
 .wd{font-size:3.6cqw;color:#6b6559;white-space:nowrap}
@@ -461,7 +461,7 @@ const D={ko:{
  nudge:'오늘 일기를 아직 안 썼어요. 지금 써 볼까요?',remToast:'일기 쓸 시간이에요',samePhotos:'같은 날 사진',
  sub:(a,b,n)=>n===1?`${a} · 1년의 기록`:`${a}–${b} · ${n}년의 기록`,date:(m,d)=>`${m}월 ${d}일`,wd:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'],
  sun:'맑음',partly:'구름 조금',cloud:'흐림',rain:'비',snow:'눈',weather:'날씨',wxNote:'위치를 허용하면 오늘 날씨가 자동으로 들어가요. 직접 고를 수도 있어요.',
- unlock:'수정',unlockAsk:'지난 일기를 수정할까요?\n수정한 부분은 색이 바뀌고, 수정한 날이 남아요.',edited:(m,d)=>`${m}월 ${d}일 수정`,
+ unlock:'수정',photoLocked:'지난 일기예요. 날짜 옆 연필 버튼을 누르면 사진도 옮기고 고칠 수 있어요.',unlockAsk:'지난 일기를 수정할까요?\n수정한 부분은 색이 바뀌고, 수정한 날이 남아요.',edited:(m,d)=>`${m}월 ${d}일 수정`,
  cropBtn:'사진 맞추기',cropHint:'틀 안에서 한 손가락으로 옮기고, 두 손가락으로 벌려 확대해요.',
  futShort:n=>`${n}년 뒤 이 날`,notYet:'아직 오지 않은 날이에요',vsSave:'저장',vsSaved:'저장됨',vsSkip:'다른 말씀',vsHide:'취소',vsUnsave:'저장 취소',vsSavedT:'이 날 일기에 저장했어요.',vsUnsaved:'저장을 취소했어요.',vsH:'오늘의 한마디',vsL:'빈 페이지에 보이기',vkL:'보여 줄 말',vkMix:'모두 섞어서',vkB:'성경 말씀만',vkQ:'명언만',vkC:'위로·공감의 말만',vsNote:'오늘 칸이 비어 있을 때 성경 말씀(개역한글), 명언, 위로와 공감의 말 가운데 하나를 보여 줘요. 마음에 들면 ‘저장’, 맞지 않으면 ‘취소’를 누르세요. 저장한 말은 하트를 누르면 저장이 취소돼요.',vsListB:'저장한 말',vsNone:'아직 저장한 말이 없어요.',
  
@@ -502,7 +502,7 @@ const D={ko:{
  nudge:"You haven't written today yet. Write now?",remToast:'Time to write your diary',samePhotos:'Photos from this day',
  sub:(a,b,n)=>n===1?`${a} · a one-year record`:`${a}–${b} · a ${EN[n]}-year record`,date:(m,d)=>new Date(2000,m-1,d).toLocaleDateString('en-US',{month:'long',day:'numeric'}),wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
  sun:'Sunny',partly:'Partly cloudy',cloud:'Cloudy',rain:'Rain',snow:'Snow',weather:'Weather',wxNote:"Allow location and today's weather fills in by itself. You can also pick it.",
- unlock:'Edit',unlockAsk:'Edit this past entry?\nChanged words will show in a different color, and the edit date will be noted.',edited:(m,d)=>`edited ${m}/${d}`,
+ unlock:'Edit',photoLocked:'This is a past entry. Tap the pencil next to the date to move or change the photo.',unlockAsk:'Edit this past entry?\nChanged words will show in a different color, and the edit date will be noted.',edited:(m,d)=>`edited ${m}/${d}`,
  cropBtn:'Adjust',cropHint:'Drag with one finger to move the photo inside the frame; pinch to zoom.',
  futShort:n=>n===1?'in 1 year':`in ${n} years`,notYet:'This day hasn’t come yet',vsSave:'Save',vsSaved:'Saved',vsSkip:'Another verse',vsHide:'Cancel',vsUnsave:'Remove saved verse',vsSavedT:'Saved to this day.',vsUnsaved:'Removed.',vsH:'A word for today',vsL:'Show on a blank page',vkL:'What to show',vkMix:'Mix of all',vkB:'Bible verses',vkQ:'Quotes',vkC:'Comfort & empathy',vsNote:'When today’s page is empty, you’ll see a Bible verse (KJV), a quote, or a word of comfort or empathy. Tap “Save” if it speaks to you, or “Cancel” if it doesn’t fit today. Tap the heart on a saved one to remove it.',vsListB:'Saved words',vsNone:'Nothing saved yet.',
  
@@ -961,6 +961,11 @@ document.addEventListener('pointerdown',ev=>{if(ev.target.closest('.pola.edit,.p
 const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);render()};
 $('#prev').addEventListener('click',()=>go(-1));
 /* 키보드: 화면 이동은 아이폰에 맡김 (보정하지 않음) */
+/* 잠긴 지난 일기의 사진을 길게 누르면 안내 */
+{let lt=null;const C=$('#cards');
+ C.addEventListener('pointerdown',ev=>{const po=ev.target.closest('.card.mine .pola');if(!po)return;const sx=ev.clientX,sy=ev.clientY;clearTimeout(lt&&lt.t);lt={sx,sy,t:setTimeout(()=>{lt=null;toast(t('photoLocked'))},450)}});
+ const stop=ev=>{if(!lt)return;if(ev.type==='pointermove'&&Math.hypot(ev.clientX-lt.sx,ev.clientY-lt.sy)<8)return;clearTimeout(lt.t);lt=null};
+ C.addEventListener('pointermove',stop);C.addEventListener('pointerup',stop);C.addEventListener('pointercancel',stop);}
 /* 사진 크게 보기 */
 $('#cards').addEventListener('click',ev=>{const po=ev.target.closest('.pola');if(!po||po.classList.contains('edit')||ev.target.closest('.sz'))return;
  if(document.querySelector('#cards .pola.edit'))return;const card=po.closest('.card'),y=+card.dataset.y,e=ents[y];if(!(e&&e.photo))return;
@@ -1241,7 +1246,7 @@ if(document.fonts)document.fonts.ready.then(()=>Promise.all([document.fonts.load
 ready.then(render).then(checkRem);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 /* ---- 새 버전 자동 감지 ---- */
-let updGo=()=>location.reload();const BUILD='20270101224621';let updWait=false,updAt=0;
+let updGo=()=>location.reload();const BUILD='20270102052401';let updWait=false,updAt=0;
 const updBusy=()=>{const a=document.activeElement;return !!((a&&a.isContentEditable)||document.querySelector('.sheet:not([hidden])')||document.querySelector('#cards .pola.edit')||HM||!$('#cal').hidden||!$('#pv').hidden)};
 async function checkUpd(){if(Date.now()-updAt<60000)return;updAt=Date.now();
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).build;if(!v||v===BUILD)return;
